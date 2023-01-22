@@ -2,12 +2,12 @@ import React, { useState } from 'react'
 import './Slider.css'
 import Tooltip from '../Tooltip'
 
-export default function Slider({ value, onChange, min = 0, max = 100, ...props }) {
+export default function Slider({ value, onInput, min = 0, max = 100, ...props }) {
 
 	const [showTooltip, setShowTooltip] = useState(false);
 
 	function handleChange(e) {
-		onChange(e)
+		onInput(e);
 	}
 
 	return (
@@ -35,9 +35,7 @@ export default function Slider({ value, onChange, min = 0, max = 100, ...props }
 				<span
 					className='slider-handle'
 					style={ { left: `${ (value - min) / max * 100 }%` } }
-				>
-					{ showTooltip ? <Tooltip label={ value } /> : null }
-				</span>
+				/>
 			</div>
 		</div>
 	);

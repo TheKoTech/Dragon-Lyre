@@ -135,29 +135,47 @@ function Scene({ audioContext }) {
 		});
 	};
 
-	/**
-	 * @param {ChangeEvent<HTMLInputElement>} e
-	 * @param {number} id Sound ID.
-	 */
-	const handleMinIntervalChange = (e, id) => {
-		setSoundsList(prevList => {
-			return prevList.map(sound => {
-				return sound.id === id
-					? { ...sound, minInterval: +e.target.value }
-					: sound;
-			});
-		});
-	};
+	// /**
+	//  * @param {ChangeEvent<HTMLInputElement>} e
+	//  * @param {number} id Sound ID.
+	//  */
+	// const handleMinIntervalChange = (e, id) => {
+	// 	setSoundsList(prevList => {
+	// 		return prevList.map(sound => {
+	// 			return sound.id === id
+	// 				? { ...sound, minInterval: +e.target.value }
+	// 				: sound;
+	// 		});
+	// 	});
+	// };
+
+	// /**
+	//  * @param {ChangeEvent<HTMLInputElement>} e
+	//  * @param {number} id Sound ID.
+	//  */
+	// const handleMaxIntervalChange = (e, id) => {
+	// 	setSoundsList(prevList => {
+	// 		return prevList.map(sound => {
+	// 			return sound.id === id
+	// 				? { ...sound, maxInterval: +e.target.value }
+	// 				: sound;
+	// 		});
+	// 	});
+	// };
 
 	/**
-	 * @param {ChangeEvent<HTMLInputElement>} e
+	 * @param {Array} e New interval values
 	 * @param {number} id Sound ID.
 	 */
-	const handleMaxIntervalChange = (e, id) => {
+	const handleIntervalChange = (e, id) => {
 		setSoundsList(prevList => {
 			return prevList.map(sound => {
 				return sound.id === id
-					? { ...sound, maxInterval: +e.target.value }
+					? {
+						...sound,
+						minInterval: +e[0],
+						maxInterval: +e[1]
+					}
 					: sound;
 			});
 		});
@@ -284,8 +302,7 @@ function Scene({ audioContext }) {
 							onTitleChange={ handleSoundTitleChange }
 							onPlayBtn={ handlePlayBtn }
 							onVolumeChange={ handleVolumeChange }
-							onMinIntervalChange={ handleMinIntervalChange }
-							onMaxIntervalChange={ handleMaxIntervalChange }
+							onIntervalChange={ handleIntervalChange }
 							onDelete={ handleDeleteBtn }
 							onSoundEnd={ handleSoundEnd }
 							onEffectClick={ handleEffectClick }

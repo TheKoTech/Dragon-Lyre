@@ -4,13 +4,13 @@ import IconButton from '../IconButton';
 import PopupMenu from '../PopupMenu/PopupMenu';
 import EffectsList from './EffectsList';
 import './Sound.css';
-import Slider from '../Sliders/Slider';
+import Slider from '../Sliders/Slider'
 import DoubleSlider from '../Sliders/DoubleSlider';
-import RangeSlider from 'react-range-slider-input/dist/components/RangeSlider';
+import 'react-range-slider-input/dist/style.css';
 
 /**
  * @param {Object} Sound
- * @param {number} Sound.id
+ * @param {number} Sound.id ID of the sound
  * @param {string} Sound.title
  * @param {number} Sound.volume
  * @param {number} Sound.minInterval
@@ -37,8 +37,7 @@ function Sound({
 	onPlayBtn,
 	onTitleChange,
 	onVolumeChange,
-	onMinIntervalChange,
-	onMaxIntervalChange,
+	onIntervalChange,
 	onDelete,
 	onSoundEnd,
 	onEffectClick,
@@ -81,10 +80,6 @@ function Sound({
 
 	const [sliderValue, setSliderValue] = useState([15, 45]);
 
-	function handleSliderChange(e) {
-		console.log(e)
-	}
-
 	return (
 		<span className='sound'>
 			<div className='sound-title'>
@@ -121,18 +116,21 @@ function Sound({
 						min={ 0.0 }
 						max={ 1.0 }
 						step={ 0.01 }
-						onChange={ (e) => { onVolumeChange(e, id); console.log('slider'); } }
+						onInput={ (e) => { onVolumeChange(e, id); } }
 					/>
-					<RangeSlider
+					<DoubleSlider
 						min={ 0.0 }
 						max={ 1.0 }
 						step={ 0.01 }
-						value={ sliderValue }
-						onChange={ handleSliderChange }
+						value={ [minInterval, maxInterval] }
+						onInput={ (e) => { onIntervalChange(e, id) } }
 					/>
 				</div>
 			) : (
-				<EffectsList effectsList={ effectsList } onClick={ (effectId) => onEffectClick(id, effectId) } />
+				<EffectsList
+					effectsList={ effectsList }
+					onClick={ (effectId) => onEffectClick(id, effectId) }
+				/>
 			)
 			}
 		</span>
