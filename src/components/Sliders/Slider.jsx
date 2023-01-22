@@ -1,21 +1,10 @@
 import React, { useState } from 'react'
 import './Slider.css'
-import Tooltip from '../Tooltip'
 
 export default function Slider({ value, onInput, min = 0, max = 100, ...props }) {
 
-	const [showTooltip, setShowTooltip] = useState(false);
-
-	function handleChange(e) {
-		onInput(e);
-	}
-
 	return (
-		<div
-			className='slider-container'
-			onMouseEnter={ () => setShowTooltip(true) }
-			onMouseLeave={ () => setShowTooltip(false) }
-		>
+		<div className='slider-container'>
 			<span className='slider-track'>
 				<span className='slider-track-fill' style={ { right: `${ ((max - value) - min) / max * 100 }%` } }></span>
 			</span>
@@ -26,8 +15,7 @@ export default function Slider({ value, onInput, min = 0, max = 100, ...props })
 					min={ min }
 					max={ max }
 					value={ value }
-					onChange={ handleChange }
-					draggable={ false }
+					onChange={ onInput }
 					{ ...props }
 				/>
 			</div>
