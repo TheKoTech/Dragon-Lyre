@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import './css/Scene.css';
+import './Scene.css';
 
-import Sound from './Sound/Sound';
-import EditorTitlebar from './EditorTitlebar';
-import SoundAddBtn from './SoundAddBtn';
+import Sound from './Sound';
+import SoundAddBtn from '../common/SoundAddBtn';
 import SceneSidebar from './SceneSidebar';
-import SoundReproduction from '../modules/sound-reproduction';
-import AddingSound from '../modules/adding-sound';
-import { DEFAULT_SOUND_MAX_INTERVAL, DEFAULT_SOUND_MIN_INTERVAL, DEFAULT_SOUND_VOLUME } from '../modules/constants';
+import EditorTitlebar from './EditorTitlebar';
+import SoundAdding from './sound-adding';
+import SoundPlayback from './sound-playback';
+import { DEFAULT_SOUND_MAX_INTERVAL, DEFAULT_SOUND_MIN_INTERVAL, DEFAULT_SOUND_VOLUME } from './constants';
 
 
 /**
@@ -63,8 +63,8 @@ function Scene({ audioContext }) {
 			const json = JSON.parse(resolve);
 			setSceneTitle(json['title']);
 
-			let id = AddingSound.getNewElementId(soundsList);
-			AddingSound.addNewSoundsInSoundList(audioContext, soundsListState, json['sounds'].map(soundJson => {
+			let id = SoundAdding.getNewElementId(soundsList);
+			SoundAdding.addNewSoundsInSoundList(audioContext, soundsListState, json['sounds'].map(soundJson => {
 				return {
 					id: id++,
 					title: soundJson.title,
@@ -75,6 +75,7 @@ function Scene({ audioContext }) {
 				};
 			}));
 		});
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 
@@ -104,8 +105,8 @@ function Scene({ audioContext }) {
 		const sound = soundsList.find(sound => sound.id === id);
 
 		const newSound = sound.isPlaying
-			? SoundReproduction.stopSound(audioContext, sound)
-			: SoundReproduction.startSound(audioContext, sound);
+			? SoundPlayback.stopSound(audioContext, sound)
+			: SoundPlayback.startSound(audioContext, sound);
 
 		setSoundsList(prevList => {
 			return prevList.map(sound => {
@@ -182,10 +183,10 @@ function Scene({ audioContext }) {
 	};
 
 	const handleAddSoundBtn = () => {
-		AddingSound.selectFiles().then(files => {
-			let id = AddingSound.getNewElementId(soundsList);
+		SoundAdding.selectFiles().then(files => {
+			let id = SoundAdding.getNewElementId(soundsList);
 
-			AddingSound.addNewSoundsInSoundList(audioContext, soundsListState, files.map(file => ({
+			SoundAdding.addNewSoundsInSoundList(audioContext, soundsListState, files.map(file => ({
 				id: id++,
 				title: file.name.substring(0, file.name.lastIndexOf('.')),
 				fileName: file.name,
@@ -216,7 +217,7 @@ function Scene({ audioContext }) {
 	 */
 	const handleDeleteBtn = (id) => {
 		const sound = soundsList.find(sound => sound.id === id);
-		SoundReproduction.stopSound(audioContext, sound);
+		SoundPlayback.stopSound(audioContext, sound);
 
 		setSoundsList(prevList => prevList.filter(sound => sound.id !== id));
 	};
@@ -226,7 +227,7 @@ function Scene({ audioContext }) {
 	 */
 	const handleSoundEnd = (id) => {
 		const sound = soundsList.find(sound => sound.id === id);
-		const newSound = SoundReproduction.startSound(audioContext, sound);
+		const newSound = SoundPlayback.startSound(audioContext, sound);
 
 		setSoundsList(prevList => {
 			return prevList.map(sound => {

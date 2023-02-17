@@ -1,6 +1,6 @@
 import React from 'react';
-import IconButton from './IconButton';
-import WindowControls from './WindowControls/WindowControls';
+import IconButton from '../common/IconButton';
+import WindowControls from '../common/WindowControls';
 
 function EditorTitlebar({ onSave }) {
 	return (

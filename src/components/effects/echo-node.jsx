@@ -1,4 +1,4 @@
-import { DEFAULT_ECHO_DELAY, DEFAULT_ECHO_FILTER_FREQUENCY, DEFAULT_ECHO_GAIN } from './constants';
+import { DEFAULT_ECHO_DELAY, DEFAULT_ECHO_FILTER_FREQUENCY, DEFAULT_ECHO_GAIN } from '../editor/constants';
 
 export class EchoNode {
 

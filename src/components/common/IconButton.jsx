@@ -1,6 +1,6 @@
 import React from 'react';
-import * as Icons from '../assets/icons';
-import './css/IconButton.css';
+import * as Icons from '../../assets/icons';
+import './IconButton.css';
 
 function IconButton({ iconName, label, active, onClick }) {
 	const Icon = Icons[iconName];

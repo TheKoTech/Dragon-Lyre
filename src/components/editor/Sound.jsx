@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import PopupMenuItem from '../PopupMenu/PopupMenuItem';
-import IconButton from '../IconButton';
-import PopupMenu from '../PopupMenu/PopupMenu';
+import PopupMenuItem from '../common/PopupMenuItem';
+import IconButton from '../common/IconButton';
+import PopupMenu from '../common/PopupMenu';
 import EffectsList from './EffectsList';
 import './Sound.css';
-import Slider from '../Sliders/Slider'
-import DoubleSlider from '../Sliders/DoubleSlider';
+import Slider from '../common/Slider';
+import DoubleSlider from '../common/DoubleSlider';
 import 'react-range-slider-input/dist/style.css';
 
 /**
@@ -20,31 +20,30 @@ import 'react-range-slider-input/dist/style.css';
  * @param {function(id: number)} Sound.onPlayBtn
  * @param {function(e: ChangeEvent<HTMLInputElement>, id: number)} Sound.onTitleChange
  * @param {function(e: ChangeEvent<HTMLInputElement>, id: number)} Sound.onVolumeChange
- * @param {function(e: ChangeEvent<HTMLInputElement>, id: number)} Sound.onMinIntervalChange
- * @param {function(e: ChangeEvent<HTMLInputElement>, id: number)} Sound.onMaxIntervalChange
+ * @param {function(e: ChangeEvent<HTMLInputElement>, id: number)} Sound.onIntervalChange
  * @param {function(id: number)} Sound.onDelete
  * @param {function(id: number)} Sound.onSoundEnd
  * @param {function(soundId: number, effectId: number)} Sound.onEffectClick
  */
 function Sound({
-	id,
-	title,
-	volume,
-	minInterval,
-	maxInterval,
-	source,
-	effectsList,
-	onPlayBtn,
-	onTitleChange,
-	onVolumeChange,
-	onIntervalChange,
-	onDelete,
-	onSoundEnd,
-	onEffectClick,
-}) {
+	               id,
+	               title,
+	               volume,
+	               minInterval,
+	               maxInterval,
+	               source,
+	               effectsList,
+	               onPlayBtn,
+	               onTitleChange,
+	               onVolumeChange,
+	               onIntervalChange,
+	               onDelete,
+	               onSoundEnd,
+	               onEffectClick,
+               }) {
 
-	/** 
-	 * @type [boolean, Dispatch<SetStateAction<boolean>>] 
+	/**
+	 * @type [boolean, Dispatch<SetStateAction<boolean>>]
 	 */
 	const popupMenuIsShownState = useState(false);
 	const [popupMenuIsShown, setPopupMenuIsShown] = popupMenuIsShownState;
@@ -78,23 +77,21 @@ function Sound({
 		};
 	}
 
-	const [sliderValue, setSliderValue] = useState([15, 45]);
-
 	return (
-		<span className='sound'>
-			<div className='sound-title'>
+		<span className="sound">
+			<div className="sound-title">
 				<input
-					type='button'
-					value='Play'
+					type="button"
+					value="Play"
 					onClick={ () => onPlayBtn(id) }
 				/>
 				<input
-					type='text'
+					type="text"
 					value={ title }
 					onChange={ (e) => onTitleChange(e, id) }
 				/>
-				<IconButton iconName={ 'Effects' } onClick={ () => setParamsTab(prevState => !prevState) } />
-				<IconButton iconName={ 'Options' } onClick={ () => setPopupMenuIsShown(true) } />
+				<IconButton iconName={ 'Effects' } onClick={ () => setParamsTab(prevState => !prevState) }/>
+				<IconButton iconName={ 'Options' } onClick={ () => setPopupMenuIsShown(true) }/>
 			</div>
 			<PopupMenu
 				show={ popupMenuIsShown }
@@ -110,20 +107,24 @@ function Sound({
 				/>
 			</PopupMenu>
 			{ paramsTab ? (
-				<div className='sound-parameters'>
+				<div className="sound-parameters">
 					<Slider
 						value={ volume }
 						min={ 0.0 }
 						max={ 1.0 }
 						step={ 0.01 }
-						onInput={ (e) => { onVolumeChange(e, id); } }
+						onInput={ (e) => {
+							onVolumeChange(e, id);
+						} }
 					/>
 					<DoubleSlider
 						min={ 0.0 }
 						max={ 1.0 }
 						step={ 0.01 }
 						value={ [minInterval, maxInterval] }
-						onInput={ (e) => { onIntervalChange(e, id) } }
+						onInput={ (e) => {
+							onIntervalChange(e, id);
+						} }
 					/>
 				</div>
 			) : (

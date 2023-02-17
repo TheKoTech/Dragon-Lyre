@@ -1,4 +1,4 @@
-export default class AddingSound {
+export default class SoundAdding {
 
 	/**
 	 * @returns {Promise<File[]>} A promise of a file or array of files if the multiple parameter is true.

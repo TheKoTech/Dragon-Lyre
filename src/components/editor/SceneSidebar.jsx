@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import './css/SceneSidebar.css';
+import './SceneSidebar.css';
 import SidebarSound from './SidebarSound';
 
 function SceneSidebar() {

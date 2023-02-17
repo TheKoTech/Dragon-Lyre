@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import './App.css';
-import Scene from './components/Scene';
+import Scene from './components/editor/Scene';
 
 
 function App() {

@@ -1,5 +1,5 @@
 import React from 'react';
-import './css/SoundAddBtn.css';
+import './SoundAddBtn.css';
 
 function SoundAddBtn({ onClick }) {
 	return (

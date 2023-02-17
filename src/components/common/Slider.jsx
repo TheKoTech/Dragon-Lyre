@@ -1,10 +1,9 @@
 import React, { useState } from 'react'
 import './Slider.css'
-import Tooltip from '../Tooltip'
 
 export default function Slider({ value, onInput, min = 0, max = 100, ...props }) {
 
-	const [showTooltip, setShowTooltip] = useState(false);
+	const [, setShowTooltip] = useState(false);
 
 	function handleChange(e) {
 		onInput(e);

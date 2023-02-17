@@ -1,4 +1,4 @@
-export default class SoundReproduction {
+export default class SoundPlayback {
 
 	/**
 	 * @param {AudioContext} audioContext
