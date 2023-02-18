@@ -6,7 +6,7 @@ import './SidebarSound.css';
  */
 function SidebarSound({ title }) {
 	return (
-		<div className="sidebar-sound">
+		<div className="sidebar-sound" draggable>
 			<h3>{ title }</h3>
 		</div>
 	);

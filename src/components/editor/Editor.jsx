@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import './Scene.css';
+import './Editor.css';
 
 import Sound from './Sound';
 import SoundAddBtn from '../common/SoundAddBtn';
-import SceneSidebar from './SceneSidebar';
+import SceneSidebar from './Sidebar';
 import EditorTitlebar from './EditorTitlebar';
 import SoundAdding from './sound-adding';
 import SoundPlayback from './sound-playback';
@@ -14,7 +14,7 @@ import { DEFAULT_SOUND_MAX_INTERVAL, DEFAULT_SOUND_MIN_INTERVAL, DEFAULT_SOUND_V
  * @param {Object} Scene
  * @param {AudioContext} Scene.audioContext
  */
-function Scene({ audioContext }) {
+function Editor({ audioContext }) {
 
 	// ========================================
 	// Types
@@ -278,16 +278,18 @@ function Scene({ audioContext }) {
 	 * @param {number} effectId
 	 */
 	function handleEffectClick(soundId, effectId) {
-		const sound = soundsList.find(sound => sound.id === soundId)
-		const effect = sound.effectsList.find(effect => effect.id === effectId)
+		const sound = soundsList.find(sound => sound.id === soundId);
+		const effect = sound.effectsList.find(effect => effect.id === effectId);
 		console.log(`Effect ${ effect.name } clicked`);
+	}
+
+	function handleDragOverNewSound(e) {
+		console.log('onDragOver');
 	}
 
 	return (
 		<div className='editor'>
-			<div className='editor__sidebar'>
 				<SceneSidebar />
-			</div>
 			<div className='editor__content'>
 				<EditorTitlebar onSave={ handleSaveBtn } />
 				<input
@@ -295,7 +297,7 @@ function Scene({ audioContext }) {
 					type='text'
 					value={ sceneTitle }
 					onChange={ (e) => handleOnTitleSceneChange(e) } />
-				<div className='editor__content_sounds-list'>
+				<div className='editor__content_sounds-list' onDragOver={ handleDragOverNewSound }>
 					{ soundsList.map((props) =>
 						<Sound
 							key={ props.id }
@@ -316,4 +318,4 @@ function Scene({ audioContext }) {
 	);
 }
 
-export default Scene;
+export default Editor;

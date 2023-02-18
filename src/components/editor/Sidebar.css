@@ -1,0 +1,37 @@
+.sidebar {
+	background: var(--clr-base-10);
+	width: 270px;
+	flex-basis: 270px;
+	flex-shrink: 0;
+	height: 100vh;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+
+.sidebar__tabs {
+	display: flex;
+	flex: 0 0 36px;
+	align-items: center;
+	justify-content: space-between;
+
+	background: var(--clr-base-25);
+
+	-webkit-app-region: drag;
+}
+
+.sidebar__tabs .icon-button {
+	padding: 6px;
+}
+
+.sidebar__sounds {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	gap: 7px;
+	height: 100%;
+	box-sizing: border-box;
+
+	margin: 10px 0 0 8px;
+	user-select: none;
+}

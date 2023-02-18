@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import './SceneSidebar.css';
+import './Sidebar.css';
 import SidebarSound from './SidebarSound';
+import IconButton from '../common/IconButton'
 
 function SceneSidebar() {
 	/**
@@ -32,19 +33,18 @@ function SceneSidebar() {
 
 	return (
 		<div className='sidebar'>
-			<div className='sidebar__content'>
-				<h1>
-					Sounds
-				</h1>
-				<div className='sidebar__content_sounds-list'>
-					{ fileList.map(props =>
-						<SidebarSound
-							key={ props.id }
-							title={ props.title }
-							path={ props.path }
-						/>
-					) }
-				</div>
+
+			<div className='sidebar__tabs'>
+				<IconButton iconName='Sound' onClick={ () => { } } />
+			</div>
+			<div className='sidebar__sounds scrollable'>
+				{ fileList.map(props =>
+					<SidebarSound
+						key={ props.id }
+						title={ props.title }
+						path={ props.path }
+					/>
+				) }
 			</div>
 		</div>
 	);

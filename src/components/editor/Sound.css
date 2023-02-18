@@ -31,6 +31,7 @@
 .sound .sound-title input {
 	border: none;
 	background: none;
+	color: var(--clr-text-normal);
 }
 
 .sound .sound-title input:focus {
