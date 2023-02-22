@@ -68,18 +68,18 @@ input {
 	box-sizing: border-box;
 }
 
-.scrollable {
+.scrollable-y {
 	overflow-y: auto;
 	scrollbar-gutter: stable;
 }
 
-.scrollable::-webkit-scrollbar {
+.scrollable-y::-webkit-scrollbar {
 	width: 14px;
 }
-.scrollable::-webkit-scrollbar-track {
+.scrollable-y::-webkit-scrollbar-track {
 	background: transparent;
 }
-.scrollable::-webkit-scrollbar-thumb {
+.scrollable-y::-webkit-scrollbar-thumb {
 	border: 3px solid rgb(0 0 0 / 0);
 	background: var(--clr-base-25);
 	background-clip: padding-box;

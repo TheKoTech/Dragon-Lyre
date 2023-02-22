@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
+import { useDrop } from 'react-dnd';
 import './Editor.css';
 
+import EditorContent from './EditorContent';
 import Sound from './Sound';
 import SoundAddBtn from '../common/SoundAddBtn';
 import SceneSidebar from './Sidebar';
 import EditorTitlebar from './EditorTitlebar';
 import SoundAdding from './sound-adding';
 import SoundPlayback from './sound-playback';
-import { DEFAULT_SOUND_MAX_INTERVAL, DEFAULT_SOUND_MIN_INTERVAL, DEFAULT_SOUND_VOLUME } from './constants';
+import { DD_TYPES, DEFAULT_SOUND_MAX_INTERVAL, DEFAULT_SOUND_MIN_INTERVAL, DEFAULT_SOUND_VOLUME } from './constants';
 
 
 /**
@@ -78,6 +80,13 @@ function Editor({ audioContext }) {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
+	const [{ isDraggingOver }, dropRef] = useDrop(() => ({
+		accept: DD_TYPES.SIDEBAR_SOUND,
+		drop: () => console.log('dropped!'),
+		collect: monitor => ({
+			isDraggingOver: monitor.isOver()
+		})
+	}));
 
 	// ========================================
 	// Handlers
@@ -283,21 +292,18 @@ function Editor({ audioContext }) {
 		console.log(`Effect ${ effect.name } clicked`);
 	}
 
-	function handleDragOverNewSound(e) {
-		console.log('onDragOver');
-	}
 
 	return (
 		<div className='editor'>
-				<SceneSidebar />
-			<div className='editor__content'>
+			<SceneSidebar />
+			<EditorContent>
 				<EditorTitlebar onSave={ handleSaveBtn } />
 				<input
 					className='editor__content_title'
 					type='text'
 					value={ sceneTitle }
 					onChange={ (e) => handleOnTitleSceneChange(e) } />
-				<div className='editor__content_sounds-list' onDragOver={ handleDragOverNewSound }>
+				<div className='editor__content_sounds-list'>
 					{ soundsList.map((props) =>
 						<Sound
 							key={ props.id }
@@ -313,8 +319,8 @@ function Editor({ audioContext }) {
 					) }
 					<SoundAddBtn onClick={ handleAddSoundBtn } />
 				</div>
-			</div>
-		</div>
+			</EditorContent>
+		</div >
 	);
 }
 

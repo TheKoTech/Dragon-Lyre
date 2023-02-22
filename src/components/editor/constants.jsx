@@ -6,4 +6,11 @@ module.exports = Object.freeze({
 	DEFAULT_ECHO_DELAY: 0.1,
 	DEFAULT_ECHO_GAIN: 0.25,
 	DEFAULT_ECHO_FILTER_FREQUENCY: 1100,
+
+	// Drag&Drop types
+	DD_TYPES: {
+		SIDEBAR_SOUND: 'sidebar_sound',
+		EDITOR_SOUND: 'editor_sound',
+	}
+
 })

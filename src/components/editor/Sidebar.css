@@ -22,6 +22,7 @@
 
 .sidebar__tabs .icon-button {
 	padding: 6px;
+	margin-left: 10px;
 }
 
 .sidebar__sounds {
@@ -34,4 +35,12 @@
 
 	margin: 10px 0 0 8px;
 	user-select: none;
+}
+
+.sidebar__sounds>* {
+	margin-right: 5px;
+}
+
+.sidebar__sounds>*:last-child {
+	margin-bottom: 100px;
 }
