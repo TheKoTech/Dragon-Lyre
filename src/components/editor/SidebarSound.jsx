@@ -1,17 +1,21 @@
 import React from 'react';
 import { useDrag } from 'react-dnd';
-import './SidebarSound.css';
 import { DD_TYPES } from './constants.jsx';
+import './SidebarSound.css';
 
 /**
- * The SidebarSound is the SceneSidebar's list item that the user should be able to drag into the scene.
+ * This is the SceneSidebar's list item that the user can drag onto the scene.
  */
-function SidebarSound({ title}) {
+function SidebarSound({ title, path }) {
 
 	const [{ isDragging }, dragRef] = useDrag(() => ({
 		type: DD_TYPES.SIDEBAR_SOUND,
+		item: {
+			title: title,
+			path: path
+		},
 		collect: (monitor) => ({
-			isDragging: !!monitor.isDragging()
+			isDragging: !!monitor.isDragging(),
 		})
 	}));
 

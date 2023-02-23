@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useDrop } from 'react-dnd';
 import './Editor.css';
 
+
 import EditorContent from './EditorContent';
 import Sound from './Sound';
 import SoundAddBtn from '../common/SoundAddBtn';
@@ -80,11 +81,11 @@ function Editor({ audioContext }) {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
-	const [{ isDraggingOver }, dropRef] = useDrop(() => ({
+	const [{ isOver }, dropRef] = useDrop(() => ({
 		accept: DD_TYPES.SIDEBAR_SOUND,
-		drop: () => console.log('dropped!'),
+		drop: item => console.log({ soundTitle: item.title, filePath: item.path }),
 		collect: monitor => ({
-			isDraggingOver: monitor.isOver()
+			isOver: monitor.isOver()
 		})
 	}));
 
@@ -302,8 +303,13 @@ function Editor({ audioContext }) {
 					className='editor__content_title'
 					type='text'
 					value={ sceneTitle }
-					onChange={ (e) => handleOnTitleSceneChange(e) } />
-				<div className='editor__content_sounds-list'>
+					onChange={ (e) => handleOnTitleSceneChange(e) }
+				/>
+				<div
+					className='editor__content_sounds-list'
+					ref={ dropRef }
+					style={ { outline: isOver ? 'solid red 3px' : '' } } // placeholder
+				>
 					{ soundsList.map((props) =>
 						<Sound
 							key={ props.id }

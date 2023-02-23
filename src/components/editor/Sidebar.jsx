@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import './Sidebar.css';
 import SidebarSound from './SidebarSound';
 import IconButton from '../common/IconButton'
-import { useDrag } from 'react-dnd';
 
 function SceneSidebar() {
 	/**
