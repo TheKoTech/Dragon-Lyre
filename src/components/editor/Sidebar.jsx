@@ -66,6 +66,18 @@ function SceneSidebar() {
 						key={ i }
 						title={ props.title }
 						path={ props.path }
+						// todo: read tags from a file
+						tags={ [
+							{
+								label: 'Nature',
+								color: 'green'
+							},
+							{
+								label: 'Animals',
+								color: 'orange'
+							}
+						]
+						}
 					/>
 				) }
 			</div>
