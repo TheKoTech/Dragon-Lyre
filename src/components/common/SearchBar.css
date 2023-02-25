@@ -1,0 +1,25 @@
+.searchbar {
+	padding: 4px 10px;
+	position: relative;
+	display: flex;
+}
+
+.searchbar>input {
+	padding: 8px 14px;
+	width: 100%;
+}
+
+.searchbar>input:focus {
+	outline: none;
+}
+
+.searchbar::after {
+	position: absolute;
+	content: '';
+	bottom: 6px;
+	left: 12px;
+	right: 12px;
+	height: 1px;
+
+	background: var(--clr-highlight);
+}
