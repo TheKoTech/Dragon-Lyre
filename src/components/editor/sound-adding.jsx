@@ -1,28 +1,29 @@
+import { DEFAULT_SOUND_MAX_INTERVAL, DEFAULT_SOUND_MIN_INTERVAL, DEFAULT_SOUND_VOLUME } from './constants';
+
 export default class SoundAdding {
 
 	/**
-	 * @returns {Promise<File[]>} A promise of a file or array of files if the multiple parameter is true.
+	 * @param {AudioContext} audioContext
+	 * @param {[SoundParameters[], Dispatch<SetStateAction<SoundParameters[]>>]} soundsListState
+	 * @param {string[]} fileNames
 	 */
-	static selectFiles() {
-		return new Promise(resolve => {
-			const input = document.createElement('input');
-			input.type = 'file';
-			input.multiple = true;
+	static addFilesInSoundList(audioContext, soundsListState, fileNames) {
+		const [soundsList] = soundsListState;
 
-			input.onchange = () => {
-				resolve(Array.from(input.files));
-			};
+		let id = this.getNewElementId(soundsList);
+		let newSounds = this.createDefaultSoundParameters(fileNames, id);
 
-			input.click();
-		});
+		this.addNewSoundsInSoundList(audioContext, soundsListState, newSounds);
 	}
 
 	/**
 	 * @param {AudioContext} audioContext
-	 * @param {[SoundParameters[], Dispatch<SetStateAction<SoundParameters[]>>]} soundListState
+	 * @param {[SoundParameters[], Dispatch<SetStateAction<SoundParameters[]>>]} soundsListState
 	 * @param {SoundParameters[]} newSounds
 	 */
-	static addNewSoundsInSoundList(audioContext, soundListState, newSounds) {
+	static addNewSoundsInSoundList(audioContext, soundsListState, newSounds) {
+		const [soundsList, setSoundsList] = soundsListState;
+
 		const soundPromises = newSounds.map(async sound => {
 			return {
 				...sound,
@@ -32,11 +33,29 @@ export default class SoundAdding {
 		});
 
 		Promise.all(soundPromises).then(sounds => {
-			soundListState[1]([
-				...soundListState[0],
+			setSoundsList([
+				...soundsList,
 				...sounds,
 			]);
 		});
+	}
+
+	/**
+	 * Creates SoundParameters with default fields from file names.
+	 * @param {string[]} fileNames
+	 * @param {number} startId First the sound ID and then plus one for the next ones.
+	 * @returns {SoundParameters[]}
+	 */
+	static createDefaultSoundParameters(fileNames, startId) {
+		return fileNames.map(fileName => ({
+			id: startId++,
+			title: fileName.substring(0, fileName.lastIndexOf('.')),
+			fileName: fileName,
+			volume: DEFAULT_SOUND_VOLUME,
+			minInterval: DEFAULT_SOUND_MIN_INTERVAL,
+			maxInterval: DEFAULT_SOUND_MAX_INTERVAL,
+			effectsList: [],
+		}));
 	}
 
 	/**
@@ -46,7 +65,6 @@ export default class SoundAdding {
 	 * @returns {Promise<AudioBuffer>}
 	 */
 	static async #getAudioBufferFromFile(audioContext, fileName) {
-		// todo: Make 'fetch' work with the local resources
 		const response = await fetch('sounds/' + fileName);
 		const arrayBuffer = await response.arrayBuffer();
 		return await audioContext.decodeAudioData(arrayBuffer);

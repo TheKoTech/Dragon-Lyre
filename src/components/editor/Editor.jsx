@@ -5,12 +5,11 @@ import './Editor.css';
 
 import EditorContent from './EditorContent';
 import Sound from './Sound';
-import SoundAddBtn from '../common/SoundAddBtn';
 import SceneSidebar from './Sidebar';
 import EditorTitlebar from './EditorTitlebar';
 import SoundAdding from './sound-adding';
 import SoundPlayback from './sound-playback';
-import { DD_TYPES, DEFAULT_SOUND_MAX_INTERVAL, DEFAULT_SOUND_MIN_INTERVAL, DEFAULT_SOUND_VOLUME } from './constants';
+import { DD_TYPES } from './constants';
 
 
 /**
@@ -27,7 +26,7 @@ function Editor({ audioContext }) {
 	/**
 	 * @typedef {Object} SoundParameters
 	 * @property {number} id Sound ID.
-	 * @property {string} title Sound name in the app.
+	 * @property {string} name Sound name in the app.
 	 * @property {string} fileName File name in the system.
 	 * @property {number} volume Sound volume (in the range from 0 to 1).
 	 * @property {number | undefined} startedAt Fractional number representing the start time of the sound (by time in
@@ -70,7 +69,7 @@ function Editor({ audioContext }) {
 			SoundAdding.addNewSoundsInSoundList(audioContext, soundsListState, json['sounds'].map(soundJson => {
 				return {
 					id: id++,
-					title: soundJson.title,
+					name: soundJson.name,
 					fileName: soundJson.fileName,
 					volume: soundJson.volume,
 					minInterval: soundJson.minInterval,
@@ -83,7 +82,11 @@ function Editor({ audioContext }) {
 
 	const [{ isOver }, dropRef] = useDrop(() => ({
 		accept: DD_TYPES.SIDEBAR_SOUND,
-		drop: item => console.log({ soundTitle: item.title, filePath: item.path }),
+		drop: item => {
+			console.log(soundsList);
+			SoundAdding.addFilesInSoundList(audioContext, soundsListState, [item.name + '.' + item.extension]);
+			console.log(soundsList);
+		},
 		collect: monitor => ({
 			isOver: monitor.isOver()
 		})
@@ -102,7 +105,7 @@ function Editor({ audioContext }) {
 		setSoundsList(prevList => {
 			return prevList.map(sound => {
 				return sound.id === id
-					? { ...sound, title: e.target.value }
+					? { ...sound, name: e.target.value }
 					: sound;
 			});
 		});
@@ -146,34 +149,6 @@ function Editor({ audioContext }) {
 		});
 	};
 
-	// /**
-	//  * @param {ChangeEvent<HTMLInputElement>} e
-	//  * @param {number} id Sound ID.
-	//  */
-	// const handleMinIntervalChange = (e, id) => {
-	// 	setSoundsList(prevList => {
-	// 		return prevList.map(sound => {
-	// 			return sound.id === id
-	// 				? { ...sound, minInterval: +e.target.value }
-	// 				: sound;
-	// 		});
-	// 	});
-	// };
-
-	// /**
-	//  * @param {ChangeEvent<HTMLInputElement>} e
-	//  * @param {number} id Sound ID.
-	//  */
-	// const handleMaxIntervalChange = (e, id) => {
-	// 	setSoundsList(prevList => {
-	// 		return prevList.map(sound => {
-	// 			return sound.id === id
-	// 				? { ...sound, maxInterval: +e.target.value }
-	// 				: sound;
-	// 		});
-	// 	});
-	// };
-
 	/**
 	 * @param {Array} e New interval values
 	 * @param {number} id Sound ID.
@@ -189,35 +164,6 @@ function Editor({ audioContext }) {
 					}
 					: sound;
 			});
-		});
-	};
-
-	const handleAddSoundBtn = () => {
-		SoundAdding.selectFiles().then(files => {
-			let id = SoundAdding.getNewElementId(soundsList);
-
-			SoundAdding.addNewSoundsInSoundList(audioContext, soundsListState, files.map(file => ({
-				id: id++,
-				title: file.name.substring(0, file.name.lastIndexOf('.')),
-				fileName: file.name,
-				volume: DEFAULT_SOUND_VOLUME,
-				minInterval: DEFAULT_SOUND_MIN_INTERVAL,
-				maxInterval: DEFAULT_SOUND_MAX_INTERVAL,
-				effectsList: [
-					{
-						id: 0,
-						name: 'Echo',
-					},
-					{
-						id: 1,
-						name: 'Distortion',
-					},
-					{
-						id: 2,
-						name: 'Pitch Shift',
-					},
-				],
-			})));
 		});
 	};
 
@@ -256,7 +202,7 @@ function Editor({ audioContext }) {
 			title: sceneTitle,
 			sounds: soundsList.map(sound => {
 				return {
-					title: sound.title,
+					name: sound.name,
 					fileName: sound.fileName,
 					volume: sound.volume,
 					minInterval: sound.minInterval,
@@ -295,18 +241,18 @@ function Editor({ audioContext }) {
 
 
 	return (
-		<div className='editor'>
-			<SceneSidebar />
+		<div className="editor">
+			<SceneSidebar/>
 			<EditorContent>
-				<EditorTitlebar onSave={ handleSaveBtn } />
+				<EditorTitlebar onSave={ handleSaveBtn }/>
 				<input
-					className='editor__content_title'
-					type='text'
+					className="editor__content_title"
+					type="text"
 					value={ sceneTitle }
 					onChange={ (e) => handleOnTitleSceneChange(e) }
 				/>
 				<div
-					className='editor__content_sounds-list'
+					className="editor__content_sounds-list"
 					ref={ dropRef }
 					style={ { outline: isOver ? 'solid red 3px' : '' } } // placeholder
 				>
@@ -323,10 +269,9 @@ function Editor({ audioContext }) {
 							onEffectClick={ handleEffectClick }
 						/>
 					) }
-					<SoundAddBtn onClick={ handleAddSoundBtn } />
 				</div>
 			</EditorContent>
-		</div >
+		</div>
 	);
 }
 
