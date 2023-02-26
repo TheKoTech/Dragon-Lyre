@@ -10,9 +10,7 @@ export default class SoundAdding {
 	static addFilesInSoundList(audioContext, soundsListState, fileNames) {
 		const [soundsList] = soundsListState;
 
-		let id = this.getNewElementId(soundsList);
-		let newSounds = this.createDefaultSoundParameters(fileNames, id);
-
+		let newSounds = this.createDefaultSoundParameters(fileNames);
 		this.addNewSoundsInSoundList(audioContext, soundsListState, newSounds);
 	}
 
@@ -22,7 +20,7 @@ export default class SoundAdding {
 	 * @param {SoundParameters[]} newSounds
 	 */
 	static addNewSoundsInSoundList(audioContext, soundsListState, newSounds) {
-		const [soundsList, setSoundsList] = soundsListState;
+		const [_, setSoundsList] = soundsListState;
 
 		const soundPromises = newSounds.map(async sound => {
 			return {
@@ -33,22 +31,26 @@ export default class SoundAdding {
 		});
 
 		Promise.all(soundPromises).then(sounds => {
-			setSoundsList([
-				...soundsList,
-				...sounds,
-			]);
+			setSoundsList(prevList => {
+				let stardId = this.getNewElementId(prevList);
+				sounds.forEach(elem => {
+					elem.id = stardId++;
+				});
+				return [
+					...prevList,
+					...sounds,
+				]
+			});
 		});
 	}
 
 	/**
 	 * Creates SoundParameters with default fields from file names.
 	 * @param {string[]} fileNames
-	 * @param {number} startId First the sound ID and then plus one for the next ones.
 	 * @returns {SoundParameters[]}
 	 */
-	static createDefaultSoundParameters(fileNames, startId) {
+	static createDefaultSoundParameters(fileNames) {
 		return fileNames.map(fileName => ({
-			id: startId++,
 			title: fileName.substring(0, fileName.lastIndexOf('.')),
 			fileName: fileName,
 			volume: DEFAULT_SOUND_VOLUME,

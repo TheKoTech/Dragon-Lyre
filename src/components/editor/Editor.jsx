@@ -83,9 +83,7 @@ function Editor({ audioContext }) {
 	const [{ isOver }, dropRef] = useDrop(() => ({
 		accept: DD_TYPES.SIDEBAR_SOUND,
 		drop: item => {
-			console.log(soundsList);
 			SoundAdding.addFilesInSoundList(audioContext, soundsListState, [item.name + '.' + item.extension]);
-			console.log(soundsList);
 		},
 		collect: monitor => ({
 			isOver: monitor.isOver()
