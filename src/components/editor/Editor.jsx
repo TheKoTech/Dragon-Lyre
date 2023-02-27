@@ -10,7 +10,16 @@ import SceneSidebar from './Sidebar';
 import EditorTitlebar from './EditorTitlebar';
 import SoundAdding from './sound-adding';
 import SoundPlayback from './sound-playback';
-import { DD_TYPES, DEFAULT_SOUND_MAX_INTERVAL, DEFAULT_SOUND_MIN_INTERVAL, DEFAULT_SOUND_VOLUME } from './constants';
+import EffectAdding from '../effects/effect-adding';
+import {
+	DD_TYPES,
+	DEFAULT_ECHO_DELAY,
+	DEFAULT_SOUND_MAX_INTERVAL,
+	DEFAULT_SOUND_MIN_INTERVAL,
+	DEFAULT_SOUND_VOLUME
+} from './constants';
+import { EchoNode } from '../effects/echo-node';
+import { DistortionNode } from '../effects/distortion-node';
 
 
 /**
@@ -146,34 +155,6 @@ function Editor({ audioContext }) {
 		});
 	};
 
-	// /**
-	//  * @param {ChangeEvent<HTMLInputElement>} e
-	//  * @param {number} id Sound ID.
-	//  */
-	// const handleMinIntervalChange = (e, id) => {
-	// 	setSoundsList(prevList => {
-	// 		return prevList.map(sound => {
-	// 			return sound.id === id
-	// 				? { ...sound, minInterval: +e.target.value }
-	// 				: sound;
-	// 		});
-	// 	});
-	// };
-
-	// /**
-	//  * @param {ChangeEvent<HTMLInputElement>} e
-	//  * @param {number} id Sound ID.
-	//  */
-	// const handleMaxIntervalChange = (e, id) => {
-	// 	setSoundsList(prevList => {
-	// 		return prevList.map(sound => {
-	// 			return sound.id === id
-	// 				? { ...sound, maxInterval: +e.target.value }
-	// 				: sound;
-	// 		});
-	// 	});
-	// };
-
 	/**
 	 * @param {Array} e New interval values
 	 * @param {number} id Sound ID.
@@ -204,18 +185,8 @@ function Editor({ audioContext }) {
 				minInterval: DEFAULT_SOUND_MIN_INTERVAL,
 				maxInterval: DEFAULT_SOUND_MAX_INTERVAL,
 				effectsList: [
-					{
-						id: 0,
-						name: 'Echo',
-					},
-					{
-						id: 1,
-						name: 'Distortion',
-					},
-					{
-						id: 2,
-						name: 'Pitch Shift',
-					},
+					new EchoNode(audioContext),
+					new DistortionNode(audioContext)
 				],
 			})));
 		});
@@ -261,11 +232,12 @@ function Editor({ audioContext }) {
 					volume: sound.volume,
 					minInterval: sound.minInterval,
 					maxInterval: sound.maxInterval,
+					effectsList: sound.effectsList.map(effect => effect.getSaveData())
 				};
 			})
 		});
 
-		const saveFileName = sceneTitle.toLowerCase().replace(' ', '_') + '.json';
+		const saveFileName = sceneTitle + '.json';
 		// Add a checkmark animation in then block.
 		window['sceneAPI'].writeSceneSave(`./public/saves/${ saveFileName }`, jsonString).then();
 	}
@@ -288,17 +260,14 @@ function Editor({ audioContext }) {
 	 * @param {number} effectId
 	 */
 	function handleEffectClick(soundId, effectId) {
-		const sound = soundsList.find(sound => sound.id === soundId);
-		const effect = sound.effectsList.find(effect => effect.id === effectId);
-		console.log(`Effect ${ effect.name } clicked`);
 	}
 
 
 	return (
 		<div className='editor'>
-			<SceneSidebar />
+			<SceneSidebar/>
 			<EditorContent>
-				<EditorTitlebar onSave={ handleSaveBtn } />
+				<EditorTitlebar onSave={ handleSaveBtn }/>
 				<input
 					className='editor__content_title'
 					type='text'
@@ -323,10 +292,10 @@ function Editor({ audioContext }) {
 							onEffectClick={ handleEffectClick }
 						/>
 					) }
-					<SoundAddBtn onClick={ handleAddSoundBtn } />
+					<SoundAddBtn onClick={ handleAddSoundBtn }/>
 				</div>
 			</EditorContent>
-		</div >
+		</div>
 	);
 }
 

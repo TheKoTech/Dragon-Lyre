@@ -1,6 +1,9 @@
 import { DEFAULT_ECHO_DELAY, DEFAULT_ECHO_FILTER_FREQUENCY, DEFAULT_ECHO_GAIN } from '../editor/constants';
+import { EffectNode } from './effect-node';
 
-export class EchoNode {
+export class EchoNode extends EffectNode {
+
+	#name = "Echo";
 
 	#delayNode;
 	#gainNode;
@@ -10,15 +13,20 @@ export class EchoNode {
 	gain;
 	frequency;
 
-	constructor(audioContext) {
+	constructor(audioContext,
+	            delayTime = DEFAULT_ECHO_DELAY,
+	            gain = DEFAULT_ECHO_GAIN,
+	            frequency = DEFAULT_ECHO_FILTER_FREQUENCY) {
+		super();
+
 		this.#delayNode = audioContext.createDelay();
 		this.#gainNode = audioContext.createGain();
 		this.#filterNode = audioContext.createBiquadFilter();
 
-		this.#delayNode.delayTime.value = DEFAULT_ECHO_DELAY;
-		this.#gainNode.gain.value = DEFAULT_ECHO_GAIN;
+		this.#delayNode.delayTime.value = 0.1;
+		this.#gainNode.gain.value = 0.25;
 		this.#filterNode.type = 'highpass';
-		this.#filterNode.frequency.value = DEFAULT_ECHO_FILTER_FREQUENCY;
+		this.#filterNode.frequency.value = 1100;
 
 		this.delayTime = this.#delayNode.delayTime;
 		this.gain = this.#gainNode.gain;
@@ -41,5 +49,14 @@ export class EchoNode {
 		this.#gainNode.connect(destinationNode);
 
 		return destinationNode;
+	}
+
+	getSaveData() {
+		return {
+			name: this.#name,
+			delayTime: this.delayTime.value,
+			gain: this.gain.value,
+			frequency: this.frequency.value
+		}
 	}
 }
