@@ -7,6 +7,9 @@ import './Sound.css';
 import Slider from '../common/Slider';
 import DoubleSlider from '../common/DoubleSlider';
 import 'react-range-slider-input/dist/style.css';
+import { useDrop } from 'react-dnd';
+import { DD_TYPES } from './constants.jsx';
+
 
 /**
  * @param {Object} Sound
@@ -26,21 +29,21 @@ import 'react-range-slider-input/dist/style.css';
  * @param {function(soundId: number, effectId: number)} Sound.onEffectClick
  */
 function Sound({
-	               id,
-	               title,
-	               volume,
-	               minInterval,
-	               maxInterval,
-	               source,
-	               effectsList,
-	               onPlayBtn,
-	               onTitleChange,
-	               onVolumeChange,
-	               onIntervalChange,
-	               onDelete,
-	               onSoundEnd,
-	               onEffectClick,
-               }) {
+	id,
+	title,
+	volume,
+	minInterval,
+	maxInterval,
+	source,
+	effectsList,
+	onPlayBtn,
+	onTitleChange,
+	onVolumeChange,
+	onIntervalChange,
+	onDelete,
+	onSoundEnd,
+	onEffectClick,
+}) {
 
 	/**
 	 * @type [boolean, Dispatch<SetStateAction<boolean>>]
@@ -57,6 +60,11 @@ function Sound({
 	 */
 	const timeToStartSoundState = useState(undefined);
 	const [soundStartTime, setSoundStartTime] = timeToStartSoundState;
+
+	const [{ isOver }, dropRef] = useDrop(() => ({
+		accept: DD_TYPES.SIDEBAR_EFFECT,
+		drop: effect => { console.log(`Effect ${ effect.name } was dropped on sound ${ title }`) }
+	}));
 
 	useEffect(() => {
 		if (soundStartTime !== undefined) {
@@ -78,7 +86,7 @@ function Sound({
 	}
 
 	return (
-		<span className="sound">
+		<div className="sound" ref={ dropRef }>
 			<div className="sound-title">
 				<input
 					type="button"
@@ -90,8 +98,8 @@ function Sound({
 					value={ title }
 					onChange={ (e) => onTitleChange(e, id) }
 				/>
-				<IconButton iconName={ 'Effects' } onClick={ () => setParamsTab(prevState => !prevState) }/>
-				<IconButton iconName={ 'Options' } onClick={ () => setPopupMenuIsShown(true) }/>
+				<IconButton iconName={ 'Effects' } onClick={ () => setParamsTab(prevState => !prevState) } />
+				<IconButton iconName={ 'Options' } onClick={ () => setPopupMenuIsShown(true) } />
 			</div>
 			<PopupMenu
 				show={ popupMenuIsShown }
@@ -134,7 +142,7 @@ function Sound({
 				/>
 			)
 			}
-		</span>
+		</div>
 	);
 }
 

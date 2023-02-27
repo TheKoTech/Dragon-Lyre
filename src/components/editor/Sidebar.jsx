@@ -3,6 +3,7 @@ import './Sidebar.css';
 import SidebarSound from './SidebarSound';
 import IconButton from '../common/IconButton';
 import SearchBar from '../common/SearchBar';
+import SidebarEffect from './SidebarEffect';
 
 function SceneSidebar() {
 	/**
@@ -17,6 +18,19 @@ function SceneSidebar() {
 	/** @type [FileParameters[], Dispatch<SetStateAction<FileParameters[]>>]*/
 	const [soundsList, setSoundsList] = useState([]);
 	const [searchQuery, setSearchQuery] = useState('');
+	const [currentTab, setCurrentTab] = useState('sounds');
+
+	const effectsList = [
+		{
+			name: `Echo`,
+		},
+		{
+			name: `Distortion`,
+		},
+		{
+			name: `Distance`,
+		},
+	]
 
 	useEffect(() => {
 		const files = window['sceneAPI'].getFilesFromFolder('./public/sounds');
@@ -53,35 +67,43 @@ function SceneSidebar() {
 	return (
 		<div className="sidebar">
 			<div className="sidebar__tabs">
-				<IconButton iconName="Sound" onClick={ () => {
-				} }/>
+				<IconButton iconName="Sound" onClick={ () => { setCurrentTab('sounds') } } />
+				<IconButton iconName="Temp" onClick={ () => { setCurrentTab('effects') } } />
+				<IconButton iconName="Temp" onClick={ () => { setCurrentTab('templates') } } />
 			</div>
 			<SearchBar
-				placeholder="Search sounds..."
-				onChange={ (e) => {
-					setSearchQuery(e.target.value);
-				} }
+				placeholder={ `Search ${ currentTab }...` }
+				onChange={ (e) => setSearchQuery(e.target.value) }
 			/>
 			<div className="sidebar__sounds scrollable-y">
-				{ soundsList.map((props, i) =>
-					<SidebarSound
-						key={ i }
-						name={ props.name }
-						extension={ props.extension }
-						// todo: read tags from a file
-						tags={ [
-							{
-								label: 'Nature',
-								color: 'green'
-							},
-							{
-								label: 'Animals',
-								color: 'orange'
+				{ currentTab === 'sounds' ? (
+					soundsList.map((props, i) =>
+						<SidebarSound
+							key={ i }
+							{ ...props }
+							// todo: read tags from a file
+							tags={ [
+								{
+									label: 'Nature',
+									color: 'green',
+								},
+								{
+									label: 'Animals',
+									color: 'orange',
+								}
+							]
 							}
-						]
-						}
-					/>
-				) }
+						/>
+					)
+				) : null }
+				{ currentTab === 'effects' ? (
+					effectsList.map((prop, i) =>
+						<SidebarEffect
+							key={ i }
+							{ ...prop }
+							effect={ prop } />
+					)
+				) : null }
 			</div>
 		</div>
 	);

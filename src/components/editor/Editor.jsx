@@ -26,7 +26,7 @@ function Editor({ audioContext }) {
 	/**
 	 * @typedef {Object} SoundParameters
 	 * @property {number} id Sound ID.
-	 * @property {string} name Sound name in the app.
+	 * @property {string} title Sound name in the app.
 	 * @property {string} fileName File name in the system.
 	 * @property {number} volume Sound volume (in the range from 0 to 1).
 	 * @property {number | undefined} startedAt Fractional number representing the start time of the sound (by time in
@@ -69,7 +69,7 @@ function Editor({ audioContext }) {
 			SoundAdding.addNewSoundsInSoundList(audioContext, soundsListState, json['sounds'].map(soundJson => {
 				return {
 					id: id++,
-					name: soundJson.name,
+					title: soundJson.title,
 					fileName: soundJson.fileName,
 					volume: soundJson.volume,
 					minInterval: soundJson.minInterval,
@@ -103,7 +103,7 @@ function Editor({ audioContext }) {
 		setSoundsList(prevList => {
 			return prevList.map(sound => {
 				return sound.id === id
-					? { ...sound, name: e.target.value }
+					? { ...sound, title: e.target.value }
 					: sound;
 			});
 		});
@@ -200,7 +200,7 @@ function Editor({ audioContext }) {
 			title: sceneTitle,
 			sounds: soundsList.map(sound => {
 				return {
-					name: sound.name,
+					title: sound.title,
 					fileName: sound.fileName,
 					volume: sound.volume,
 					minInterval: sound.minInterval,
@@ -240,9 +240,9 @@ function Editor({ audioContext }) {
 
 	return (
 		<div className="editor">
-			<SceneSidebar/>
+			<SceneSidebar />
 			<EditorContent>
-				<EditorTitlebar onSave={ handleSaveBtn }/>
+				<EditorTitlebar onSave={ handleSaveBtn } />
 				<input
 					className="editor__content_title"
 					type="text"
