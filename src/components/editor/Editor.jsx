@@ -10,14 +10,7 @@ import SceneSidebar from './Sidebar';
 import EditorTitlebar from './EditorTitlebar';
 import SoundAdding from './sound-adding';
 import SoundPlayback from './sound-playback';
-import EffectAdding from '../effects/effect-adding';
-import {
-	DD_TYPES,
-	DEFAULT_ECHO_DELAY,
-	DEFAULT_SOUND_MAX_INTERVAL,
-	DEFAULT_SOUND_MIN_INTERVAL,
-	DEFAULT_SOUND_VOLUME
-} from './constants';
+import { ddTypes, soundDefaults } from './constants';
 import { EchoNode } from '../effects/echo-node';
 import { DistortionNode } from '../effects/distortion-node';
 
@@ -91,7 +84,7 @@ function Editor({ audioContext }) {
 	}, []);
 
 	const [{ isOver }, dropRef] = useDrop(() => ({
-		accept: DD_TYPES.SIDEBAR_SOUND,
+		accept: ddTypes.SIDEBAR_SOUND,
 		drop: item => console.log({ soundTitle: item.title, filePath: item.path }),
 		collect: monitor => ({
 			isOver: monitor.isOver()
@@ -181,12 +174,20 @@ function Editor({ audioContext }) {
 				id: id++,
 				title: file.name.substring(0, file.name.lastIndexOf('.')),
 				fileName: file.name,
-				volume: DEFAULT_SOUND_VOLUME,
-				minInterval: DEFAULT_SOUND_MIN_INTERVAL,
-				maxInterval: DEFAULT_SOUND_MAX_INTERVAL,
+				volume: soundDefaults.SOUND_VOLUME,
+				minInterval: soundDefaults.SOUND_MIN_INTERVAL,
+				maxInterval: soundDefaults.SOUND_MAX_INTERVAL,
 				effectsList: [
-					new EchoNode(audioContext),
-					new DistortionNode(audioContext)
+					{
+						id: 0,
+						name: 'Echo',
+						node: new EchoNode(audioContext),
+					},
+					{
+						id: 1,
+						name: 'Distortion',
+						node: new DistortionNode(audioContext)
+					}
 				],
 			})));
 		});
@@ -204,7 +205,8 @@ function Editor({ audioContext }) {
 	};
 
 	/**
-	 * @param {number} id
+	 * Replaces the old sound with the one just created in the list of sounds.
+	 * @param {number} id ID of the sound to be replaced.
 	 */
 	const handleSoundEnd = (id) => {
 		const sound = soundsList.find(sound => sound.id === id);
@@ -220,7 +222,8 @@ function Editor({ audioContext }) {
 	};
 
 	/**
-	 * @param {MouseEvent<HTMLButtonElement>} e
+	 * Saves data about the entire scene to a json file.
+	 * @param {MouseEvent<HTMLButtonElement>} e Mouse click event.
 	 */
 	function handleSaveBtn(e) {
 		const jsonString = JSON.stringify({
@@ -243,12 +246,12 @@ function Editor({ audioContext }) {
 	}
 
 	/**
-	 *
-	 * @param e
+	 * Renames the file in which the scene data is saved.
+	 * @param {ChangeEvent<HTMLInputElement>} e Input change event.
 	 */
 	function handleOnTitleSceneChange(e) {
-		const oldName = './public/saves/' + sceneTitle.toLowerCase().replace(' ', '_') + '.json';
-		const newName = './public/saves/' + e.target.value.toLowerCase().replace(' ', '_') + '.json';
+		const oldName = './public/saves/' + sceneTitle + '.json';
+		const newName = './public/saves/' + e.target.value + '.json';
 		// Add a checkmark animation in then block.
 		window['sceneAPI'].renameSceneSave(oldName, newName).then();
 
@@ -264,18 +267,18 @@ function Editor({ audioContext }) {
 
 
 	return (
-		<div className='editor'>
+		<div className="editor">
 			<SceneSidebar/>
 			<EditorContent>
 				<EditorTitlebar onSave={ handleSaveBtn }/>
 				<input
-					className='editor__content_title'
-					type='text'
+					className="editor__content_title"
+					type="text"
 					value={ sceneTitle }
 					onChange={ (e) => handleOnTitleSceneChange(e) }
 				/>
 				<div
-					className='editor__content_sounds-list'
+					className="editor__content_sounds-list"
 					ref={ dropRef }
 					style={ { outline: isOver ? 'solid red 3px' : '' } } // placeholder
 				>

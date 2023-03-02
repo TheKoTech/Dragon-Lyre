@@ -1,7 +1,7 @@
 import { EffectNode } from './effect-node';
-import { DEFAULT_DISTORTION_K } from '../editor/constants';
+import { effectDefaults } from '../editor/constants';
 
-export class DistortionNode extends EffectNode {
+export class DistortionNode extends Classes([EffectNode, AudioNode]) {
 
 	#name = 'Distortion';
 
@@ -10,12 +10,13 @@ export class DistortionNode extends EffectNode {
 
 	/**
 	 * @param {AudioContext} audioContext
-	 * @param {number} k
+	 * @param options
 	 */
-	constructor(audioContext, k = 50) {
+	constructor(audioContext, ...options) {
 		super();
 
 		this.#waveShaperNode = audioContext.createWaveShaper();
+		const k = params[0] ? params[0] : effectDefaults.DISTORTION_K;
 		this.setDistortionCurve(k);
 	}
 
@@ -23,7 +24,7 @@ export class DistortionNode extends EffectNode {
 	 * Formula `((3 + k) × x × 20 × (π ÷ 180)) / (π + k × | x |)` applies to the sound curve.
 	 * @param {number} k
 	 */
-	setDistortionCurve(k ) {
+	setDistortionCurve(k) {
 		const n_samples = 44100;
 		const curve = new Float32Array(n_samples);
 		const deg = Math.PI / 180;
@@ -53,7 +54,9 @@ export class DistortionNode extends EffectNode {
 	getSaveData() {
 		return {
 			name: this.#name,
-			k: this.#k
-		}
+			params: {
+				k: this.#k
+			}
+		};
 	}
 }

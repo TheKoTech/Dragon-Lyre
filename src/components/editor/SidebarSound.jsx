@@ -1,6 +1,6 @@
 import React from 'react';
 import { useDrag } from 'react-dnd';
-import { DD_TYPES } from './constants.jsx';
+import { ddTypes } from './constants.jsx';
 import './SidebarSound.css';
 
 function Tag({ label, color }) {
@@ -17,7 +17,7 @@ function Tag({ label, color }) {
 function SidebarSound({ title, path, tags }) {
 
 	const [{ isDragging }, dragRef] = useDrag(() => ({
-		type: DD_TYPES.SIDEBAR_SOUND,
+		type: ddTypes.SIDEBAR_SOUND,
 		item: {
 			title: title,
 			path: path

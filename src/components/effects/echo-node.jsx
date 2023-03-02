@@ -1,9 +1,9 @@
-import { DEFAULT_ECHO_DELAY, DEFAULT_ECHO_FILTER_FREQUENCY, DEFAULT_ECHO_GAIN } from '../editor/constants';
 import { EffectNode } from './effect-node';
+import { effectDefaults } from '../editor/constants';
 
 export class EchoNode extends EffectNode {
 
-	#name = "Echo";
+	#name = 'Echo';
 
 	#delayNode;
 	#gainNode;
@@ -13,20 +13,21 @@ export class EchoNode extends EffectNode {
 	gain;
 	frequency;
 
-	constructor(audioContext,
-	            delayTime = DEFAULT_ECHO_DELAY,
-	            gain = DEFAULT_ECHO_GAIN,
-	            frequency = DEFAULT_ECHO_FILTER_FREQUENCY) {
+	constructor(audioContext, ...params) {
 		super();
 
 		this.#delayNode = audioContext.createDelay();
 		this.#gainNode = audioContext.createGain();
 		this.#filterNode = audioContext.createBiquadFilter();
 
-		this.#delayNode.delayTime.value = 0.1;
-		this.#gainNode.gain.value = 0.25;
+		const delayTime = params[0] ? params[0] : effectDefaults.ECHO_DELAY;
+		const gain = params[1] ? params[1] : effectDefaults.ECHO_GAIN;
+		const frequency = params[2] ? params[2] : effectDefaults.ECHO_FILTER_FREQUENCY;
+
+		this.#delayNode.delayTime.value = delayTime;
+		this.#gainNode.gain.value = gain;
 		this.#filterNode.type = 'highpass';
-		this.#filterNode.frequency.value = 1100;
+		this.#filterNode.frequency.value = frequency;
 
 		this.delayTime = this.#delayNode.delayTime;
 		this.gain = this.#gainNode.gain;
@@ -44,19 +45,36 @@ export class EchoNode extends EffectNode {
 	 * @returns {AudioNode} Reference to the destination node.
 	 */
 	connectBetween(sourceNode, destinationNode) {
-		sourceNode.connect(this.#delayNode);
-		sourceNode.connect(destinationNode);
-		this.#gainNode.connect(destinationNode);
+
 
 		return destinationNode;
+	}
+
+	/**
+	 * Connect the source node to the echo.
+	 * @param {AudioNode} sourceNode AudioNode which connect to EchoNode.
+	 */
+	connectFrom(sourceNode) {
+		sourceNode.connect(this.#delayNode);
+		sourceNode.connect(destinationNode);
+	}
+
+	/**
+	 * Connect the echo node to the destination.
+	 * @param {AudioNode} destinationNode AudioNode to which to connect.
+	 */
+	connectTo(destinationNode) {
+		this.#gainNode.connect(destinationNode);
 	}
 
 	getSaveData() {
 		return {
 			name: this.#name,
-			delayTime: this.delayTime.value,
-			gain: this.gain.value,
-			frequency: this.frequency.value
-		}
+			params: {
+				delayTime: this.delayTime.value,
+				gain: this.gain.value,
+				frequency: this.frequency.value
+			}
+		};
 	}
 }

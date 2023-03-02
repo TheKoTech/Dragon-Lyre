@@ -1,6 +1,6 @@
 export class EffectNode {
 
-	#name = 'Effect'
+	#name = 'Effect';
 
 	/**
 	 * Connect the source node to the destination.
@@ -16,7 +16,8 @@ export class EffectNode {
 
 	getSaveData() {
 		return {
-			name: this.#name
+			name: this.#name,
+			params: {}
 		};
 	}
 }
