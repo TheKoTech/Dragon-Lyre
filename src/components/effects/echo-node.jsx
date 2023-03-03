@@ -1,80 +1,44 @@
-import { EffectNode } from './effect-node';
 import { effectDefaults } from '../editor/constants';
 
-export class EchoNode extends EffectNode {
+export function EchoNode(audioContext, options) {
+	options = options || {};
 
-	#name = 'Echo';
+	this.name = 'Echo';
+	this.delayNode = audioContext.createDelay();
+	this.gainNode = audioContext.createGain();
+	this.filterNode = audioContext.createBiquadFilter();
 
-	#delayNode;
-	#gainNode;
-	#filterNode;
+	this.delayNode.delayTime.value = options.delay || effectDefaults.ECHO_DELAY_TIME;
+	this.gainNode.gain.value = options.gain || effectDefaults.ECHO_GAIN;
+	this.filterNode.type = 'highpass';
+	this.filterNode.frequency.value = options.frequency || effectDefaults.ECHO_FREQUENCY;
 
-	delayTime;
-	gain;
-	frequency;
+	this.connect(this.delayNode).connect(this.gainNode).connect(this.filterNode);
+	this.filterNode.connect(this.delayNode);
+	this.filterNode.connect(this);
 
-	constructor(audioContext, ...params) {
-		super();
+	// this.connect(this.delayNode);
+	// this.delayNode.connect(this.gainNode).connect(this.filterNode).connect(this.delayNode);
+	// this.filterNode.connect(this);
 
-		this.#delayNode = audioContext.createDelay();
-		this.#gainNode = audioContext.createGain();
-		this.#filterNode = audioContext.createBiquadFilter();
-
-		const delayTime = params[0] ? params[0] : effectDefaults.ECHO_DELAY;
-		const gain = params[1] ? params[1] : effectDefaults.ECHO_GAIN;
-		const frequency = params[2] ? params[2] : effectDefaults.ECHO_FILTER_FREQUENCY;
-
-		this.#delayNode.delayTime.value = delayTime;
-		this.#gainNode.gain.value = gain;
-		this.#filterNode.type = 'highpass';
-		this.#filterNode.frequency.value = frequency;
-
-		this.delayTime = this.#delayNode.delayTime;
-		this.gain = this.#gainNode.gain;
-		this.frequency = this.#filterNode.frequency;
-
-		this.#delayNode.connect(this.#gainNode);
-		this.#gainNode.connect(this.#filterNode);
-		this.#filterNode.connect(this.#delayNode);
-	}
-
-	/**
-	 * Connect the echo node to the destination.
-	 * @param {AudioNode} sourceNode AudioNode which connect to EchoNode.
-	 * @param {AudioNode} destinationNode AudioNode to which to connect.
-	 * @returns {AudioNode} Reference to the destination node.
-	 */
-	connectBetween(sourceNode, destinationNode) {
-
-
-		return destinationNode;
-	}
-
-	/**
-	 * Connect the source node to the echo.
-	 * @param {AudioNode} sourceNode AudioNode which connect to EchoNode.
-	 */
-	connectFrom(sourceNode) {
-		sourceNode.connect(this.#delayNode);
-		sourceNode.connect(destinationNode);
-	}
-
-	/**
-	 * Connect the echo node to the destination.
-	 * @param {AudioNode} destinationNode AudioNode to which to connect.
-	 */
-	connectTo(destinationNode) {
-		this.#gainNode.connect(destinationNode);
-	}
-
-	getSaveData() {
+	this.getSaveData = () => {
 		return {
-			name: this.#name,
-			params: {
-				delayTime: this.delayTime.value,
-				gain: this.gain.value,
-				frequency: this.frequency.value
+			name: this.name,
+			options: {
+				delayTime: this.delayNode.delayTime.value,
+				gain: this.gainNode.gain.value,
+				frequency: this.filterNode.frequency.value
 			}
 		};
 	}
+}
+
+AudioContext.prototype.createEcho = function () {
+	return EchoNodeFactory(this);
+};
+
+function EchoNodeFactory(audioContext) {
+	let gainNode = audioContext.createGain();
+	EchoNode.call(gainNode, audioContext);
+	return gainNode;
 }

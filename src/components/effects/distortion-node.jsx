@@ -1,30 +1,20 @@
-import { EffectNode } from './effect-node';
 import { effectDefaults } from '../editor/constants';
 
-export class DistortionNode extends Classes([EffectNode, AudioNode]) {
+export function DistortionNode(audioContext, options) {
+	options = options || {};
 
-	#name = 'Distortion';
+	this.name = 'Distortion';
+	this.waveShaperNode = audioContext.createWaveShaper();
 
-	#waveShaperNode;
-	#k;
+	this.setDistortionCurve(options.k || effectDefaults.DISTORTION_K);
 
-	/**
-	 * @param {AudioContext} audioContext
-	 * @param options
-	 */
-	constructor(audioContext, ...options) {
-		super();
-
-		this.#waveShaperNode = audioContext.createWaveShaper();
-		const k = params[0] ? params[0] : effectDefaults.DISTORTION_K;
-		this.setDistortionCurve(k);
-	}
+	this.connect(this.waveShaperNode).connect(this);
 
 	/**
 	 * Formula `((3 + k) × x × 20 × (π ÷ 180)) / (π + k × | x |)` applies to the sound curve.
 	 * @param {number} k
 	 */
-	setDistortionCurve(k) {
+	this.setDistortionCurve = (k) => {
 		const n_samples = 44100;
 		const curve = new Float32Array(n_samples);
 		const deg = Math.PI / 180;
@@ -34,29 +24,26 @@ export class DistortionNode extends Classes([EffectNode, AudioNode]) {
 			curve[i] = ((3 + k) * x * 20 * deg) / (Math.PI + k * Math.abs(x));
 		}
 
-		this.#k = k;
-		this.#waveShaperNode.curve = curve;
-	}
+		this.k = k;
+		this.waveShaperNode.curve = curve;
+	};
 
-	/**
-	 * Connect the distortion node to the destination.
-	 * @param {AudioNode} sourceNode AudioNode which connect to DistortionNode.
-	 * @param {AudioNode} destinationNode AudioNode to which to connect.
-	 * @returns {AudioNode} Reference to the destination node.
-	 */
-	connectBetween(sourceNode, destinationNode) {
-		sourceNode.connect(this.#waveShaperNode);
-		this.#waveShaperNode.connect(destinationNode);
-
-		return destinationNode;
-	}
-
-	getSaveData() {
+	this.getSaveData = () => {
 		return {
-			name: this.#name,
-			params: {
-				k: this.#k
+			name: this.name,
+			options: {
+				k: this.k
 			}
 		};
-	}
+	};
+}
+
+AudioContext.prototype.createDistortion = function () {
+	return DistortionNodeFactory(this);
+};
+
+function DistortionNodeFactory(audioContext) {
+	let gainNode = audioContext.createGain();
+	DistortionNode.call(gainNode, audioContext);
+	return gainNode;
 }
