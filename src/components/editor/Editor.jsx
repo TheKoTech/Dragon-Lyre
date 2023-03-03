@@ -11,8 +11,6 @@ import EditorTitlebar from './EditorTitlebar';
 import SoundAdding from './sound-adding';
 import SoundPlayback from './sound-playback';
 import { ddTypes, soundDefaults } from './constants';
-import { EchoNode } from '../effects/echo-node';
-import { DistortionNode } from '../effects/distortion-node';
 
 
 /**
@@ -41,11 +39,18 @@ function Editor({ audioContext }) {
 	 * @property {number} maxInterval Maximum interval between sound repetitions (in seconds).
 	 * @property {AudioBuffer} buffer An object that contains all information about the sound file. From it, you can
 	 *     get AudioBufferSourceNode.
-	 * @property {GainNode | undefined} gainNode An object that allowing you to control the volume of the sound.
+	 * @property {GainNode | undefined} gain An object that allowing you to control the volume of the sound.
 	 *     Connected to the AudioContext
 	 * @property {AudioBufferSourceNode | undefined} source An object that represents a thread that directly controls
 	 *     audio playback. Connected to GainNode.
-	 * @property {Object} effectsList List containing effect nodes.
+	 * @property {EffectParameters[]} effectsList List containing effect nodes.
+	 */
+
+	/**
+	 * @typedef {Object} EffectParameters
+	 * @property {number} id Effect ID.
+	 * @property {string} name Effect name in the app.
+	 * @property {GainNode | undefined} node An object that contains the implementation of one of the effects
 	 */
 
 
@@ -135,8 +140,8 @@ function Editor({ audioContext }) {
 	 */
 	const handleVolumeChange = (e, id) => {
 		const sound = soundsList.find(sound => sound.id === id);
-		if (sound.gainNode) {
-			sound.gainNode.gain.value = +e.target.value;
+		if (sound.gain) {
+			sound.gain.gain.value = +e.target.value;
 		}
 
 		setSoundsList(prevList => {
@@ -180,13 +185,8 @@ function Editor({ audioContext }) {
 				effectsList: [
 					{
 						id: 0,
-						name: 'Echo',
-						node: new EchoNode(audioContext),
-					},
-					{
-						id: 1,
-						name: 'Distortion',
-						node: new DistortionNode(audioContext)
+						name: "Echo",
+						node: undefined
 					}
 				],
 			})));
