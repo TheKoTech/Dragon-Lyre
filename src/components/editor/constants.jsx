@@ -5,9 +5,9 @@ export const soundDefaults = {
 }
 
 export const effectDefaults = {
-	ECHO_DELAY: 0.1,
+	ECHO_DELAY_TIME: 0.1,
 	ECHO_GAIN: 0.25,
-	ECHO_FILTER_FREQUENCY: 1100,
+	ECHO_FREQUENCY: 1100,
 
 	DISTORTION_K: 50
 }
