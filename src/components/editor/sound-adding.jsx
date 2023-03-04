@@ -1,4 +1,4 @@
-import { DEFAULT_SOUND_MAX_INTERVAL, DEFAULT_SOUND_MIN_INTERVAL, DEFAULT_SOUND_VOLUME } from './constants';
+import { soundDefaults } from './constants';
 
 export default class SoundAdding {
 
@@ -7,10 +7,8 @@ export default class SoundAdding {
 	 * @param {string[]} fileNames
 	 */
 	static addFilesInSoundList(soundsListState, fileNames) {
-		const [soundsList] = soundsListState;
-
 		let newSounds = this.createDefaultSoundParameters(fileNames);
-		this.addNewSoundsInSoundList(audioContext, soundsListState, newSounds);
+		this.addNewSoundsInSoundList(soundsListState, newSounds);
 	}
 
 	/**
@@ -30,9 +28,9 @@ export default class SoundAdding {
 
 		Promise.all(soundPromises).then(sounds => {
 			setSoundsList(prevList => {
-				let stardId = this.getNewElementId(prevList);
+				let startId = this.getNewElementId(prevList);
 				sounds.forEach(elem => {
-					elem.id = stardId++;
+					elem.id = startId++;
 				});
 				return [
 					...prevList,
@@ -51,9 +49,9 @@ export default class SoundAdding {
 		return fileNames.map(fileName => ({
 			title: fileName.substring(0, fileName.lastIndexOf('.')),
 			fileName: fileName,
-			volume: DEFAULT_SOUND_VOLUME,
-			minInterval: DEFAULT_SOUND_MIN_INTERVAL,
-			maxInterval: DEFAULT_SOUND_MAX_INTERVAL,
+			volume: soundDefaults.SOUND_VOLUME,
+			minInterval: soundDefaults.SOUND_MIN_INTERVAL,
+			maxInterval: soundDefaults.SOUND_MAX_INTERVAL,
 			effectsList: [],
 		}));
 	}

@@ -11,7 +11,7 @@ import SoundAdding from './sound-adding';
 import SoundPlayback from './sound-playback';
 import SoundSaving from './sound-saving';
 import SoundLoading from './sound-loading';
-import { ddTypes, soundDefaults } from './constants';
+import { ddTypes } from './constants';
 
 
 function Editor() {
@@ -47,7 +47,7 @@ function Editor() {
 	 * @typedef {Object} EffectParameters
 	 * @property {number} id Effect ID.
 	 * @property {string} name Effect name in the app.
-	 * @property {GainNode | undefined} node An object that contains the implementation of one of the effects
+	 * @property {GainNode | undefined} node An object that contains the implementation of one of the effects.
 	 */
 
 
@@ -156,28 +156,6 @@ function Editor() {
 					}
 					: sound;
 			});
-		});
-	};
-
-	const handleAddSoundBtn = () => {
-		SoundAdding.selectFiles().then(files => {
-			let id = SoundAdding.getNewElementId(soundsList);
-
-			SoundAdding.addNewSoundsInSoundList(soundsListState, files.map(file => ({
-				id: id++,
-				title: file.name.substring(0, file.name.lastIndexOf('.')),
-				fileName: file.name,
-				volume: soundDefaults.SOUND_VOLUME,
-				minInterval: soundDefaults.SOUND_MIN_INTERVAL,
-				maxInterval: soundDefaults.SOUND_MAX_INTERVAL,
-				effectsList: [
-					{
-						id: 0,
-						name: 'Echo',
-						node: undefined
-					}
-				],
-			})));
 		});
 	};
 
