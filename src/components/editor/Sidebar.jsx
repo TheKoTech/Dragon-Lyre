@@ -1,19 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import './Sidebar.css';
 import SidebarSound from './SidebarSound';
-import IconButton from '../common/IconButton'
+import IconButton from '../common/IconButton';
 import SearchBar from '../common/SearchBar';
 
 function SceneSidebar() {
 	/**
 	 * @typedef {Object} FileParameters
-	 * @property {number} id
-	 * @property {string} title
-	 * @property {string} path
+	 * @property {string} name File name without extension.
+	 * @property {string} extension File extension without dot.
 	 */
 
-	/** @type [FileParameters[], Dispatch<SetStateAction<FileParameters[]>>]*/
-	const [fileList, setFileList] = useState([]);
+	/** @type [FileParameters[], Dispatch<SetStateAction<FileParameters[]>>] */
+	const fileListState = useState([]);
+	const [fileList, setFileList] = fileListState;
 	/** @type [FileParameters[], Dispatch<SetStateAction<FileParameters[]>>]*/
 	const [soundsList, setSoundsList] = useState([]);
 	const [searchQuery, setSearchQuery] = useState('');
@@ -21,11 +21,10 @@ function SceneSidebar() {
 	useEffect(() => {
 		const files = window['sceneAPI'].getFilesFromFolder('./public/sounds');
 		files.then(resolve => {
-			setFileList(resolve.map((file, i) => {
+			setFileList(resolve.map(file => {
 				return {
-					id: i,
-					title: file.substring(0, file.lastIndexOf('.')),
-					path: './public/sounds/' + file
+					name: file.substring(0, file.lastIndexOf('.')),
+					extension: file.substring(file.lastIndexOf('.') + 1)
 				};
 			}));
 		});
@@ -43,29 +42,32 @@ function SceneSidebar() {
 
 	// todo: write the fuzzy search algo
 	/**
-	 * Currently filters `fileList` by the given `query`. Supposed to search through `fileList` and fuzzily filter them.
-	 * @param {string} query Search query
+	 * Filters `fileList` by the given `query`. Supposed to search through `fileList` and fuzzily filter them.
+	 * @param {string} query Search query.
 	 * @returns {FileParameters[]}
 	 */
 	function fuzzySearchSounds(query) {
-		return [...fileList.filter((file) => file.title.includes(query))];
+		return [...fileList.filter((file) => file.name.includes(query))];
 	}
 
 	return (
-		<div className='sidebar'>
-			<div className='sidebar__tabs'>
-				<IconButton iconName='Sound' onClick={ () => { } } />
+		<div className="sidebar">
+			<div className="sidebar__tabs">
+				<IconButton iconName="Sound" onClick={ () => {
+				} }/>
 			</div>
 			<SearchBar
-				placeholder='Search sounds...'
-				onChange={ (e) => { setSearchQuery(e.target.value) } }
+				placeholder="Search sounds..."
+				onChange={ (e) => {
+					setSearchQuery(e.target.value);
+				} }
 			/>
-			<div className='sidebar__sounds scrollable-y'>
+			<div className="sidebar__sounds scrollable-y">
 				{ soundsList.map((props, i) =>
 					<SidebarSound
 						key={ i }
-						title={ props.title }
-						path={ props.path }
+						name={ props.name }
+						extension={ props.extension }
 						// todo: read tags from a file
 						tags={ [
 							{

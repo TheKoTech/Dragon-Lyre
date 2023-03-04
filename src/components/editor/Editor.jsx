@@ -3,7 +3,6 @@ import { useDrop } from 'react-dnd';
 import './Editor.css';
 
 import Sound from './Sound';
-import SoundAddBtn from '../common/SoundAddBtn';
 import SceneSidebar from './Sidebar';
 import EditorContent from './EditorContent';
 import EditorTitlebar from './EditorTitlebar';
@@ -25,7 +24,7 @@ function Editor() {
 	/**
 	 * @typedef {Object} SoundParameters
 	 * @property {number} id Sound ID.
-	 * @property {string} title Sound name in the app.
+	 * @property {string} name Sound name in the app.
 	 * @property {string} fileName File name in the system.
 	 * @property {number} volume Sound volume (in the range from 0 to 1).
 	 * @property {number | undefined} startedAt Fractional number representing the start time of the sound (by time in
@@ -77,7 +76,9 @@ function Editor() {
 
 	const [{ isOver }, dropRef] = useDrop(() => ({
 		accept: ddTypes.SIDEBAR_SOUND,
-		drop: item => console.log({ soundTitle: item.title, filePath: item.path }),
+		drop: item => {
+			SoundAdding.addFilesInSoundList(soundsListState, [item.name + '.' + item.extension]);
+		},
 		collect: monitor => ({
 			isOver: monitor.isOver()
 		})
@@ -96,7 +97,7 @@ function Editor() {
 		setSoundsList(prevList => {
 			return prevList.map(sound => {
 				return sound.id === id
-					? { ...sound, title: e.target.value }
+					? { ...sound, name: e.target.value }
 					: sound;
 			});
 		});
@@ -269,7 +270,6 @@ function Editor() {
 							onEffectClick={ handleEffectClick }
 						/>
 					) }
-					<SoundAddBtn onClick={ handleAddSoundBtn }/>
 				</div>
 			</EditorContent>
 		</div>

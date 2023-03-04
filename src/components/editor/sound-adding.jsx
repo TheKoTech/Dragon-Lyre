@@ -1,27 +1,25 @@
+import { DEFAULT_SOUND_MAX_INTERVAL, DEFAULT_SOUND_MIN_INTERVAL, DEFAULT_SOUND_VOLUME } from './constants';
+
 export default class SoundAdding {
 
 	/**
-	 * @returns {Promise<File[]>} A promise of a file or array of files if the multiple parameter is true.
+	 * @param {[SoundParameters[], Dispatch<SetStateAction<SoundParameters[]>>]} soundsListState
+	 * @param {string[]} fileNames
 	 */
-	static selectFiles() {
-		return new Promise(resolve => {
-			const input = document.createElement('input');
-			input.type = 'file';
-			input.multiple = true;
+	static addFilesInSoundList(soundsListState, fileNames) {
+		const [soundsList] = soundsListState;
 
-			input.onchange = () => {
-				resolve(Array.from(input.files));
-			};
-
-			input.click();
-		});
+		let newSounds = this.createDefaultSoundParameters(fileNames);
+		this.addNewSoundsInSoundList(audioContext, soundsListState, newSounds);
 	}
 
 	/**
-	 * @param {[SoundParameters[], Dispatch<SetStateAction<SoundParameters[]>>]} soundListState
+	 * @param {[SoundParameters[], Dispatch<SetStateAction<SoundParameters[]>>]} soundsListState
 	 * @param {SoundParameters[]} newSounds
 	 */
-	static addNewSoundsInSoundList(soundListState, newSounds) {
+	static addNewSoundsInSoundList(soundsListState, newSounds) {
+		const [_, setSoundsList] = soundsListState;
+
 		const soundPromises = newSounds.map(async sound => {
 			return {
 				...sound,
@@ -31,11 +29,33 @@ export default class SoundAdding {
 		});
 
 		Promise.all(soundPromises).then(sounds => {
-			soundListState[1]([
-				...soundListState[0],
-				...sounds,
-			]);
+			setSoundsList(prevList => {
+				let stardId = this.getNewElementId(prevList);
+				sounds.forEach(elem => {
+					elem.id = stardId++;
+				});
+				return [
+					...prevList,
+					...sounds,
+				]
+			});
 		});
+	}
+
+	/**
+	 * Creates SoundParameters with default fields from file names.
+	 * @param {string[]} fileNames
+	 * @returns {SoundParameters[]}
+	 */
+	static createDefaultSoundParameters(fileNames) {
+		return fileNames.map(fileName => ({
+			title: fileName.substring(0, fileName.lastIndexOf('.')),
+			fileName: fileName,
+			volume: DEFAULT_SOUND_VOLUME,
+			minInterval: DEFAULT_SOUND_MIN_INTERVAL,
+			maxInterval: DEFAULT_SOUND_MAX_INTERVAL,
+			effectsList: [],
+		}));
 	}
 
 	/**
