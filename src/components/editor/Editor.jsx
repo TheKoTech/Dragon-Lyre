@@ -2,22 +2,20 @@ import React, { useEffect, useState } from 'react';
 import { useDrop } from 'react-dnd';
 import './Editor.css';
 
-
-import EditorContent from './EditorContent';
 import Sound from './Sound';
 import SoundAddBtn from '../common/SoundAddBtn';
 import SceneSidebar from './Sidebar';
+import EditorContent from './EditorContent';
 import EditorTitlebar from './EditorTitlebar';
+
 import SoundAdding from './sound-adding';
 import SoundPlayback from './sound-playback';
+import SoundSaving from './sound-saving';
+import SoundLoading from './sound-loading';
 import { ddTypes, soundDefaults } from './constants';
 
 
-/**
- * @param {Object} Scene
- * @param {AudioContext} Scene.audioContext
- */
-function Editor({ audioContext }) {
+function Editor() {
 
 	// ========================================
 	// Types
@@ -65,25 +63,14 @@ function Editor({ audioContext }) {
 	const [sceneTitle, setSceneTitle] = useState('New Scene');
 
 	useEffect(() => {
-		const sceneSave = window['sceneAPI'].readSceneSave('./public/saves/new_scene.json');
+		const sceneSave = window['sceneAPI'].readSceneSave('./public/saves/New Scene.json');
 
 		sceneSave.then(resolve => {
 			if (resolve === null) return;
 
-			const json = JSON.parse(resolve);
-			setSceneTitle(json['title']);
-
-			let id = SoundAdding.getNewElementId(soundsList);
-			SoundAdding.addNewSoundsInSoundList(audioContext, soundsListState, json['sounds'].map(soundJson => {
-				return {
-					id: id++,
-					title: soundJson.title,
-					fileName: soundJson.fileName,
-					volume: soundJson.volume,
-					minInterval: soundJson.minInterval,
-					maxInterval: soundJson.maxInterval,
-				};
-			}));
+			const jsonString = JSON.parse(resolve);
+			setSceneTitle(jsonString['title']);
+			SoundLoading.setJsonToSoundList(soundsListState, jsonString);
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
@@ -122,8 +109,8 @@ function Editor({ audioContext }) {
 		const sound = soundsList.find(sound => sound.id === id);
 
 		const newSound = sound.isPlaying
-			? SoundPlayback.stopSound(audioContext, sound)
-			: SoundPlayback.startSound(audioContext, sound);
+			? SoundPlayback.stopSound(sound)
+			: SoundPlayback.startSound(sound);
 
 		setSoundsList(prevList => {
 			return prevList.map(sound => {
@@ -175,7 +162,7 @@ function Editor({ audioContext }) {
 		SoundAdding.selectFiles().then(files => {
 			let id = SoundAdding.getNewElementId(soundsList);
 
-			SoundAdding.addNewSoundsInSoundList(audioContext, soundsListState, files.map(file => ({
+			SoundAdding.addNewSoundsInSoundList(soundsListState, files.map(file => ({
 				id: id++,
 				title: file.name.substring(0, file.name.lastIndexOf('.')),
 				fileName: file.name,
@@ -185,7 +172,7 @@ function Editor({ audioContext }) {
 				effectsList: [
 					{
 						id: 0,
-						name: "Echo",
+						name: 'Echo',
 						node: undefined
 					}
 				],
@@ -199,7 +186,7 @@ function Editor({ audioContext }) {
 	 */
 	const handleDeleteBtn = (id) => {
 		const sound = soundsList.find(sound => sound.id === id);
-		SoundPlayback.stopSound(audioContext, sound);
+		SoundPlayback.stopSound(sound);
 
 		setSoundsList(prevList => prevList.filter(sound => sound.id !== id));
 	};
@@ -210,7 +197,7 @@ function Editor({ audioContext }) {
 	 */
 	const handleSoundEnd = (id) => {
 		const sound = soundsList.find(sound => sound.id === id);
-		const newSound = SoundPlayback.startSound(audioContext, sound);
+		const newSound = SoundPlayback.startSound(sound);
 
 		setSoundsList(prevList => {
 			return prevList.map(sound => {
@@ -226,20 +213,7 @@ function Editor({ audioContext }) {
 	 * @param {MouseEvent<HTMLButtonElement>} e Mouse click event.
 	 */
 	function handleSaveBtn(e) {
-		const jsonString = JSON.stringify({
-			title: sceneTitle,
-			sounds: soundsList.map(sound => {
-				return {
-					title: sound.title,
-					fileName: sound.fileName,
-					volume: sound.volume,
-					minInterval: sound.minInterval,
-					maxInterval: sound.maxInterval,
-					effectsList: sound.effectsList.map(effect => effect.getSaveData())
-				};
-			})
-		});
-
+		const jsonString = SoundSaving.getJsonFromSoundList(soundsList, sceneTitle);
 		const saveFileName = sceneTitle + '.json';
 		// Add a checkmark animation in then block.
 		window['sceneAPI'].writeSceneSave(`./public/saves/${ saveFileName }`, jsonString).then();
@@ -267,18 +241,18 @@ function Editor({ audioContext }) {
 
 
 	return (
-		<div className="editor">
+		<div className='editor'>
 			<SceneSidebar/>
 			<EditorContent>
 				<EditorTitlebar onSave={ handleSaveBtn }/>
 				<input
-					className="editor__content_title"
-					type="text"
+					className='editor__content_title'
+					type='text'
 					value={ sceneTitle }
 					onChange={ (e) => handleOnTitleSceneChange(e) }
 				/>
 				<div
-					className="editor__content_sounds-list"
+					className='editor__content_sounds-list'
 					ref={ dropRef }
 					style={ { outline: isOver ? 'solid red 3px' : '' } } // placeholder
 				>
