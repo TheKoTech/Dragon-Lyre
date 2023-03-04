@@ -4,11 +4,8 @@ export function DistortionNode(audioContext, options) {
 	options = options || {};
 
 	this.name = 'Distortion';
-	this.waveShaperNode = audioContext.createWaveShaper();
 
 	this.setDistortionCurve(options.k || effectDefaults.DISTORTION_K);
-
-	this.connect(this.waveShaperNode).connect(this);
 
 	/**
 	 * Formula `((3 + k) × x × 20 × (π ÷ 180)) / (π + k × | x |)` applies to the sound curve.
@@ -25,7 +22,7 @@ export function DistortionNode(audioContext, options) {
 		}
 
 		this.k = k;
-		this.waveShaperNode.curve = curve;
+		this.curve = curve;
 	};
 
 	this.getSaveData = () => {
@@ -43,7 +40,7 @@ AudioContext.prototype.createDistortion = function () {
 };
 
 function DistortionNodeFactory(audioContext) {
-	let gainNode = audioContext.createGain();
-	DistortionNode.call(gainNode, audioContext);
-	return gainNode;
+	let waveShaperNode = audioContext.createWaveShaper();
+	DistortionNode.call(waveShaperNode, audioContext);
+	return waveShaperNode;
 }
