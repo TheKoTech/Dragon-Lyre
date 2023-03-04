@@ -13,13 +13,9 @@ export function EchoNode(audioContext, options) {
 	this.filterNode.type = 'highpass';
 	this.filterNode.frequency.value = options.frequency || effectDefaults.ECHO_FREQUENCY;
 
-	this.connect(this.delayNode).connect(this.gainNode).connect(this.filterNode);
-	this.filterNode.connect(this.delayNode);
+	this.connect(this.delayNode);
+	this.delayNode.connect(this.gainNode).connect(this.filterNode).connect(this.delayNode);
 	this.filterNode.connect(this);
-
-	// this.connect(this.delayNode);
-	// this.delayNode.connect(this.gainNode).connect(this.filterNode).connect(this.delayNode);
-	// this.filterNode.connect(this);
 
 	this.getSaveData = () => {
 		return {
