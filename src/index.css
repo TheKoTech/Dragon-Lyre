@@ -11,6 +11,7 @@
 
 :where(html, body, #root, .App) {
 	overflow: hidden;
+	position: relative;
 }
 
 
@@ -76,16 +77,17 @@ input {
 .scrollable-y::-webkit-scrollbar {
 	width: 14px;
 }
+
 .scrollable-y::-webkit-scrollbar-track {
 	background: transparent;
 }
+
 .scrollable-y::-webkit-scrollbar-thumb {
 	border: 3px solid rgb(0 0 0 / 0);
 	background: var(--clr-base-25);
 	background-clip: padding-box;
 	padding: 5px;
-	border-radius: 100px;
-	
+	border-radius: 100px;	
 }
 
 /* :focus {

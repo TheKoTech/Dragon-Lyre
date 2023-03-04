@@ -15,8 +15,9 @@ import { DD_TYPES } from './constants';
 /**
  * @param {Object} Scene
  * @param {AudioContext} Scene.audioContext
+ * @param {Function} Scene.onSettings
  */
-function Editor({ audioContext }) {
+function Editor({ audioContext, onSettings }) {
 
 	// ========================================
 	// Types
@@ -215,6 +216,13 @@ function Editor({ audioContext }) {
 	}
 
 	/**
+	 * Opens the settings window.
+	 */
+	function handleSettingsBtn(e) {
+		console.log('Settings button clicked!')
+	}
+
+	/**
 	 *
 	 * @param e
 	 */
@@ -242,7 +250,7 @@ function Editor({ audioContext }) {
 		<div className="editor">
 			<SceneSidebar />
 			<EditorContent>
-				<EditorTitlebar onSave={ handleSaveBtn } />
+				<EditorTitlebar onSave={ handleSaveBtn } onSettings={ onSettings } />
 				<input
 					className="editor__content_title"
 					type="text"
