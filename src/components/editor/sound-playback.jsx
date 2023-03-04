@@ -10,17 +10,16 @@ export default class SoundPlayback {
 
 	/**
 	 * Create a new sound and starts it.
-	 * @param {AudioContext} audioContext
 	 * @param {SoundParameters} sound
 	 * @returns {SoundParameters}
 	 */
-	static startSound(audioContext, sound) {
-		const newSound = this.#createNewSoundWithSourceAndGain(audioContext, sound);
+	static startSound(sound) {
+		const newSound = this.#createNewSoundWithSourceAndGain(window.audioContext, sound);
 
 		const offset = this.#calculateOffset(sound.startedAt, sound.stoppedAt);
 		newSound.source.start(0, offset);
 		newSound.isPlaying = true;
-		newSound.startedAt = audioContext.currentTime - offset;
+		newSound.startedAt = window.audioContext.currentTime - offset;
 		newSound.stoppedAt = undefined;
 
 		return newSound;
@@ -34,16 +33,16 @@ export default class SoundPlayback {
 	static #createNewSoundWithSourceAndGain(audioContext, sound) {
 		const newSound = Object.assign({}, sound);
 
-		const sourceNode = this.#createSource(audioContext, sound.buffer);
-		const effectsNodes = this.#createEffects(audioContext, sound.effectsList);
-		const gainNode = audioContext.createGain();
+		const sourceNode = this.#createSource(newSound.buffer);
+		const effectsNodes = this.#createEffects(newSound.effectsList);
+		const gainNode = window.audioContext.createGain();
 
 		this.#connectNodesToEachOther(sourceNode, effectsNodes, gainNode);
-		gainNode.connect(audioContext.destination);
+		gainNode.connect(window.audioContext.destination);
 
 		newSound.source = sourceNode;
 		newSound.gain = gainNode;
-		newSound.gain.gain.value = sound.volume;
+		newSound.gain.gain.value = newSound.volume;
 		newSound.effectsList.forEach((effect, i) => {
 			effect.node = effectsNodes[i];
 		});
@@ -53,12 +52,11 @@ export default class SoundPlayback {
 
 	/**
 	 * Creates audio source (thread) from a buffer.
-	 * @param {AudioContext} audioContext
 	 * @param {AudioBuffer} audioBuffer
 	 * @returns {AudioBufferSourceNode}
 	 */
-	static #createSource(audioContext, audioBuffer) {
-		const sourceNode = audioContext.createBufferSource();
+	static #createSource(audioBuffer) {
+		const sourceNode = window.audioContext.createBufferSource();
 		sourceNode.buffer = audioBuffer;
 
 		return sourceNode;
@@ -66,17 +64,16 @@ export default class SoundPlayback {
 
 	/**
 	 *
-	 * @param {AudioContext} audioContext
 	 * @param {EffectParameters[]} effectsList
 	 * @returns {GainNode[]}
 	 */
-	static #createEffects(audioContext, effectsList) {
+	static #createEffects(effectsList) {
 		return effectsList.map(effect => {
 			switch (effect.name) {
 				case 'Echo':
-					return audioContext.createEcho();
+					return window.audioContext.createEcho();
 				case 'Distortion':
-					return audioContext.createDistortion();
+					return window.audioContext.createDistortion();
 			}
 		});
 	}
@@ -120,11 +117,10 @@ export default class SoundPlayback {
 
 	/**
 	 * Clones the sound and then stop it if source exists.
-	 * @param {AudioContext} audioContext
 	 * @param {SoundParameters} sound
 	 * @returns {SoundParameters}
 	 */
-	static stopSound(audioContext, sound) {
+	static stopSound(sound) {
 		const newSound = Object.assign({}, sound);
 
 		if (sound.source) {
@@ -133,7 +129,7 @@ export default class SoundPlayback {
 			newSound.source = undefined;
 
 			newSound.isPlaying = false;
-			newSound.stoppedAt = audioContext.currentTime;
+			newSound.stoppedAt = window.audioContext.currentTime;
 		}
 
 		return newSound;

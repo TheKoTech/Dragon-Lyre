@@ -18,16 +18,15 @@ export default class SoundAdding {
 	}
 
 	/**
-	 * @param {AudioContext} audioContext
 	 * @param {[SoundParameters[], Dispatch<SetStateAction<SoundParameters[]>>]} soundListState
 	 * @param {SoundParameters[]} newSounds
 	 */
-	static addNewSoundsInSoundList(audioContext, soundListState, newSounds) {
+	static addNewSoundsInSoundList(soundListState, newSounds) {
 		const soundPromises = newSounds.map(async sound => {
 			return {
 				...sound,
 				isPlaying: false,
-				buffer: await this.#getAudioBufferFromFile(audioContext, sound.fileName),
+				buffer: await this.#getAudioBufferFromFile(sound.fileName),
 			};
 		});
 
@@ -42,14 +41,13 @@ export default class SoundAdding {
 	/**
 	 * Decodes audio data from the file and creates audio buffer.
 	 * @param {string} fileName The file name must contain the file extension.
-	 * @param {AudioContext} audioContext
 	 * @returns {Promise<AudioBuffer>}
 	 */
-	static async #getAudioBufferFromFile(audioContext, fileName) {
+	static async #getAudioBufferFromFile(fileName) {
 		// todo: Make 'fetch' work with the local resources
 		const response = await fetch('sounds/' + fileName);
 		const arrayBuffer = await response.arrayBuffer();
-		return await audioContext.decodeAudioData(arrayBuffer);
+		return await window.audioContext.decodeAudioData(arrayBuffer);
 	}
 
 	/**
