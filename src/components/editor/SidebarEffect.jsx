@@ -1,12 +1,12 @@
 import React from 'react'
 import { useDrag } from 'react-dnd';
-import { DD_TYPES } from './constants.jsx';
+import { ddTypes } from './constants.jsx';
 import './SidebarEffect.css'
 
 export default function SidebarEffect({ name, effect, ...props }) {
 
 	const [{ isDragging }, dragRef] = useDrag(() => ({
-		type: DD_TYPES.SIDEBAR_EFFECT,
+		type: ddTypes.SIDEBAR_EFFECT,
 		item: effect,
 		collect: monitor => ({
 			isDragging: monitor.isDragging()

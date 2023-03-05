@@ -8,7 +8,7 @@ import Slider from '../common/Slider';
 import DoubleSlider from '../common/DoubleSlider';
 import 'react-range-slider-input/dist/style.css';
 import { useDrop } from 'react-dnd';
-import { DD_TYPES } from './constants.jsx';
+import { ddTypes } from './constants.jsx';
 
 
 /**
@@ -62,7 +62,7 @@ function Sound({
 	const [soundStartTime, setSoundStartTime] = timeToStartSoundState;
 
 	const [{ isOver }, dropRef] = useDrop(() => ({
-		accept: DD_TYPES.SIDEBAR_EFFECT,
+		accept: ddTypes.SIDEBAR_EFFECT,
 		drop: effect => { console.log(`Effect ${ effect.name } was dropped on sound ${ title }`) }
 	}));
 
