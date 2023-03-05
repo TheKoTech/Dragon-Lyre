@@ -1,7 +1,7 @@
 .sidebar-sound {
 	padding: 10px 20px;
 	background: var(--clr-base-20);
-	border-radius: 10px;
+	border-radius: 7px;
 	border: 1px solid var(--clr-border);
 
 	cursor: grab;

@@ -24,7 +24,7 @@ function Editor() {
 	/**
 	 * @typedef {Object} SoundParameters
 	 * @property {number} id Sound ID.
-	 * @property {string} name Sound name in the app.
+	 * @property {string} title Sound name in the app.
 	 * @property {string} fileName File name in the system.
 	 * @property {number} volume Sound volume (in the range from 0 to 1).
 	 * @property {number | undefined} startedAt Fractional number representing the start time of the sound (by time in
@@ -97,7 +97,7 @@ function Editor() {
 		setSoundsList(prevList => {
 			return prevList.map(sound => {
 				return sound.id === id
-					? { ...sound, name: e.target.value }
+					? { ...sound, title: e.target.value }
 					: sound;
 			});
 		});
@@ -221,9 +221,9 @@ function Editor() {
 
 	return (
 		<div className='editor'>
-			<SceneSidebar/>
+			<SceneSidebar />
 			<EditorContent>
-				<EditorTitlebar onSave={ handleSaveBtn }/>
+				<EditorTitlebar onSave={ handleSaveBtn } />
 				<input
 					className='editor__content_title'
 					type='text'

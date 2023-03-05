@@ -15,4 +15,5 @@ export const effectDefaults = {
 export const ddTypes = {
 	SIDEBAR_SOUND: 'sidebar_sound',
 	EDITOR_SOUND: 'editor_sound',
+	SIDEBAR_EFFECT: 'sidebar_effect',
 }

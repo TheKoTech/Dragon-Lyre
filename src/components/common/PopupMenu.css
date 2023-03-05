@@ -10,6 +10,7 @@
 	width: 150px;
 	padding: 3px;
 	box-shadow: var(--shadow-normal);
+	z-index: 10000;
 }
 
 .popup-menu > button {
