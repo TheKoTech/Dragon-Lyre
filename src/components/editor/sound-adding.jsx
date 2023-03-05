@@ -52,7 +52,13 @@ export default class SoundAdding {
 			volume: soundDefaults.SOUND_VOLUME,
 			minInterval: soundDefaults.SOUND_MIN_INTERVAL,
 			maxInterval: soundDefaults.SOUND_MAX_INTERVAL,
-			effectsList: [],
+			effectsList: [
+				{
+					id: 0,
+					name: 'Distortion',
+					node: undefined
+				}
+			],
 		}));
 	}
 

@@ -1,4 +1,5 @@
 import SoundAdding from './sound-adding';
+import SoundPlayback from './sound-playback';
 
 export default class SoundLoading {
 	static setJsonToSoundList(soundsListState, jsonString) {
@@ -17,16 +18,12 @@ export default class SoundLoading {
 					return {
 						id: i,
 						name: jsonEffect.name,
-						node: jsonEffect.options && this.createEffectNode(jsonEffect.name, jsonEffect.options)
+						node: jsonEffect.options && SoundPlayback.createEffect(jsonEffect.name, jsonEffect.options)
 					};
 				})
 			};
 		});
 
 		SoundAdding.addNewSoundsInSoundList(soundsListState, sounds);
-	}
-
-	static createEffectNode(effectName, options) {
-		window.audioContext[`create${effectName}`](options);
 	}
 }

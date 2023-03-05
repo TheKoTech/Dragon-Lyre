@@ -5,8 +5,6 @@ export function DistortionNode(audioContext, options) {
 
 	this.name = 'Distortion';
 
-	this.setDistortionCurve(options.k || effectDefaults.DISTORTION_K);
-
 	/**
 	 * Formula `((3 + k) × x × 20 × (π ÷ 180)) / (π + k × | x |)` applies to the sound curve.
 	 * @param {number} k
@@ -24,6 +22,8 @@ export function DistortionNode(audioContext, options) {
 		this.k = k;
 		this.curve = curve;
 	};
+
+	this.setDistortionCurve(options.k || effectDefaults.DISTORTION_K);
 
 	this.getSaveData = () => {
 		return {

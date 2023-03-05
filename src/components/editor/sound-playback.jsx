@@ -33,64 +33,66 @@ export default class SoundPlayback {
 	static #createNewSoundWithSourceAndGain(audioContext, sound) {
 		const newSound = Object.assign({}, sound);
 
-		const sourceNode = this.#createSource(newSound.buffer);
-		const effectsNodes = this.#createEffects(newSound.effectsList);
-		const gainNode = window.audioContext.createGain();
-
-		this.#connectNodesToEachOther(sourceNode, effectsNodes, gainNode);
-		gainNode.connect(window.audioContext.destination);
-
-		newSound.source = sourceNode;
-		newSound.gain = gainNode;
-		newSound.gain.gain.value = newSound.volume;
-		newSound.effectsList.forEach((effect, i) => {
-			effect.node = effectsNodes[i];
-		});
+		const nodes = this.#createSourceAndEffectsAndGain(newSound.effectsList)
+		this.#connectNodesToEachOther(nodes);
+		this.#applyParametersToNewSound(newSound, nodes);
 
 		return newSound;
 	}
 
 	/**
-	 * Creates audio source (thread) from a buffer.
-	 * @param {AudioBuffer} audioBuffer
-	 * @returns {AudioBufferSourceNode}
+	 * Creates an effect with the given name.
+	 * @param {string} name
+	 * @param {Object} options
+	 * @returns {AudioNode}
 	 */
-	static #createSource(audioBuffer) {
-		const sourceNode = window.audioContext.createBufferSource();
-		sourceNode.buffer = audioBuffer;
-
-		return sourceNode;
+	static createEffect(name, options = {}) {
+		return window.audioContext[`create${ name }`](options);
 	}
 
 	/**
 	 *
 	 * @param {EffectParameters[]} effectsList
-	 * @returns {GainNode[]}
+	 * @returns {{sourceNode, effectsNodes, gainNode}}
 	 */
-	static #createEffects(effectsList) {
-		return effectsList.map(effect => {
-			switch (effect.name) {
-				case 'Echo':
-					return window.audioContext.createEcho();
-				case 'Distortion':
-					return window.audioContext.createDistortion();
-			}
-		});
+	static #createSourceAndEffectsAndGain(effectsList) {
+		const sourceNode = window.audioContext.createBufferSource();
+		const effectsNodes = effectsList.map(effect => this.createEffect(effect.name));
+		const gainNode = window.audioContext.createGain();
+		return { sourceNode, effectsNodes, gainNode };
 	}
 
 	/**
 	 * The source is connected to the first effect. The effects are connected sequentially. The last effect is
 	 * connected to gain.
 	 * @param {AudioBufferSourceNode} sourceNode
-	 * @param {GainNode[]} effectNodes
+	 * @param {AudioNode[]} effectsNodes
 	 * @param {GainNode} gainNode
 	 */
-	static #connectNodesToEachOther(sourceNode, effectNodes, gainNode) {
-		sourceNode.connect(effectNodes[0] || gainNode);
-		for (let i = 1; i < effectNodes.length - 1; i++) {
-			effectNodes[i].connect(effectNodes[i + 1]);
+	static #connectNodesToEachOther({ sourceNode, effectsNodes, gainNode }) {
+		sourceNode.connect(effectsNodes[0] || gainNode);
+		for (let i = 1; i < effectsNodes.length - 1; i++) {
+			effectsNodes[i].connect(effectsNodes[i + 1]);
 		}
-		effectNodes[effectNodes.length - 1]?.connect(gainNode);
+		effectsNodes[effectsNodes.length - 1]?.connect(gainNode);
+		gainNode.connect(window.audioContext.destination);
+	}
+
+	/**
+	 * Writes all the necessary parameters to the sound.
+	 * @param {SoundParameters} sound
+	 * @param {AudioBufferSourceNode} sourceNode
+	 * @param {AudioNode[]} effectsNodes
+	 * @param {GainNode} gainNode
+	 */
+	static #applyParametersToNewSound(sound, { sourceNode, effectsNodes, gainNode }) {
+		sound.source = sourceNode;
+		sound.source.buffer = sound.buffer;
+		sound.gain = gainNode;
+		sound.gain.gain.value = sound.volume;
+		sound.effectsList.forEach((effect, i) => {
+			effect.node = effectsNodes[i];
+		});
 	}
 
 	/**
