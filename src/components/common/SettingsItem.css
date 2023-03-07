@@ -1,0 +1,7 @@
+.settings-item {
+	display: flex;
+	justify-content: space-between;
+	flex-basis: 40px;
+	align-items: center;
+	flex-shrink: 0;
+}

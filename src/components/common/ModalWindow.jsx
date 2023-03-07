@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react'
 import IconButton from './IconButton';
 import './ModalWindow.css'
 
-export default function ModalWindow({ onClose, children }) {
+export default function ModalWindow({ onClose, width, title, children }) {
 
 	const wrapperRef = useRef(null);
 
@@ -40,8 +40,13 @@ export default function ModalWindow({ onClose, children }) {
 	return (
 		<div className='modal'>
 			<div className="modal__overlay" />
-			<div className="modal__content" ref={ wrapperRef }>
+			<div
+				className="modal__content"
+				ref={ wrapperRef }
+				style={ { width: width ? width : 1400 } }
+			>
 				<IconButton onClick={ onClose } iconName='Close' />
+				<h1>{ title }</h1>
 				{ children }
 			</div>
 		</div>

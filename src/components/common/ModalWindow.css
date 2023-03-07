@@ -16,7 +16,6 @@
 
 .modal__content {
 	position: absolute;
-	width: 1400px;
 	max-width: 80%;
 	height: 80%;
 	z-index: 5002;
@@ -28,7 +27,7 @@
 	background: var(--clr-base-10);
 	border-radius: 10px;
 	border: 1px solid var(--clr-highlight-2);
-	padding: 22px 40px 40px 40px;
+	padding: 22px 0 40px 40px;
 }
 
 .modal .icon-button:first-of-type {

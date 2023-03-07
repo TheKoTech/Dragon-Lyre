@@ -18,7 +18,11 @@ function App() {
 				/>
 			</div>
 			{ showSettings ?
-				<ModalWindow onClose={ () => { setShowSettings(false) } }>
+				<ModalWindow
+					onClose={ () => { setShowSettings(false) } }
+					width={ 700 }
+					title={ `Settings` }
+				>
 					<SettingsWindow />
 				</ModalWindow>
 				: null
