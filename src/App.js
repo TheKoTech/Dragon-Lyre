@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import './App.css';
 import Editor from './components/editor/Editor';
 import { DndProvider } from 'react-dnd';
@@ -8,10 +8,7 @@ import ModalWindow from './components/common/ModalWindow';
 
 function App() {
 	const [audioContext] = useState(new AudioContext());
-	const [showSettings, setShowSettings] = useState(false);/** 
-	* If true, a settings save has been requested
-	* @type [boolean, Dispatch<SetStateAction<boolean>>]
-	*/
+	const [showSettings, setShowSettings] = useState(false);
 
 	/**
 	 * Triggered when the SettingsWindow queues a settings save
@@ -21,6 +18,10 @@ function App() {
 		console.log(`Awaiting save...`)
 		console.log({ newSettings })
 	}
+
+	useEffect(() => {
+		console.log(`This line only runs on app start. Load settings here.`);
+	}, []);
 
 	return (
 		<DndProvider backend={ HTML5Backend }>
