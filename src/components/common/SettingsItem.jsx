@@ -1,13 +1,23 @@
-import React from 'react'
-// import Slider from './Slider'
-import Toggle from './Toggle'
+import React, { useState } from 'react'
 import './SettingsItem.css'
+import InputTypes from './InputTypes'
 
-export default function SettingsItem({ label, inputType }) {
+export default function SettingsItem({ label, value, inputType, name, onInput, ...props }) {
+
+	const Input = InputTypes[inputType]
+
+	const handleInput = (e) => {
+		onInput(inputType === `Toggle` ? e.target.checked : e.target.value, name)
+	}
+
 	return (
 		<div className='settings-item'>
 			<label>{ label }</label>
-			<Toggle />
+			<Input
+				value={ value }
+				onInput={ handleInput }
+				{ ...props }
+			/>
 		</div>
 	)
 }

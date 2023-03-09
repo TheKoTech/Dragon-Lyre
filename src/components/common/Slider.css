@@ -4,6 +4,7 @@
 	display: flex;
 	--handle-diam: 14px;
 	user-select: none;
+	min-width: 100px;
 }
 
 .slider-input-container {

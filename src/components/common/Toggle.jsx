@@ -1,12 +1,14 @@
 import React from 'react'
 import './Toggle.css'
 
-export default function Toggle() {
+export default function Toggle({ value, onInput, ...props }) {
 	return (
 		<div className='toggle'>
 			<input
 				type='checkbox'
-				onChange={ (e) => console.log(e.target.checked) }
+				checked={ value }
+				onChange={ onInput }
+				{ ...props }
 			/>
 			<span className='slider' />
 		</div>

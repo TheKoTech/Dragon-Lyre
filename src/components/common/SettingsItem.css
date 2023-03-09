@@ -1,7 +1,19 @@
 .settings-item {
+	position: relative;
 	display: flex;
 	justify-content: space-between;
-	flex-basis: 40px;
+	flex-basis: 50px;
 	align-items: center;
 	flex-shrink: 0;
+}
+
+.settings-item:not(:last-child)::after {
+	content: '';
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	height: 1px;
+
+	background: var(--clr-highlight);
 }

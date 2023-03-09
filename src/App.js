@@ -8,7 +8,20 @@ import ModalWindow from './components/common/ModalWindow';
 
 function App() {
 	const [audioContext] = useState(new AudioContext());
-	const [showSettings, setShowSettings] = useState(false);
+	const [showSettings, setShowSettings] = useState(false);/** 
+	* If true, a settings save has been requested
+	* @type [boolean, Dispatch<SetStateAction<boolean>>]
+	*/
+
+	/**
+	 * Triggered when the SettingsWindow queues a settings save
+	 * @param {Object[]} newSettings new settings to save
+	 */
+	function handleSaveQueued(newSettings) {
+		console.log(`Awaiting save...`)
+		console.log({ newSettings })
+	}
+
 	return (
 		<DndProvider backend={ HTML5Backend }>
 			<div className='App'>
@@ -17,13 +30,10 @@ function App() {
 					onSettings={ () => setShowSettings(true) }
 				/>
 			</div>
+
 			{ showSettings ?
-				<ModalWindow
-					onClose={ () => { setShowSettings(false) } }
-					width={ 700 }
-					title={ `Settings` }
-				>
-					<SettingsWindow />
+				<ModalWindow onClose={ () => { setShowSettings(false) } } width={ 700 } title={ `Settings` } >
+					<SettingsWindow onSaveQueued={ handleSaveQueued } />
 				</ModalWindow>
 				: null
 			}

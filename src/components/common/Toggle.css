@@ -3,17 +3,18 @@
 	width: calc(48px - var(--slider-padding) * 2);
 	height: 24px;
 	display: inline-block;
-
 	border-radius: 100px;
-	transition: .2s ease-out;
 
 	--slider-padding: 2px;
 }
 
 .toggle>input {
+	position: absolute;
 	opacity: 0;
-	width: 100%;
-	height: 100%;
+	inset: 0;
+	box-sizing: border-box;
+	margin: 0;
+	z-index: 1;
 }
 
 .toggle>.slider {
@@ -22,6 +23,7 @@
 
 	border-radius: 100px;
 	background: var(--clr-base-35);
+	transition: .2s ease-out;
 	cursor: pointer;
 }
 
@@ -30,7 +32,8 @@
 	position: absolute;
 	inset: var(--slider-padding);
 	width: calc(50% - var(--slider-padding));
-
+	
+	transition: .12s ease;
 	border-radius: 100px;
 	background: var(--clr-base-100);
 }
