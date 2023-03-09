@@ -2,14 +2,7 @@ import React, { useState } from 'react'
 import './Slider.css'
 
 
-export default function Slider({ value, onInput, min = 0, max = 100, lazyUpdate = false, ...props }) {
-
-	const [isSliding, setIsSliding] = useState(false);
-
-	// todo: fix the lazyUpdate prop. Currently it prevents the component from updating.
-	const handleInput = (e) => !lazyUpdate ? onInput(e) : null;
-	const handleMouseUp = (e) => lazyUpdate ? onInput(e) : null;
-
+export default function Slider({ value, onInput, min = 0, max = 100, ...props }) {
 	return (
 		<div className='slider-container'>
 			<span className='slider-track'>
@@ -22,9 +15,8 @@ export default function Slider({ value, onInput, min = 0, max = 100, lazyUpdate 
 					min={ min }
 					max={ max }
 					value={ value }
-					onChange={ handleInput }
+					onChange={ onInput }
 					draggable={ false }
-					onMouseUp={ handleMouseUp }
 					{ ...props }
 				/>
 			</div>
