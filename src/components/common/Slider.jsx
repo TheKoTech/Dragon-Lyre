@@ -1,7 +1,12 @@
 import React, { useState } from 'react'
 import './Slider.css'
 
-
+/**
+ * A slider control
+ * @param {Object} Slider
+ * @param {number} Slider.value
+ * @param {function(number)} Slider.onInput
+ */
 export default function Slider({ value, onInput, min = 0, max = 100, ...props }) {
 	return (
 		<div className='slider-container'>
@@ -15,7 +20,7 @@ export default function Slider({ value, onInput, min = 0, max = 100, ...props })
 					min={ min }
 					max={ max }
 					value={ value }
-					onChange={ onInput }
+					onChange={ (e) => onInput(+e.target.value) }
 					draggable={ false }
 					{ ...props }
 				/>

@@ -97,14 +97,14 @@ function Editor({ audioContext, onSettings }) {
 
 
 	/**
-	 * @param {ChangeEvent<HTMLInputElement>} e
+	 * @param {String} value
 	 * @param {number} id Sound ID.
 	 */
-	const handleSoundTitleChange = (e, id) => {
+	const handleSoundTitleChange = (value, id) => {
 		setSoundsList(prevList => {
 			return prevList.map(sound => {
 				return sound.id === id
-					? { ...sound, title: e.target.value }
+					? { ...sound, title: value }
 					: sound;
 			});
 		});
@@ -130,36 +130,36 @@ function Editor({ audioContext, onSettings }) {
 	};
 
 	/**
-	 * @param {ChangeEvent<HTMLInputElement>} e
+	 * @param {Number} value
 	 * @param {number} id Sound ID.
 	 */
-	const handleVolumeChange = (e, id) => {
+	const handleVolumeChange = (value, id) => {
 		const sound = soundsList.find(sound => sound.id === id);
 		if (sound.gainNode) {
-			sound.gainNode.gain.value = +e.target.value;
+			sound.gainNode.gain.value = +value;
 		}
 
 		setSoundsList(prevList => {
 			return prevList.map(sound => {
 				return sound.id === id
-					? { ...sound, volume: +e.target.value }
+					? { ...sound, volume: +value }
 					: sound;
 			});
 		});
 	};
 
 	/**
-	 * @param {Array} e New interval values
+	 * @param {Array} value New interval array
 	 * @param {number} id Sound ID.
 	 */
-	const handleIntervalChange = (e, id) => {
+	const handleIntervalChange = (value, id) => {
 		setSoundsList(prevList => {
 			return prevList.map(sound => {
 				return sound.id === id
 					? {
 						...sound,
-						minInterval: +e[0],
-						maxInterval: +e[1]
+						minInterval: +value[0],
+						maxInterval: +value[1]
 					}
 					: sound;
 			});
@@ -228,11 +228,11 @@ function Editor({ audioContext, onSettings }) {
 	 */
 	function handleOnTitleSceneChange(e) {
 		const oldName = './public/saves/' + sceneTitle.toLowerCase().replace(' ', '_') + '.json';
-		const newName = './public/saves/' + e.target.value.toLowerCase().replace(' ', '_') + '.json';
+		const newName = './public/saves/' + e.toLowerCase().replace(' ', '_') + '.json';
 		// Add a checkmark animation in then block.
 		window['sceneAPI'].renameSceneSave(oldName, newName).then();
 
-		setSceneTitle(e.target.value);
+		setSceneTitle(e);
 	}
 
 	/**
@@ -255,7 +255,7 @@ function Editor({ audioContext, onSettings }) {
 					className="editor__content_title"
 					type="text"
 					value={ sceneTitle }
-					onChange={ (e) => handleOnTitleSceneChange(e) }
+					onChange={ (e) => handleOnTitleSceneChange(e.target.value) }
 				/>
 				<div
 					className="editor__content_sounds-list"

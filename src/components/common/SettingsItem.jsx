@@ -4,8 +4,8 @@ import InputTypes from './InputTypes'
 
 export default function SettingsItem({ label, value, inputType, name, onInput, onFocus, onBlur, ...props }) {
 
-	const handleInput = (e) => {
-		onInput(inputType === `Toggle` ? e.target.checked : e.target.value, name)
+	const handleInput = (value) => {
+		onInput(inputType === `Toggle` ? value : value, name)
 	}
 
 	const Input = InputTypes[inputType]
@@ -23,7 +23,7 @@ export default function SettingsItem({ label, value, inputType, name, onInput, o
 					<input
 						type={ `${ inputType.toLowerCase() }` }
 						value={ value }
-						onChange={ handleInput }
+						onChange={ (e) => handleInput(e.target.value) }
 						onBlur={ onBlur }
 						onFocus={ onFocus }
 						{ ...props }

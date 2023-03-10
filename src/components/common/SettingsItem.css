@@ -17,3 +17,11 @@
 
 	background: var(--clr-highlight);
 }
+
+.settings-item input:is([type="text"], [type="number"]) {
+	background: var(--clr-darken);
+	border-radius: 6px;
+	border: 1px solid var(--clr-highlight-2);
+	padding: 4px 8px;
+	width: 150px;
+}

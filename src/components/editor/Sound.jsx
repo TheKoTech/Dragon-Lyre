@@ -21,9 +21,9 @@ import { DD_TYPES } from './constants.jsx';
  * @param {AudioBufferSourceNode} Sound.source
  * @param {Array} Sound.effectsList
  * @param {function(id: number)} Sound.onPlayBtn
- * @param {function(e: ChangeEvent<HTMLInputElement>, id: number)} Sound.onTitleChange
- * @param {function(e: ChangeEvent<HTMLInputElement>, id: number)} Sound.onVolumeChange
- * @param {function(e: ChangeEvent<HTMLInputElement>, id: number)} Sound.onIntervalChange
+ * @param {function(value: string, id: number)} Sound.onTitleChange
+ * @param {function(value: number, id: number)} Sound.onVolumeChange
+ * @param {function(value: number, id: number)} Sound.onIntervalChange
  * @param {function(id: number)} Sound.onDelete
  * @param {function(id: number)} Sound.onSoundEnd
  * @param {function(soundId: number, effectId: number)} Sound.onEffectClick
@@ -96,7 +96,7 @@ function Sound({
 				<input
 					type="text"
 					value={ title }
-					onChange={ (e) => onTitleChange(e, id) }
+					onChange={ (e) => onTitleChange(e.target.value, id) }
 				/>
 				<IconButton iconName={ 'Effects' } onClick={ () => setParamsTab(prevState => !prevState) } />
 				<IconButton iconName={ 'Options' } onClick={ () => setPopupMenuIsShown(true) } />
@@ -121,18 +121,14 @@ function Sound({
 						min={ 0.0 }
 						max={ 1.0 }
 						step={ 0.01 }
-						onInput={ (e) => {
-							onVolumeChange(e, id);
-						} }
+						onInput={ (e) => onVolumeChange(e, id) }
 					/>
 					<DoubleSlider
 						min={ 0.0 }
 						max={ 1.0 }
 						step={ 0.01 }
 						value={ [minInterval, maxInterval] }
-						onInput={ (e) => {
-							onIntervalChange(e, id);
-						} }
+						onInput={ (e) => onIntervalChange(e, id) }
 					/>
 				</div>
 			) : (
