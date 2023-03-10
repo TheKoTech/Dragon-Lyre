@@ -60,7 +60,7 @@ function Sound({
 	const [_, dropRef] = useDrop(() => ({
 		accept: ddTypes.SIDEBAR_EFFECT,
 		drop: effect => {
-			onEffectClick(id, effect.name);
+			onEffectDrop(id, effect.name);
 		}
 	}), [onEffectDrop]);
 
@@ -124,9 +124,9 @@ function Sound({
 						} }
 					/>
 					<DoubleSlider
-						min={ 0.0 }
-						max={ 1.0 }
-						step={ 0.01 }
+						min={ 0 }
+						max={ 60 }
+						step={ 1 }
 						value={ [minInterval, maxInterval] }
 						onInput={ (e) => {
 							onIntervalChange(e, id);
