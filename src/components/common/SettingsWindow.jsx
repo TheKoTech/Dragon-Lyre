@@ -3,52 +3,17 @@ import SettingsItem from './SettingsItem'
 import './SettingsWindow.css'
 
 
-export default function SettingsWindow({ onSaveQueued }) {
+export default function SettingsWindow({ initialSettings, onSaveQueued }) {
 
-	/** A temporary object to render the settings list 
-	 * // todo: load from a file
-	*/
-	const [settings, setSettings] = useState([
-		{
-			name: `autosaveByDefault`,
-			label: `Autosave by default`,
-			value: true,
-			inputType: `Toggle`,
-		},
-		{
-			name: `rememberPosition`,
-			label: `Remember window position`,
-			value: false,
-			inputType: `Toggle`,
-		},
-		{
-			name: `sliderSetting`,
-			label: `A slider setting`,
-			value: 61,
-			inputType: `Slider`,
-		},
-		// {
-		// 	name: `numberSetting`,
-		// 	label: `A number setting`,
-		// 	value: 66,
-		// 	inputType: `Number`,
-		// },
-		// {
-		// 	name: `textSetting`,
-		// 	label: `A text setting`,
-		// 	value: `Haha this is a setting LOL`,
-		// 	inputType: `Text`,
-		// },
-	]);
+	/** This stores input values, not actual settings. This additional layer of state is requried to avoid rapid write file requests. */
+	const [settings, setSettings] = useState([]);
 
-
-
-	// const [saveTimeout, setSaveTimeout] = useState();
 	const [isMouseDown, setIsMouseDown] = useState(false);
 	const [isSaveQueued, setIsSaveQueued] = useState(false);
+	const [isFocusedOnInput, setIsFocusedOnInput] = useState(false);
 
 	/**
-	 * Saves the `value` in the settings file as `settingName`.
+	 * Saves the value in the settings file as `settingName`.
 	 * todo: write into a file
 	 * @param {any} newValue the value of the 
 	 * @param {string} settingName the name by which the value will be saved
@@ -63,15 +28,19 @@ export default function SettingsWindow({ onSaveQueued }) {
 			)
 		);
 
-		setIsSaveQueued(true)
+		setIsSaveQueued(true);
 	}
 
 	useEffect(() => {
-		if (isSaveQueued && !isMouseDown) {
-			onSaveQueued(settings)
-			setIsSaveQueued(false)
+		if (isSaveQueued && !isMouseDown && !isFocusedOnInput) {
+			onSaveQueued(settings);
+			setIsSaveQueued(false);
 		}
-	}, [isMouseDown, settings]);
+	}, [isMouseDown, isFocusedOnInput, settings]);
+
+	useEffect(() => {
+		setSettings(initialSettings);
+	}, []);
 
 	return (
 		<div className="settings scrollable-y">
@@ -81,8 +50,26 @@ export default function SettingsWindow({ onSaveQueued }) {
 						key={ i }
 						{ ...props }
 						onInput={ handleInput }
-						onMouseUp={ () => setIsMouseDown(false) }
-						onMouseDown={ () => setIsMouseDown(true) }
+						onMouseUp={ () => {
+							if (props.inputType !== `Text` && props.inputType !== `Number`) {
+								setIsMouseDown(false)
+							}
+						} }
+						onMouseDown={ () => {
+							if (props.inputType !== `Text` && props.inputType !== `Number`) {
+								setIsMouseDown(true)
+							}
+						} }
+						onBlur={ () => {
+							if (props.inputType === `Text` || props.inputType === `Number`) {
+								setIsFocusedOnInput(false)
+							}
+						} }
+						onFocus={ () => {
+							if (props.inputType === `Text` || props.inputType === `Number`) {
+								setIsFocusedOnInput(true)
+							}
+						} }
 					/>)
 			}
 			) }
