@@ -13,13 +13,13 @@
 	box-sizing: border-box;
 }
 
-.sound-title {
+.sound-name {
 	display: flex;
 	gap: 8px;
 	justify-content: space-between;
 }
 
-.sound-title>input {
+.sound-name>input {
 	font-size: var(--font-size-h3);
 	width: 100%;
 }
@@ -28,13 +28,13 @@
 	display: block;
 }
 
-.sound .sound-title input {
+.sound .sound-name input {
 	border: none;
 	background: none;
 	color: var(--clr-text-normal);
 }
 
-.sound .sound-title input:focus {
+.sound .sound-name input:focus {
 	outline: none;
 }
 
