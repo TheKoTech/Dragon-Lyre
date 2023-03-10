@@ -29,8 +29,8 @@ export default class SoundAdding {
 		Promise.all(soundPromises).then(sounds => {
 			setSoundsList(prevList => {
 				let startId = this.getNewElementId(prevList);
-				sounds.forEach(elem => {
-					elem.id = startId++;
+				sounds.forEach(sound => {
+					sound.id = startId++;
 				});
 				return [
 					...prevList,
@@ -47,18 +47,12 @@ export default class SoundAdding {
 	 */
 	static createDefaultSoundParameters(fileNames) {
 		return fileNames.map(fileName => ({
-			title: fileName.substring(0, fileName.lastIndexOf('.')),
+			name: fileName.substring(0, fileName.lastIndexOf('.')),
 			fileName: fileName,
 			volume: soundDefaults.SOUND_VOLUME,
 			minInterval: soundDefaults.SOUND_MIN_INTERVAL,
 			maxInterval: soundDefaults.SOUND_MAX_INTERVAL,
-			effectsList: [
-				{
-					id: 0,
-					name: 'Distortion',
-					node: undefined
-				}
-			],
+			effectsList: [],
 		}));
 	}
 

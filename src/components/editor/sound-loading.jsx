@@ -9,7 +9,7 @@ export default class SoundLoading {
 		const sounds = jsonString['sounds'].map(jsonSound => {
 			return {
 				id: id++,
-				title: jsonSound.title,
+				title: jsonSound.name,
 				fileName: jsonSound.fileName,
 				volume: jsonSound.volume,
 				minInterval: jsonSound.minInterval,

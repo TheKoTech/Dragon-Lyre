@@ -71,7 +71,7 @@ export default class SoundPlayback {
 	 */
 	static #connectNodesToEachOther({ sourceNode, effectsNodes, gainNode }) {
 		sourceNode.connect(effectsNodes[0] || gainNode);
-		for (let i = 1; i < effectsNodes.length - 1; i++) {
+		for (let i = 0; i < effectsNodes.length - 1; i++) {
 			effectsNodes[i].connect(effectsNodes[i + 1]);
 		}
 		effectsNodes[effectsNodes.length - 1]?.connect(gainNode);

@@ -4,7 +4,7 @@ export default class SoundSaving {
 			title: sceneTitle,
 			sounds: soundsList.map(sound => {
 				return {
-					title: sound.title,
+					title: sound.name,
 					fileName: sound.fileName,
 					volume: sound.volume,
 					minInterval: sound.minInterval,
