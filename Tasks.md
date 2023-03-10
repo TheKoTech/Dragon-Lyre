@@ -16,12 +16,11 @@ kanban-plugin: basic
 
 ## ### Общие
 
-- [ ] [[Подготовить датасет со звуками]]
 
 
 ## ### <div style='color: #297bff'>Задачи Вовы</div>
 
-- [ ] <h5 style="margin-bottom: 4px;"> Окно настроек</h5><br><br>- [x] Сделать отдельную страницу<br>- [x] Базовые компоненты настроек<br><br>@{2023-03-06}
+- [ ] <h5 style="margin-bottom: 4px;"> Окно настроек</h5><br><br>- [x] Сделать отдельную страницу<br>- [ ] Базовые компоненты настроек<br><br>@{2023-03-06}
 - [ ] <h5 style="margin-bottom: 4px;"> Сцена редактора </h5><br><br>- [ ] Подгонка размеров, адаптивная вёрстка<br>- [ ] Перемещение звуков между собой<br>- [ ] Drag&Drop в определённое место<br>- [ ] Продумать, как лучше показать эффекты звука<br>@{2023-03-12}
 - [ ] Показать :focus CSS property только после нажатия Tab, убирать на любой клик<br><br>#accessibility
 - [ ] [[Переделать PopupMenu.jsx]]
@@ -30,13 +29,14 @@ kanban-plugin: basic
 
 ## ### <div style='color: #f29500'>Задачи Димы</div>
 
-- [ ] <h5 style="margin-bottom: 4px;">Боковая панель</h5><br><br>- [ ] Звуки<br>	- [ ] Поиск по звукам<br>- [ ] Эффекты<br>	- [ ] Применение эффекта к звуку<br>	- [ ] Поиск по эффектам<br>- [ ] Шаблоны<br>	- [ ] Запуск других сцен (не шаблоны)<br>@{2023-03-10}
+- [ ] Сохранение и загрузка звуковых эффектов из файла<br>@{2023-02-25}
+- [ ] [[Подготовить датасет со звуками]]<br>@{2023-02-27}
+- [ ] <h5 style="margin-bottom: 4px;">Боковая панель</h5><br><br>- [ ] Звуки<br>	- [ ] Поиск по звукам<br>- [ ] Эффекты<br>	- [ ] Применение эффекта к звуку<br>	- [ ] Поиск по эффектам<br>- [ ] Шаблоны<br>	- [ ] Запуск других сцен (не шаблоны)<br>@{2023-03-04}
 - [ ] <h5 style="margin-bottom: 4px;"> Окно настроек</h5><br><br>- [ ] Создание файла сохранения<br>- [ ] Автосохранение сцены<br>- [ ] Сохранение позиции и размера окна<br>@{2023-03-13}
 
 
 ## ### <div class='tasks_completed'>Завершено</div>
 
-- [ ] Сохранение и загрузка звуковых эффектов из файла<br>@{2023-03-03}<br>#Дима
 - [ ] <h5 style="margin-bottom: 4px;"> Боковая панель </h5><br><br>- [x] Вкладка Звуки<br>	- [x] D&D из панели в сцену<br>	- [x] Тэги для звуков<br>	- [x] Строка поиска<br>- [x] Эффекты<br>	- [x] D&D в звуки сцены<br>	- [x] Строка поиска<br>- [x] Шаблоны<br>	- [x] Строка поиска<br><br>@{2023-02-27}<br>#Вова
 - [ ] [[Найти способ организовать CSS]]<br><br>#Вова
 - [ ] Переименовать файлы проекта
@@ -68,3 +68,9 @@ kanban-plugin: basic
 
 
 
+
+%% kanban:settings
+```
+{"kanban-plugin":"basic","new-card-insertion-method":"append","show-checkboxes":false,"hide-date-display":false,"show-relative-date":true,"date-picker-week-start":1,"hide-date-in-title":true,"date-display-format":"DD.MM.YY","date-colors":[{"distance":1,"unit":"days","direction":"after","color":"rgba(255, 255, 255, 1)","backgroundColor":"rgba(0, 0, 0, 1)","isBefore":true},{"isToday":false,"distance":3,"unit":"days","direction":"after","color":"rgba(255, 255, 255, 1)","backgroundColor":"rgba(255, 0, 0, 1)"},{"isToday":false,"distance":14,"unit":"days","direction":"after","backgroundColor":"rgba(255, 252, 85, 1)","color":"rgba(0, 0, 0, 1)"},{"distance":1,"unit":"days","direction":"after","isAfter":true,"backgroundColor":"rgba(118, 118, 118, 1)","color":"rgba(255, 255, 255, 1)"}],"tag-colors":[{"tagKey":"#Вова","color":"rgba(255, 255, 255, 1)","backgroundColor":"rgba(48, 106, 255, 1)"},{"tagKey":"#Дима","color":"rgba(0, 0, 0, 1)","backgroundColor":"rgba(242, 149, 0, 1)"},{"tagKey":"#accessibility","color":"","backgroundColor":"rgba(55, 255, 61, 0.1)"}],"hide-tags-in-title":true,"hide-tags-display":false,"hide-card-count":true,"new-line-trigger":"enter"}
+```
+%%
