@@ -24,7 +24,7 @@ function Editor() {
 	/**
 	 * @typedef {Object} SoundParameters
 	 * @property {number} id Sound ID.
-	 * @property {string} title Sound name in the app.
+	 * @property {string} name Sound name in the app.
 	 * @property {string} fileName File name in the system.
 	 * @property {number} volume Sound volume (in the range from 0 to 1).
 	 * @property {number | undefined} startedAt Fractional number representing the start time of the sound (by time in
@@ -97,7 +97,7 @@ function Editor() {
 		setSoundsList(prevList => {
 			return prevList.map(sound => {
 				return sound.id === id
-					? { ...sound, title: e.target.value }
+					? { ...sound, name: e.target.value }
 					: sound;
 			});
 		});
@@ -108,7 +108,6 @@ function Editor() {
 	 */
 	const handlePlayBtn = (id) => {
 		const sound = soundsList.find(sound => sound.id === id);
-
 		const newSound = sound.isPlaying
 			? SoundPlayback.stopSound(sound)
 			: SoundPlayback.startSound(sound);
@@ -213,25 +212,48 @@ function Editor() {
 
 	/**
 	 * @param {number} soundId
-	 * @param {number} effectId
+	 * @param {string} effectName
 	 */
-	function handleEffectClick(soundId, effectId) {
+	function handleEffectDrop(soundId, effectName) {
+		const sound = soundsList.find(sound => sound.id === soundId);
+
+		sound.effectsList.push({
+			id: SoundAdding.getNewElementId(sound.effectsList),
+			name: effectName,
+			node: undefined
+		});
+
+		if (sound.isPlaying) {
+			const newEffect = sound.effectsList[sound.effectsList.length - 1];
+			const lastEffect = sound.effectsList[sound.effectsList.length - 2];
+			newEffect.node = SoundPlayback.createEffect(newEffect.name);
+
+			if (lastEffect) {
+				lastEffect.node.disconnect(sound.gain);
+				lastEffect.node.connect(newEffect.node);
+			} else {
+				sound.source.disconnect(sound.gain);
+				sound.source.connect(newEffect.node);
+			}
+
+			newEffect.node.connect(sound.gain);
+		}
 	}
 
 
 	return (
-		<div className='editor'>
-			<SceneSidebar />
+		<div className="editor">
+			<SceneSidebar/>
 			<EditorContent>
-				<EditorTitlebar onSave={ handleSaveBtn } />
+				<EditorTitlebar onSave={ handleSaveBtn }/>
 				<input
-					className='editor__content_title'
-					type='text'
+					className="editor__content_title"
+					type="text"
 					value={ sceneTitle }
 					onChange={ (e) => handleOnTitleSceneChange(e) }
 				/>
 				<div
-					className='editor__content_sounds-list'
+					className="editor__content_sounds-list"
 					ref={ dropRef }
 					style={ { outline: isOver ? 'solid red 3px' : '' } } // placeholder
 				>
@@ -245,7 +267,7 @@ function Editor() {
 							onIntervalChange={ handleIntervalChange }
 							onDelete={ handleDeleteBtn }
 							onSoundEnd={ handleSoundEnd }
-							onEffectClick={ handleEffectClick }
+							onEffectClick={ handleEffectDrop }
 						/>
 					) }
 				</div>
