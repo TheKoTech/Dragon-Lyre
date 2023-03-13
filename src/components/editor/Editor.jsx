@@ -79,14 +79,20 @@ function Editor({ onSettings }) {
 	}, []);
 
 	const [{ isOver }, dropRef] = useDrop(() => ({
-		accept: ddTypes.SIDEBAR_SOUND,
-		drop: item => {
-			SoundAdding.addFilesInSoundList(soundsListState, [item.name + '.' + item.extension]);
+		accept: [ddTypes.SIDEBAR_SOUND, ddTypes.EDITOR_SOUND],
+		drop: (item, monitor) => {
+			if (monitor.getItemType() === ddTypes.SIDEBAR_SOUND) {
+				SoundAdding.addFilesInSoundList(soundsListState, [item.name + '.' + item.extension]);
+			}
+			if (monitor.getItemType() === ddTypes.EDITOR_SOUND) {
+				console.log(item.id)
+			}
 		},
 		collect: monitor => ({
 			isOver: monitor.isOver()
 		})
 	}));
+
 
 	// ========================================
 	// Handlers
@@ -238,6 +244,14 @@ function Editor({ onSettings }) {
 		console.log(`Effect ${ effect.name } clicked`);
 	}
 
+	/**
+	 * 
+	 * @param {number} soundId
+	 */
+	function handleEditorSoundOver(soundId) {
+		console.log(`bleep bloop`)
+	}
+
 
 	return (
 		<div className='editor'>
@@ -267,6 +281,7 @@ function Editor({ onSettings }) {
 							onDelete={ handleDeleteBtn }
 							onSoundEnd={ handleSoundEnd }
 							onEffectClick={ handleEffectClick }
+							onEditorSoundOver={ handleEditorSoundOver }
 						/>
 					) }
 				</div>

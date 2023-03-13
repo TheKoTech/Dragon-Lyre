@@ -44,7 +44,7 @@ body {
 	--clr-highlight-2: rgb(255 255 255 / .2);
 	--clr-darken: rgb(0 0 0 / .1);
 	--clr-darken-2: rgb(0 0 0 / .3);
-	
+
 	--focus-outline: 3px solid var(--clr-red);
 	--focus-transition: outline-width 80ms ease-out;
 	--shadow-normal: 0 8px 8px rgb(0 0 0 / .2);
@@ -97,7 +97,17 @@ input {
 	background: var(--clr-base-25);
 	background-clip: padding-box;
 	padding: 5px;
-	border-radius: 100px;	
+	border-radius: 100px;
+}
+
+.scrollable-y::-webkit-scrollbar-thumb:hover {
+	background: var(--clr-base-30);
+	background-clip: padding-box;
+}
+
+.scrollable-y::-webkit-scrollbar-thumb:active {
+	background: var(--clr-base-35);
+	background-clip: padding-box;
 }
 
 :focus-visible {

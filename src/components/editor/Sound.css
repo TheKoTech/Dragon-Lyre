@@ -14,10 +14,17 @@
 	box-sizing: border-box;
 }
 
+.sound .sound__drag-area {
+	position: absolute;
+	content: '';
+	inset: 0;
+}
+
 .sound-title {
 	display: flex;
 	gap: 8px;
 	justify-content: space-between;
+	z-index: 1;
 }
 
 .sound-title>input {

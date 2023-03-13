@@ -7,7 +7,7 @@ import './Sound.css';
 import Slider from '../common/Slider';
 import DoubleSlider from '../common/DoubleSlider';
 import 'react-range-slider-input/dist/style.css';
-import { useDrop } from 'react-dnd';
+import { useDrop, useDrag } from 'react-dnd';
 import { ddTypes } from './constants.jsx';
 
 
@@ -27,6 +27,7 @@ import { ddTypes } from './constants.jsx';
  * @param {function(id: number)} Sound.onDelete
  * @param {function(id: number)} Sound.onSoundEnd
  * @param {function(soundId: number, effectId: number)} Sound.onEffectClick
+ * @param {function(number)} Sound.onEditorSoundOver
  */
 function Sound({
 	id,
@@ -43,6 +44,7 @@ function Sound({
 	onDelete,
 	onSoundEnd,
 	onEffectClick,
+	onEditorSoundOver,
 }) {
 
 	/**
@@ -61,10 +63,19 @@ function Sound({
 	const timeToStartSoundState = useState(undefined);
 	const [soundStartTime, setSoundStartTime] = timeToStartSoundState;
 
-	const [{ isOver }, dropRef] = useDrop(() => ({
-		accept: ddTypes.SIDEBAR_EFFECT,
+	const [{ isOver }, dropSidebarRef] = useDrop(() => ({
+		accept: [ddTypes.SIDEBAR_EFFECT],
 		drop: effect => { console.log(`Effect ${ effect.name } was dropped on sound ${ title }`) }
 	}));
+
+	const [collected, dragRef, previewRef] = useDrag(() => ({
+		type: ddTypes.EDITOR_SOUND,
+		item: { id },
+	}), []);
+
+	const [{ isEditorSoundOver }, dropEditorRef] = useDrop(() => ({
+		accept: ddTypes.EDITOR_SOUND,
+	}))
 
 	useEffect(() => {
 		if (soundStartTime !== undefined) {
@@ -86,7 +97,8 @@ function Sound({
 	}
 
 	return (
-		<div className="sound" ref={ dropRef }>
+		<div className="sound" ref={ dropSidebarRef }>
+			<div className="sound__drag-area" ref={ dragRef } />
 			<div className="sound-title">
 				<input
 					type="button"
