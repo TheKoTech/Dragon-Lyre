@@ -1,0 +1,38 @@
+.modal {
+	position: absolute;
+	inset: 0;
+	z-index: 5000;
+
+	-webkit-app-region: no-drag;
+}
+
+.modal__overlay {
+	background: var(--clr-base-00);
+	position: absolute;
+	inset: 0;
+	opacity: .85;
+	z-index: 5001;
+}
+
+.modal__content {
+	position: absolute;
+	max-width: 80%;
+	height: 80%;
+	z-index: 5002;
+	left: 50%;
+	top: 8%;
+	transform: translateX(-50%);
+	box-sizing: border-box;
+
+	background: var(--clr-base-10);
+	border-radius: 10px;
+	border: 1px solid var(--clr-highlight-2);
+	padding: 22px 0 40px 40px;
+}
+
+.modal .icon-button:first-of-type {
+	position: absolute;
+	right: 15px;
+	top: 15px;
+	padding: 6px;
+}

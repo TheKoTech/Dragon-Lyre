@@ -1,0 +1,27 @@
+.settings-item {
+	position: relative;
+	display: flex;
+	justify-content: space-between;
+	flex-basis: 50px;
+	align-items: center;
+	flex-shrink: 0;
+}
+
+.settings-item:not(:last-child)::after {
+	content: '';
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	height: 1px;
+
+	background: var(--clr-highlight);
+}
+
+.settings-item input:is([type="text"], [type="number"]) {
+	background: var(--clr-darken);
+	border-radius: 6px;
+	border: 1px solid var(--clr-highlight-2);
+	padding: 4px 8px;
+	width: 150px;
+}

@@ -1,0 +1,54 @@
+.toggle {
+	position: relative;
+	width: calc(48px - var(--slider-padding) * 2);
+	height: 24px;
+	display: inline-block;
+	border-radius: 100px;
+
+	--slider-padding: 2px;
+}
+
+.toggle>input {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	box-sizing: border-box;
+	margin: 0;
+	z-index: 1;
+	background: none;
+	border: none;
+}
+
+.toggle>.slider {
+	position: absolute;
+	inset: 0;
+
+	border-radius: 100px;
+	background: var(--clr-base-35);
+	transition: background .2s ease-out, var(--focus-transition);
+	cursor: pointer;
+}
+
+.toggle>.slider::before {
+	content: '';
+	position: absolute;
+	inset: var(--slider-padding);
+	width: calc(50% - var(--slider-padding));
+	
+	transition: .12s ease;
+	border-radius: 100px;
+	background: var(--clr-base-100);
+}
+
+.toggle input:checked+.slider {
+	background: var(--clr-blue);
+}
+
+.toggle input:checked+.slider::before {
+	transform: translateX(100%);
+}
+
+.toggle input:focus-visible+.slider {
+	outline: var(--focus-outline);
+	outline-offset: 1px;
+}
