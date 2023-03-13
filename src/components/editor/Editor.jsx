@@ -242,8 +242,11 @@ function Editor({ onSettings }) {
 	return (
 		<div className='editor'>
 			<SceneSidebar />
-			<EditorContent>
-				<EditorTitlebar onSave={ handleSaveBtn } onSettings={ onSettings } />
+			<EditorTitlebar onSave={ handleSaveBtn } onSettings={ onSettings } />
+			<EditorContent
+				dropRef={ dropRef }
+				style={ { outline: isOver ? 'solid green 3px' : '' } } // placeholder
+			>
 				<input
 					className="editor__content_title"
 					type="text"
@@ -252,8 +255,6 @@ function Editor({ onSettings }) {
 				/>
 				<div
 					className='editor__content_sounds-list'
-					ref={ dropRef }
-					style={ { outline: isOver ? 'solid red 3px' : '' } } // placeholder
 				>
 					{ soundsList.map((props) =>
 						<Sound
