@@ -42,6 +42,14 @@ export default function SettingsWindow({ initialSettings, onSaveQueued }) {
 		setSettings(initialSettings);
 	}, []);
 
+	useEffect(() => {
+		return () => {
+			if (isSaveQueued) {
+				onSaveQueued(settings);
+			}
+		}
+	}, [isSaveQueued, settings]);
+
 	return (
 		<div className="settings scrollable-y">
 			{ settings.map((props, i) => {
