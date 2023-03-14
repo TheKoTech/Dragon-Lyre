@@ -1,6 +1,5 @@
 export { ReactComponent as Arrow } from './icons/arrow.svg'
 export { ReactComponent as Close } from './icons/close.svg'
-// export { ReactComponent as DragIndicator } from './icons/drag_indicator.svg'
 export { ReactComponent as Effects } from './icons/effects.svg'
 export { ReactComponent as Music } from './icons/music.svg'
 export { ReactComponent as Options } from './icons/options.svg'
