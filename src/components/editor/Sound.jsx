@@ -71,11 +71,22 @@ function Sound({
 	const [collected, dragRef, previewRef] = useDrag(() => ({
 		type: ddTypes.EDITOR_SOUND,
 		item: { id },
+
 	}), []);
 
 	const [{ isEditorSoundOver }, dropEditorRef] = useDrop(() => ({
 		accept: ddTypes.EDITOR_SOUND,
-	}))
+		hover: (item, monitor) => {
+			monitor.isOver()
+		}
+	}), []);
+
+	useEffect(() => {
+		if (isEditorSoundOver) {
+			onEditorSoundOver(id);
+			console.log(`editor sound over`)
+		}
+	}, [isEditorSoundOver]);
 
 	useEffect(() => {
 		if (soundStartTime !== undefined) {
@@ -97,7 +108,7 @@ function Sound({
 	}
 
 	return (
-		<div className="sound" ref={ dropSidebarRef }>
+		<div className="sound" ref={ (el) => { dropSidebarRef(el); dropEditorRef(el) } }>
 			<div className="sound__drag-area" ref={ dragRef } />
 			<div className="sound-title">
 				<input
