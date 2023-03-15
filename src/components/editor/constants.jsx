@@ -17,3 +17,9 @@ export const ddTypes = {
 	EDITOR_SOUND: 'editor_sound',
 	SIDEBAR_EFFECT: 'sidebar_effect',
 }
+
+export const filesPaths = {
+	ROOT_FOLDER: './public/',
+	SOUNDS_FOLDER: 'sounds/',
+	SAVES_FOLDER: 'saves/'
+}

@@ -26,8 +26,8 @@ export default class FuzzySearch {
 
 	static go(search, targets, options) {
 		let preparedSearch = FuzzySearch.#getPreparedSearch(search);
-		let threshold = options && options.threshold || FuzzySearch.INT_MIN;
-		let limit = options && options.limit || FuzzySearch.INT_MAX;
+		let threshold = (options && options.threshold) || FuzzySearch.INT_MIN;
+		let limit = (options && options.limit) || FuzzySearch.INT_MAX;
 
 		let resultsLength = 0;
 		let limitedCount = 0;
@@ -378,8 +378,8 @@ export default class FuzzySearch {
 		for (let i = 0; i < targetLen; ++i) {
 			let targetCode = target.charCodeAt(i);
 			let isUpper = targetCode >= 65 && targetCode <= 90;
-			let isAlphanumeric = isUpper || targetCode >= 97 && targetCode <= 122 || targetCode >= 48 && targetCode <= 57;
-			let isBeginning = isUpper && !wasUpper || !wasAlphanumeric || !isAlphanumeric;
+			let isAlphanumeric = isUpper || (targetCode >= 97 && targetCode <= 122) || (targetCode >= 48 && targetCode <= 57);
+			let isBeginning = (isUpper && !wasUpper) || !wasAlphanumeric || !isAlphanumeric;
 			wasUpper = isUpper;
 			wasAlphanumeric = isAlphanumeric;
 			if (isBeginning) beginningIndexes[beginningIndexesLen++] = i;

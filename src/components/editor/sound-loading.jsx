@@ -2,10 +2,13 @@ import SoundAdding from './sound-adding';
 import SoundPlayback from './sound-playback';
 
 export default class SoundLoading {
+	/**
+	 *
+	 * @param {[SoundParameters[], Dispatch<SetStateAction<SoundParameters[]>>]} soundsListState
+	 * @param {string} jsonString
+	 */
 	static setJsonToSoundList(soundsListState, jsonString) {
-		const [soundsList, _] = soundsListState;
-
-		let id = SoundAdding.getNewElementId(soundsList);
+		let id = SoundAdding.getNewElementId(soundsListState[0]);
 		const sounds = jsonString['sounds'].map(jsonSound => {
 			return {
 				id: id++,

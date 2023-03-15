@@ -1,4 +1,4 @@
-import { soundDefaults } from './constants';
+import { filesPaths, soundDefaults } from './constants';
 
 export default class SoundAdding {
 
@@ -16,7 +16,7 @@ export default class SoundAdding {
 	 * @param {SoundParameters[]} newSounds
 	 */
 	static addNewSoundsInSoundList(soundsListState, newSounds) {
-		const [_, setSoundsList] = soundsListState;
+		const [, setSoundsList] = soundsListState;
 
 		const soundPromises = newSounds.map(async sound => {
 			return {
@@ -35,7 +35,7 @@ export default class SoundAdding {
 				return [
 					...prevList,
 					...sounds,
-				]
+				];
 			});
 		});
 	}
@@ -62,8 +62,7 @@ export default class SoundAdding {
 	 * @returns {Promise<AudioBuffer>}
 	 */
 	static async #getAudioBufferFromFile(fileName) {
-		// todo: Make 'fetch' work with the local resources
-		const response = await fetch('sounds/' + fileName);
+		const response = await fetch(filesPaths.SOUNDS_FOLDER + fileName);
 		const arrayBuffer = await response.arrayBuffer();
 		return await window.audioContext.decodeAudioData(arrayBuffer);
 	}

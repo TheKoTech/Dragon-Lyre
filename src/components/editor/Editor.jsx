@@ -11,7 +11,7 @@ import SoundAdding from './sound-adding';
 import SoundPlayback from './sound-playback';
 import SoundSaving from './sound-saving';
 import SoundLoading from './sound-loading';
-import { ddTypes } from './constants';
+import { ddTypes, filesPaths } from './constants';
 
 
 /**
@@ -52,6 +52,12 @@ function Editor({ onSettings }) {
 	 * @property {number} id Effect ID.
 	 * @property {string} name Effect name in the app.
 	 * @property {GainNode | undefined} node An object that contains the implementation of one of the effects.
+	 */
+
+	/**
+	 * @typedef {Object} FileParameters
+	 * @property {string} name File name without extension.
+	 * @property {string} extension File extension without dot.
 	 */
 
 
@@ -202,26 +208,12 @@ function Editor({ onSettings }) {
 	}
 
 	/**
-	 * Opens the settings window.
-	 */
-	function handleSettingsBtn(e) {
-		console.log('Settings button clicked!');
-	}
-
-	/**
-	 * Opens the settings window.
-	 */
-	function handleSettingsBtn(e) {
-		console.log('Settings button clicked!');
-	}
-
-	/**
 	 * Renames the file in which the scene data is saved.
 	 * @param {ChangeEvent<HTMLInputElement>} e Input change event.
 	 */
 	function handleOnTitleSceneChange(e) {
-		const oldName = './public/saves/' + sceneTitle + '.json';
-		const newName = './public/saves/' + e.target.value + '.json';
+		const oldName = filesPaths.ROOT_FOLDER + filesPaths.SAVES_FOLDER + sceneTitle + '.json';
+		const newName = filesPaths.ROOT_FOLDER + filesPaths.SAVES_FOLDER + e.target.value + '.json';
 		// Add a checkmark animation in then block.
 		window['sceneAPI'].renameSceneSave(oldName, newName).then();
 
@@ -287,7 +279,7 @@ function Editor({ onSettings }) {
 							onIntervalChange={ handleIntervalChange }
 							onDelete={ handleDeleteBtn }
 							onSoundEnd={ handleSoundEnd }
-							onEffectClick={ handleEffectDrop }
+							onEffectDrop={ handleEffectDrop }
 						/>
 					) }
 				</div>

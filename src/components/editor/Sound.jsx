@@ -57,7 +57,7 @@ function Sound({
 	const timeToStartSoundState = useState(undefined);
 	const [soundStartTime, setSoundStartTime] = timeToStartSoundState;
 
-	const [_, dropRef] = useDrop(() => ({
+	const [, dropRef] = useDrop(() => ({
 		accept: ddTypes.SIDEBAR_EFFECT,
 		drop: effect => {
 			onEffectDrop(id, effect.name);

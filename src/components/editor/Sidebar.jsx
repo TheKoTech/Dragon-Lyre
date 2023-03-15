@@ -1,69 +1,83 @@
 import React, { useEffect, useState } from 'react';
 import './Sidebar.css';
-import SidebarSound from './SidebarSound';
-import IconButton from '../common/IconButton';
+
 import SearchBar from '../common/SearchBar';
+import IconButton from '../common/IconButton';
+import SidebarSound from './SidebarSound';
 import SidebarEffect from './SidebarEffect';
 
 import FuzzySearch from './fuzzy-search';
+import { filesPaths } from './constants';
 
 function SceneSidebar() {
-	/**
-	 * @typedef {Object} FileParameters
-	 * @property {string} name File name without extension.
-	 * @property {string} extension File extension without dot.
-	 */
 
-	/** @type [FileParameters[], Dispatch<SetStateAction<FileParameters[]>>] */
-	const filesListState = useState([]);
-	const [filesList, setFilesList] = filesListState;
 	/** @type [FileParameters[], Dispatch<SetStateAction<FileParameters[]>>]*/
 	const soundsListState = useState([]);
 	const [soundsList, setSoundsList] = soundsListState;
+	/** @type [FileParameters[], Dispatch<SetStateAction<FileParameters[]>>] */
+	const searchedSoundsListState = useState([]);
+	const [searchedSoundsList, setSearchedSoundsList] = searchedSoundsListState;
+	/** @type [EffectParameters[], Dispatch<SetStateAction<EffectParameters[]>>]*/
+	const effectsListState = useState([
+		{ name: 'Echo' },
+		{ name: 'Distortion' }
+	]);
+	const [effectsList,] = effectsListState;
+	/** @type [EffectParameters[], Dispatch<SetStateAction<EffectParameters[]>>] */
+	const searchedEffectsListState = useState([]);
+	const [searchedEffectsList, setSearchedEffectsList] = searchedEffectsListState;
+
 	const [searchQuery, setSearchQuery] = useState('');
 	const [currentTab, setCurrentTab] = useState('sounds');
 
-	const effectsList = [
-		{
-			name: `Echo`,
-		},
-		{
-			name: `Distortion`,
-		},
-		{
-			name: `Distance`,
-		},
-	];
-
 	useEffect(() => {
-		const files = window['sceneAPI'].getFilesFromFolder('./public/sounds');
+		const files = window['sceneAPI'].getFilesFromFolder(filesPaths.ROOT_FOLDER + filesPaths.SOUNDS_FOLDER);
 		files.then(resolve => {
-			setFilesList(resolve.map(file => {
+			setSoundsList(resolve.map(file => {
 				return {
 					name: file.substring(0, file.lastIndexOf('.')),
 					extension: file.substring(file.lastIndexOf('.') + 1)
 				};
 			}));
 		});
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	useEffect(() => {
-		if (searchQuery) {
-			setSoundsList(
-				fuzzySearchSounds(searchQuery)
-			);
-		} else {
-			setSoundsList(filesList);
-		}
-	}, [filesList, searchQuery]);
+		if (searchQuery)
+			switch (currentTab) {
+				case 'sounds': {
+					const searchedList = fuzzySearchInList(searchQuery, soundsList);
+					setSearchedSoundsList(searchedList);
+					break;
+				}
+				case 'effects': {
+					const searchedList = fuzzySearchInList(searchQuery, effectsList);
+					setSearchedEffectsList(searchedList);
+					break;
+				}
+			}
+		else
+			switch (currentTab) {
+				case 'sounds': {
+					setSearchedSoundsList(soundsList);
+					break;
+				}
+				case 'effects': {
+					setSearchedEffectsList(effectsList);
+					break;
+				}
+			}
+	}, [searchQuery, currentTab, soundsList, effectsList]);
 
 	/**
-	 * Filters `filesList` by the given `query`. Supposed to search through `filesList` and fuzzily filter them.
+	 * Fuzzily filters list by the given query.
 	 * @param {string} query Search query.
-	 * @returns {FileParameters[]}
+	 * @param {[]} list List to filter.
+	 * @returns {[]}
 	 */
-	function fuzzySearchSounds(query) {
-		let results = FuzzySearch.go(query, filesList, { limit: 100, all: true, keys: ['name'] });
+	function fuzzySearchInList(query, list) {
+		let results = FuzzySearch.go(query, list, { limit: 20, keys: ['name'] });
 		return results.map(result => result.obj);
 	}
 
@@ -72,18 +86,24 @@ function SceneSidebar() {
 			<div className="sidebar__tabs">
 				<IconButton
 					iconName="Sound"
-					onClick={ () => { setCurrentTab('sounds') } }
-					active={ currentTab === `sounds`}
+					onClick={ () => {
+						setCurrentTab('sounds');
+					} }
+					active={ currentTab === `sounds` }
 				/>
 				<IconButton
-					iconName="Music"
-					onClick={ () => { setCurrentTab('effects') } }
-					active={ currentTab === `effects`}
+					iconName="Effects"
+					onClick={ () => {
+						setCurrentTab('effects');
+					} }
+					active={ currentTab === `effects` }
 				/>
 				<IconButton
 					iconName="Temp"
-					onClick={ () => { setCurrentTab('templates') } }
-					active={ currentTab === `templates`}
+					onClick={ () => {
+						setCurrentTab('templates');
+					} }
+					active={ currentTab === `templates` }
 				/>
 			</div>
 			<SearchBar
@@ -92,19 +112,15 @@ function SceneSidebar() {
 			/>
 			<div className="sidebar__sounds scrollable-y">
 				{ currentTab === 'sounds' ? (
-					soundsList.map((props, i) =>
+					searchedSoundsList.map((props, i) =>
 						<SidebarSound
 							key={ i }
 							{ ...props }
 							// todo: read tags from a file
 							tags={ [
 								{
-									label: 'Nature',
-									color: 'green',
-								},
-								{
-									label: 'Animals',
-									color: 'orange',
+									label: 'Tag',
+									color: 'gray',
 								}
 							]
 							}
@@ -112,7 +128,7 @@ function SceneSidebar() {
 					)
 				) : null }
 				{ currentTab === 'effects' ? (
-					effectsList.map((prop, i) =>
+					searchedEffectsList.map((prop, i) =>
 						<SidebarEffect
 							key={ i }
 							{ ...prop }
