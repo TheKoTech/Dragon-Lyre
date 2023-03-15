@@ -206,11 +206,15 @@ function Editor({ onSettings }) {
 	 * Saves data about the entire scene to a json file.
 	 * @param {MouseEvent<HTMLButtonElement>} e Mouse click event.
 	 */
-	function handleSaveBtn(e) {
+	function handleSaveBtn() {
 		const jsonString = SoundSaving.getJsonFromSoundList(soundsList, sceneTitle);
 		const saveFileName = sceneTitle + '.json';
 		// Add a checkmark animation in then block.
 		window['sceneAPI'].writeSceneSave(`./public/saves/${ saveFileName }`, jsonString).then();
+	}
+
+	function handleNewScene() {
+		console.log(`New scene button pressed`)
 	}
 
 	/**
@@ -274,10 +278,12 @@ function Editor({ onSettings }) {
 	}
 
 
+
+
 	return (
 		<div className='editor'>
 			<SceneSidebar />
-			<EditorTitlebar onSave={ handleSaveBtn } onSettings={ onSettings } />
+			<EditorTitlebar onSave={ handleSaveBtn } onSettings={ onSettings } onNewScene={ handleNewScene } />
 			<EditorContent
 				dropRef={ dropRef }
 				style={ { outline: isOver ? 'solid green 3px' : '' } } // placeholder
