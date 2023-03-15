@@ -206,6 +206,10 @@ function Editor({ onSettings }) {
 		window['fileAPI'].writeFile(filesPaths.SAVES_FOLDER, saveFileName, jsonString).then();
 	}
 
+	function handleNewScene() {
+		console.log(`New scene button pressed`)
+	}
+
 	/**
 	 * Renames the file in which the scene data is saved.
 	 * @param {string} value New scene title.
@@ -276,7 +280,7 @@ function Editor({ onSettings }) {
 	return (
 		<div className='editor'>
 			<SceneSidebar />
-			<EditorTitlebar onSave={ handleSaveBtn } onSettings={ onSettings } />
+			<EditorTitlebar onSave={ handleSaveBtn } onSettings={ onSettings } onNewScene={ handleNewScene } />
 			<EditorContent
 				dropRef={ dropRef }
 				style={ { outline: isOver ? 'solid green 3px' : '' } } // placeholder

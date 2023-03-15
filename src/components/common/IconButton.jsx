@@ -10,7 +10,7 @@ function IconButton({ iconName, label, active, onClick }) {
 			className={ `icon-button${ active ? ` active` : `` }` }
 		>
 			{ <Icon /> }
-			{ label ? <label>label</label> : '' }
+			{ label ? <label>{ label }</label> : '' }
 		</button>
 	);
 }

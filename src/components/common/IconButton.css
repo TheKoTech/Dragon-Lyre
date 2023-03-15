@@ -1,9 +1,16 @@
 .icon-button {
 	display: flex;
 	padding: 4px;
+	gap: 7px;
 	border-radius: 5px;
-
+	line-height: 1em;
+	font-size: .9rem;
+	align-items: center;
 	-webkit-app-region: no-drag;
+}
+
+.icon-button label {
+	padding-top: 1px;
 }
 
 .icon-button:not(.active):hover {
