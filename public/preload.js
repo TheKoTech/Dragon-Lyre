@@ -7,7 +7,7 @@ process.once('loaded', () => {
 		close: () => ipcRenderer.invoke('app:close'),
 	});
 
-	contextBridge.exposeInMainWorld('sceneAPI', {
+	contextBridge.exposeInMainWorld('fileAPI', {
 		/**
 		 * Returns all files contained in a folder.
 		 * @param {File} folderName
@@ -21,24 +21,25 @@ process.once('loaded', () => {
 		 * @param {string} fileName
 		 * @returns {Promise<string>}
 		 */
-		readSceneSave: (fileName) => {
-			return ipcRenderer.invoke('save:read-scene', fileName);
+		readFile: (fileName) => {
+			return ipcRenderer.invoke('save:read-file', fileName);
 		},
 		/**
 		 * Overwrites the file with the given text. If the file does not exist, it creates a new one.
+		 * @param {string} folderName
 		 * @param {string} fileName
 		 * @param {string} data
 		 */
-		writeSceneSave: (fileName, data) => {
-			return ipcRenderer.invoke('save:write-scene', fileName, data);
+		writeFile: (folderName, fileName, data) => {
+			return ipcRenderer.invoke('save:write-file', folderName, fileName, data);
 		},
 		/**
 		 * Renames a file.
 		 * @param {string} oldName
 		 * @param {string} newName
 		 */
-		renameSceneSave: (oldName, newName) => {
-			return ipcRenderer.invoke('save:rename-scene', oldName, newName);
+		renameFile: (oldName, newName) => {
+			return ipcRenderer.invoke('save:rename-file', oldName, newName);
 		},
 	});
 });

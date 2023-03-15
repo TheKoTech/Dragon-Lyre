@@ -65,35 +65,39 @@ app.on('window-all-closed', () => {
 
 
 ipcMain.handle('save:get-files-from-folder', (event, folderName) => {
-	return readdir(folderName);
+	if (existsSync(folderName))
+		return readdir(folderName);
+	else
+		return null;
 });
 
-ipcMain.handle('save:read-scene', (event, fileName) => {
+ipcMain.handle('save:read-file', (event, fileName) => {
 	return readFile(fileName, { encoding: 'utf-8' }).catch(error => {
-		if (error.code === 'ENOENT')
+		if (error.code === 'ENOENT') {
 			return null;
+		}
+		console.error(error);
 	});
 });
 
-ipcMain.handle('save:write-scene', (event, fileName, data) => {
-	const fileFolder = fileName.substring(0, fileName.lastIndexOf('/'));
-	if (!existsSync(fileFolder)) {
-		mkdirSync(fileFolder);
+ipcMain.handle('save:write-file', (event, folderName, fileName, data) => {
+	if (!existsSync(folderName)) {
+		mkdirSync(folderName);
 	}
-	return writeFile(fileName, data, { encoding: 'utf-8' }).catch(error => {
-		console.error(error);
+	return writeFile(folderName + fileName, data, { encoding: 'utf-8' }).catch(error => {
 		if (error.code === '') {
 			return null;
 		}
+		console.error(error);
 	});
 });
 
-ipcMain.handle('save:rename-scene', (event, oldName, newName) => {
+ipcMain.handle('save:rename-file', (event, oldName, newName) => {
 	return rename(oldName, newName).catch(error => {
-		console.error(error);
-		if (error.code === '') {
+		if (error.code === 'ENOENT') {
 			return null;
 		}
+		console.error(error);
 	});
 });
 
