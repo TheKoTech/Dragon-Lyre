@@ -5,38 +5,45 @@
 	padding: 5px 15px 10px 15px;
 	flex-direction: column;
 	row-gap: 5px;
-	border-radius: 5px;
+	border-radius: 8px;
 	border: 1px solid var(--clr-border);
 	flex-shrink: 1;
-	flex-basis: 240px;
+	min-width: 240px;
+	max-width: 240px;
 	height: 160px;
 	box-sizing: border-box;
 }
 
-.sound-name {
-	display: flex;
-	gap: 8px;
-	justify-content: space-between;
+.sound .sound__drag-area {
+	position: absolute;
+	content: '';
+	inset: 0;
 }
 
-.sound-name>input {
+.sound-title {
+	display: flex;
+	max-width: 100%;
+	gap: 8px;
+	justify-content: space-between;
+	z-index: 1;
+}
+
+.sound-title>input {
 	font-size: var(--font-size-h3);
 	width: 100%;
+	box-sizing: border-box;
 }
 
 .sound-play-btn {
 	display: block;
 }
 
-.sound .sound-name input {
+.sound .sound-name {
 	border: none;
 	background: none;
 	color: var(--clr-text-normal);
 }
 
-.sound .sound-name input:focus {
-	outline: none;
-}
 
 .effects-list {
 	display: flex;

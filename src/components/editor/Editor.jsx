@@ -77,9 +77,14 @@ function Editor({ onSettings }) {
 
 
 	const [{ isOver }, dropRef] = useDrop(() => ({
-		accept: ddTypes.SIDEBAR_SOUND,
-		drop: item => {
-			SoundAdding.addFilesInSoundList(soundsListState, [item.name + '.' + item.extension]);
+		accept: [ddTypes.SIDEBAR_SOUND, ddTypes.EDITOR_SOUND],
+		drop: (item, monitor) => {
+			if (monitor.getItemType() === ddTypes.SIDEBAR_SOUND) {
+				SoundAdding.addFilesInSoundList(soundsListState, [item.name + '.' + item.extension]);
+			}
+			if (monitor.getItemType() === ddTypes.EDITOR_SOUND) {
+				console.log(item.id)
+			}
 		},
 		collect: monitor => ({
 			isOver: monitor.isOver()
@@ -216,7 +221,7 @@ function Editor({ onSettings }) {
 
 	/**
 	 * @param {number} soundId
-	 * @param {string} effectName
+	 * @param {string} effect Name
 	 */
 	function handleEffectDrop(soundId, effectName) {
 		const sound = soundsList.find(sound => sound.id === soundId);
@@ -244,6 +249,24 @@ function Editor({ onSettings }) {
 		}
 	}
 
+	/**
+	 *
+	 * @param {number} sourceId
+	 * @param {number} destinationId
+	 */
+	function handleEditorSoundOver(sourceId, destinationId) {
+		if (sourceId === destinationId) return
+		console.log(`Sound ${ sourceId } hovered over ${ destinationId }`)
+		setSoundsList(sl => {
+			const destinationIndex = sl.findIndex(sound => sound.id === destinationId)
+
+			const sortedSoundsList = sl.filter(sound => sound.id !== sourceId)
+			sortedSoundsList.splice(destinationIndex, 0, sl.find(sound => sound.id === sourceId))
+			console.log(...sortedSoundsList.map(e => e.id))
+			return sortedSoundsList
+		})
+	}
+
 
 	// ========================================
 	// Render
@@ -251,13 +274,13 @@ function Editor({ onSettings }) {
 
 
 	return (
-		<div className="editor">
-			<SceneSidebar/>
-			<EditorContent>
-				<EditorTitlebar
-					onSave={ handleSaveBtn }
-					onSettings={ onSettings }
-				/>
+		<div className='editor'>
+			<SceneSidebar />
+			<EditorTitlebar onSave={ handleSaveBtn } onSettings={ onSettings } />
+			<EditorContent
+				dropRef={ dropRef }
+				style={ { outline: isOver ? 'solid green 3px' : '' } } // placeholder
+			>
 				<input
 					className="editor__content_title"
 					type="text"
@@ -265,9 +288,7 @@ function Editor({ onSettings }) {
 					onChange={ (e) => handleOnTitleSceneChange(e.target.value) }
 				/>
 				<div
-					className="editor__content_sounds-list"
-					ref={ dropRef }
-					style={ { outline: isOver ? 'solid red 3px' : '' } } // placeholder
+					className='editor__content_sounds-list'
 				>
 					{ soundsList.map((props) =>
 						<Sound
@@ -280,6 +301,7 @@ function Editor({ onSettings }) {
 							onDeleteBtn={ handleDeleteBtn }
 							onSoundEnd={ handleSoundEnd }
 							onEffectDrop={ handleEffectDrop }
+							onEditorSoundOver={ handleEditorSoundOver }
 						/>
 					) }
 				</div>
