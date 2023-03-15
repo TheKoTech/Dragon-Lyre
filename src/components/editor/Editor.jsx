@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useDrop } from 'react-dnd';
 import './Editor.css';
 
@@ -10,7 +10,6 @@ import EditorTitlebar from './EditorTitlebar';
 import SoundAdding from './sound-adding';
 import SoundPlayback from './sound-playback';
 import SoundSaving from './sound-saving';
-import SoundLoading from './sound-loading';
 import { ddTypes, filesPaths } from './constants';
 
 
@@ -71,18 +70,11 @@ function Editor({ onSettings }) {
 	const [soundsList, setSoundsList] = soundsListState;
 	const [sceneTitle, setSceneTitle] = useState('New Scene');
 
-	useEffect(() => {
-		const sceneSave = window['sceneAPI'].readSceneSave('./public/saves/New Scene.json');
 
-		sceneSave.then(resolve => {
-			if (resolve === null) return;
+	// ========================================
+	// Hooks
+	// ========================================
 
-			const jsonString = JSON.parse(resolve);
-			setSceneTitle(jsonString['title']);
-			SoundLoading.setJsonToSoundList(soundsListState, jsonString);
-		});
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
 
 	const [{ isOver }, dropRef] = useDrop(() => ({
 		accept: ddTypes.SIDEBAR_SOUND,
@@ -94,16 +86,18 @@ function Editor({ onSettings }) {
 		})
 	}));
 
+
 	// ========================================
 	// Handlers
 	// ========================================
 
 
 	/**
-	 * @param {String} value
+	 * Assigns a new name to the sound with given ID.
+	 * @param {string} value New sound name.
 	 * @param {number} id Sound ID.
 	 */
-	const handleSoundTitleChange = (value, id) => {
+	const handleSoundNameChange = (value, id) => {
 		setSoundsList(prevList => {
 			return prevList.map(sound => {
 				return sound.id === id
@@ -114,6 +108,7 @@ function Editor({ onSettings }) {
 	};
 
 	/**
+	 * Changes the sound playback state. Overwrites SoundParameters with new ones.
 	 * @param {number} id Sound ID.
 	 */
 	const handlePlayBtn = (id) => {
@@ -132,7 +127,7 @@ function Editor({ onSettings }) {
 	};
 
 	/**
-	 * @param {Number} value
+	 * @param {number} value
 	 * @param {number} id Sound ID.
 	 */
 	const handleVolumeChange = (value, id) => {
@@ -151,7 +146,7 @@ function Editor({ onSettings }) {
 	};
 
 	/**
-	 * @param {Array} value New interval array
+	 * @param {Array} value New interval array.
 	 * @param {number} id Sound ID.
 	 */
 	const handleIntervalChange = (value, id) => {
@@ -169,7 +164,7 @@ function Editor({ onSettings }) {
 	};
 
 	/**
-	 * Stops and removes the sound with the given ID from the list and interface.
+	 * Stops and removes the sound with the given ID from the list.
 	 * @param {number} id Sound ID.
 	 */
 	const handleDeleteBtn = (id) => {
@@ -198,26 +193,25 @@ function Editor({ onSettings }) {
 
 	/**
 	 * Saves data about the entire scene to a json file.
-	 * @param {MouseEvent<HTMLButtonElement>} e Mouse click event.
 	 */
-	function handleSaveBtn(e) {
+	function handleSaveBtn() {
 		const jsonString = SoundSaving.getJsonFromSoundList(soundsList, sceneTitle);
 		const saveFileName = sceneTitle + '.json';
 		// Add a checkmark animation in then block.
-		window['sceneAPI'].writeSceneSave(`./public/saves/${ saveFileName }`, jsonString).then();
+		window['fileAPI'].writeFile(filesPaths.SAVES_FOLDER, saveFileName, jsonString).then();
 	}
 
 	/**
 	 * Renames the file in which the scene data is saved.
-	 * @param {ChangeEvent<HTMLInputElement>} e Input change event.
+	 * @param {string} value New scene title.
 	 */
-	function handleOnTitleSceneChange(e) {
-		const oldName = filesPaths.ROOT_FOLDER + filesPaths.SAVES_FOLDER + sceneTitle + '.json';
-		const newName = filesPaths.ROOT_FOLDER + filesPaths.SAVES_FOLDER + e.target.value + '.json';
+	function handleOnTitleSceneChange(value) {
+		const oldName = filesPaths.SAVES_FOLDER + sceneTitle + '.json';
+		const newName = filesPaths.SAVES_FOLDER + value + '.json';
 		// Add a checkmark animation in then block.
-		window['sceneAPI'].renameSceneSave(oldName, newName).then();
+		window['fileAPI'].renameFile(oldName, newName).then();
 
-		setSceneTitle(e);
+		setSceneTitle(value);
 	}
 
 	/**
@@ -250,6 +244,12 @@ function Editor({ onSettings }) {
 		}
 	}
 
+
+	// ========================================
+	// Render
+	// ========================================
+
+
 	return (
 		<div className="editor">
 			<SceneSidebar/>
@@ -273,11 +273,11 @@ function Editor({ onSettings }) {
 						<Sound
 							key={ props.id }
 							{ ...props }
-							onTitleChange={ handleSoundTitleChange }
+							onTitleChange={ handleSoundNameChange }
 							onPlayBtn={ handlePlayBtn }
 							onVolumeChange={ handleVolumeChange }
 							onIntervalChange={ handleIntervalChange }
-							onDelete={ handleDeleteBtn }
+							onDeleteBtn={ handleDeleteBtn }
 							onSoundEnd={ handleSoundEnd }
 							onEffectDrop={ handleEffectDrop }
 						/>

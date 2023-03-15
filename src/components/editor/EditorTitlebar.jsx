@@ -1,4 +1,5 @@
 import React from 'react';
+
 import IconButton from '../common/IconButton';
 import WindowControls from '../common/WindowControls';
 

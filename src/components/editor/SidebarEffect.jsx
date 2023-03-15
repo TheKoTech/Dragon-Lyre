@@ -1,9 +1,10 @@
 import React from 'react'
 import { useDrag } from 'react-dnd';
-import { ddTypes } from './constants.jsx';
 import './SidebarEffect.css'
 
-export default function SidebarEffect({ name, effect, ...props }) {
+import { ddTypes } from './constants.jsx';
+
+export default function SidebarEffect({ name, effect }) {
 
 	const [{ isDragging }, dragRef] = useDrag(() => ({
 		type: ddTypes.SIDEBAR_EFFECT,
@@ -15,7 +16,7 @@ export default function SidebarEffect({ name, effect, ...props }) {
 
 	return (
 		<div
-			className='sidebar-effect' { ...props }
+			className='sidebar-effect'
 			style={{opacity: isDragging ? .4 : 1}}
 			ref={ dragRef }
 		>

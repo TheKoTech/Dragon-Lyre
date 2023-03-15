@@ -3,21 +3,21 @@ import SoundPlayback from './sound-playback';
 
 export default class SoundLoading {
 	/**
-	 *
+	 * Gets sounds parameters from the save and adds it to SoundList.
 	 * @param {[SoundParameters[], Dispatch<SetStateAction<SoundParameters[]>>]} soundsListState
-	 * @param {string} jsonString
+	 * @param {Object} saveObject
 	 */
-	static setJsonToSoundList(soundsListState, jsonString) {
+	static setJsonToSoundList(soundsListState, saveObject) {
 		let id = SoundAdding.getNewElementId(soundsListState[0]);
-		const sounds = jsonString['sounds'].map(jsonSound => {
+		const sounds = saveObject['sounds'].map(sound => {
 			return {
 				id: id++,
-				title: jsonSound.name,
-				fileName: jsonSound.fileName,
-				volume: jsonSound.volume,
-				minInterval: jsonSound.minInterval,
-				maxInterval: jsonSound.maxInterval,
-				effectsList: jsonSound.effectsList.map((jsonEffect, i) => {
+				title: sound.name,
+				fileName: sound.fileName,
+				volume: sound.volume,
+				minInterval: sound.minInterval,
+				maxInterval: sound.maxInterval,
+				effectsList: sound.effectsList.map((jsonEffect, i) => {
 					return {
 						id: i,
 						name: jsonEffect.name,

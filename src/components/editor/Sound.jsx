@@ -26,9 +26,9 @@ import { ddTypes } from './constants.jsx';
  * @param {function(value: string, id: number)} Sound.onTitleChange
  * @param {function(value: number, id: number)} Sound.onVolumeChange
  * @param {function(value: number, id: number)} Sound.onIntervalChange
- * @param {function(id: number)} Sound.onDelete
+ * @param {function(id: number)} Sound.onDeleteBtn
  * @param {function(id: number)} Sound.onSoundEnd
- * @param {function(soundId: number, effectId: number)} Sound.onEffectDrop
+ * @param {function(soundId: number, effectName: string)} Sound.onEffectDrop
  */
 function Sound({
 	               id,
@@ -42,10 +42,16 @@ function Sound({
 	               onTitleChange,
 	               onVolumeChange,
 	               onIntervalChange,
-	               onDelete,
+	               onDeleteBtn,
 	               onSoundEnd,
 	               onEffectDrop
                }) {
+
+
+	// ========================================
+	// State
+	// ========================================
+
 
 	/** @type [boolean, Dispatch<SetStateAction<boolean>>] */
 	const popupMenuIsShownState = useState(false);
@@ -56,6 +62,12 @@ function Sound({
 	/** @type [number, Dispatch<SetStateAction<number>>] */
 	const timeToStartSoundState = useState(undefined);
 	const [soundStartTime, setSoundStartTime] = timeToStartSoundState;
+
+
+	// ========================================
+	// Hooks
+	// ========================================
+
 
 	const [, dropRef] = useDrop(() => ({
 		accept: ddTypes.SIDEBAR_EFFECT,
@@ -74,7 +86,7 @@ function Sound({
 			}, 50);
 			return () => clearInterval(interval);
 		}
-	});
+	}, [soundStartTime]);
 
 	if (source) {
 		source.onended = () => {
@@ -82,6 +94,12 @@ function Sound({
 			setSoundStartTime(Date.now() + randomInterval * 1000);
 		};
 	}
+
+
+	// ========================================
+	// Render
+	// ========================================
+
 
 	return (
 		<div className="sound" ref={ dropRef }>
@@ -109,7 +127,7 @@ function Sound({
 				/>
 				<PopupMenuItem
 					text={ `Delete` }
-					onClick={ () => onDelete(id) }
+					onClick={ () => onDeleteBtn(id) }
 				/>
 			</PopupMenu>
 			{ paramsTab ? (

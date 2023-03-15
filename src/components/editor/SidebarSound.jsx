@@ -1,7 +1,8 @@
 import React from 'react';
 import { useDrag } from 'react-dnd';
-import { ddTypes } from './constants.jsx';
 import './SidebarSound.css';
+
+import { ddTypes } from './constants.jsx';
 
 function Tag({ label, color }) {
 	return (

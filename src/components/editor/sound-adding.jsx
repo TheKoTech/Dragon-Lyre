@@ -62,7 +62,7 @@ export default class SoundAdding {
 	 * @returns {Promise<AudioBuffer>}
 	 */
 	static async #getAudioBufferFromFile(fileName) {
-		const response = await fetch(filesPaths.SOUNDS_FOLDER + fileName);
+		const response = await fetch(filesPaths.SOUNDS_FOLDER.substring(filesPaths.ROOT_FOLDER.length) + fileName);
 		const arrayBuffer = await response.arrayBuffer();
 		return await window.audioContext.decodeAudioData(arrayBuffer);
 	}
