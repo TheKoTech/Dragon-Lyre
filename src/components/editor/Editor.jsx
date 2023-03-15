@@ -208,20 +208,6 @@ function Editor({ onSettings }) {
 	}
 
 	/**
-	 * Opens the settings window.
-	 */
-	function handleSettingsBtn(e) {
-		console.log('Settings button clicked!')
-	}
-
-	/**
-	 * Opens the settings window.
-	 */
-	function handleSettingsBtn(e) {
-		console.log('Settings button clicked!')
-	}
-
-	/**
 	 * Renames the file in which the scene data is saved.
 	 * @param {ChangeEvent<HTMLInputElement>} e Input change event.
 	 */
@@ -236,7 +222,7 @@ function Editor({ onSettings }) {
 
 	/**
 	 * @param {number} soundId
-	 * @param {string} effectName
+	 * @param {string} effect Name
 	 */
 	function handleEffectClick(soundId, effectId) {
 		const sound = soundsList.find(sound => sound.id === soundId);
@@ -248,8 +234,17 @@ function Editor({ onSettings }) {
 	 * 
 	 * @param {number} soundId
 	 */
-	function handleEditorSoundOver(soundId) {
-		console.log(`bleep bloop`)
+	function handleEditorSoundOver(sourceId, destinationId) {
+		if (sourceId === destinationId) return
+		console.log(`Sound ${ sourceId } hovered over ${ destinationId }`)
+		setSoundsList(sl => {
+			const destinationIndex = sl.findIndex(sound => sound.id === destinationId)
+
+			const newArr = sl.filter(sound => sound.id !== sourceId)
+			newArr.splice(destinationIndex, 0, sl.find(sound => sound.id === sourceId))
+			console.log(...newArr.map(e => e.id))
+			return newArr
+		})
 	}
 
 

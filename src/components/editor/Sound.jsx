@@ -68,25 +68,31 @@ function Sound({
 		drop: effect => { console.log(`Effect ${ effect.name } was dropped on sound ${ title }`) }
 	}));
 
-	const [collected, dragRef, previewRef] = useDrag(() => ({
+	const [{ isDragging }, dragRef] = useDrag(() => ({
 		type: ddTypes.EDITOR_SOUND,
 		item: { id },
-
+		collect: monitor => ({
+			isDragging: monitor.isDragging()
+		})
 	}), []);
 
-	const [{ isEditorSoundOver }, dropEditorRef] = useDrop(() => ({
+	const [isEditorSoundOver, setIsEditorSoundOver] = useState([false, undefined]);
+
+	const [{ }, dropEditorRef] = useDrop(() => ({
 		accept: ddTypes.EDITOR_SOUND,
 		hover: (item, monitor) => {
-			monitor.isOver()
+			if (monitor.getItemType() === ddTypes.EDITOR_SOUND) {
+				// console.log(monitor.isOver(), item.id)
+				setIsEditorSoundOver([monitor.isOver(), item.id])
+			}
 		}
 	}), []);
 
 	useEffect(() => {
-		if (isEditorSoundOver) {
-			onEditorSoundOver(id);
-			console.log(`editor sound over`)
+		if (isEditorSoundOver[0]) {
+			onEditorSoundOver(isEditorSoundOver[1], id);
 		}
-	}, [isEditorSoundOver]);
+	}, [isEditorSoundOver[0]]);
 
 	useEffect(() => {
 		if (soundStartTime !== undefined) {
@@ -108,7 +114,7 @@ function Sound({
 	}
 
 	return (
-		<div className="sound" ref={ (el) => { dropSidebarRef(el); dropEditorRef(el) } }>
+		<div className="sound" ref={ (el) => { dropSidebarRef(el); dropEditorRef(el) } } style={ { opacity: isDragging ? 0 : null } }>
 			<div className="sound__drag-area" ref={ dragRef } />
 			<div className="sound-title">
 				<input
