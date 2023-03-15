@@ -6,7 +6,11 @@
 	-webkit-app-region: no-drag;
 }
 
-:is(.icon-button:hover, .icon-button.active) {
+.icon-button:not(.active):hover {
 	background-color: var(--clr-highlight);
 	cursor: pointer;
+}
+
+.icon-button.active {
+	background-color: var(--clr-highlight);
 }

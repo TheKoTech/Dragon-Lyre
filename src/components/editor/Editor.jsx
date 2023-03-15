@@ -14,7 +14,11 @@ import SoundLoading from './sound-loading';
 import { ddTypes } from './constants';
 
 
-function Editor() {
+/**
+ * @param {Object} Scene
+ * @param {Function} Scene.onSettings
+ */
+function Editor({ onSettings }) {
 
 	// ========================================
 	// Types
@@ -90,14 +94,14 @@ function Editor() {
 
 
 	/**
-	 * @param {ChangeEvent<HTMLInputElement>} e
+	 * @param {String} value
 	 * @param {number} id Sound ID.
 	 */
-	const handleSoundTitleChange = (e, id) => {
+	const handleSoundTitleChange = (value, id) => {
 		setSoundsList(prevList => {
 			return prevList.map(sound => {
 				return sound.id === id
-					? { ...sound, name: e.target.value }
+					? { ...sound, name: value }
 					: sound;
 			});
 		});
@@ -122,36 +126,36 @@ function Editor() {
 	};
 
 	/**
-	 * @param {ChangeEvent<HTMLInputElement>} e
+	 * @param {Number} value
 	 * @param {number} id Sound ID.
 	 */
-	const handleVolumeChange = (e, id) => {
+	const handleVolumeChange = (value, id) => {
 		const sound = soundsList.find(sound => sound.id === id);
 		if (sound.gain) {
-			sound.gain.gain.value = +e.target.value;
+			sound.gain.gain.value = +value;
 		}
 
 		setSoundsList(prevList => {
 			return prevList.map(sound => {
 				return sound.id === id
-					? { ...sound, volume: +e.target.value }
+					? { ...sound, volume: +value }
 					: sound;
 			});
 		});
 	};
 
 	/**
-	 * @param {Array} e New interval values
+	 * @param {Array} value New interval array
 	 * @param {number} id Sound ID.
 	 */
-	const handleIntervalChange = (e, id) => {
+	const handleIntervalChange = (value, id) => {
 		setSoundsList(prevList => {
 			return prevList.map(sound => {
 				return sound.id === id
 					? {
 						...sound,
-						minInterval: +e[0],
-						maxInterval: +e[1]
+						minInterval: +value[0],
+						maxInterval: +value[1]
 					}
 					: sound;
 			});
@@ -198,6 +202,20 @@ function Editor() {
 	}
 
 	/**
+	 * Opens the settings window.
+	 */
+	function handleSettingsBtn(e) {
+		console.log('Settings button clicked!');
+	}
+
+	/**
+	 * Opens the settings window.
+	 */
+	function handleSettingsBtn(e) {
+		console.log('Settings button clicked!');
+	}
+
+	/**
 	 * Renames the file in which the scene data is saved.
 	 * @param {ChangeEvent<HTMLInputElement>} e Input change event.
 	 */
@@ -207,7 +225,7 @@ function Editor() {
 		// Add a checkmark animation in then block.
 		window['sceneAPI'].renameSceneSave(oldName, newName).then();
 
-		setSceneTitle(e.target.value);
+		setSceneTitle(e);
 	}
 
 	/**
@@ -240,17 +258,19 @@ function Editor() {
 		}
 	}
 
-
 	return (
 		<div className="editor">
 			<SceneSidebar/>
 			<EditorContent>
-				<EditorTitlebar onSave={ handleSaveBtn }/>
+				<EditorTitlebar
+					onSave={ handleSaveBtn }
+					onSettings={ onSettings }
+				/>
 				<input
 					className="editor__content_title"
 					type="text"
 					value={ sceneTitle }
-					onChange={ (e) => handleOnTitleSceneChange(e) }
+					onChange={ (e) => handleOnTitleSceneChange(e.target.value) }
 				/>
 				<div
 					className="editor__content_sounds-list"

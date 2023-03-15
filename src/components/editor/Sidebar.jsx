@@ -70,15 +70,21 @@ function SceneSidebar() {
 	return (
 		<div className="sidebar">
 			<div className="sidebar__tabs">
-				<IconButton iconName="Sound" onClick={ () => {
-					setCurrentTab('sounds');
-				} }/>
-				<IconButton iconName="Temp" onClick={ () => {
-					setCurrentTab('effects');
-				} }/>
-				<IconButton iconName="Temp" onClick={ () => {
-					setCurrentTab('templates');
-				} }/>
+				<IconButton
+					iconName="Sound"
+					onClick={ () => { setCurrentTab('sounds') } }
+					active={ currentTab === `sounds`}
+				/>
+				<IconButton
+					iconName="Music"
+					onClick={ () => { setCurrentTab('effects') } }
+					active={ currentTab === `effects`}
+				/>
+				<IconButton
+					iconName="Temp"
+					onClick={ () => { setCurrentTab('templates') } }
+					active={ currentTab === `templates`}
+				/>
 			</div>
 			<SearchBar
 				placeholder={ `Search ${ currentTab }...` }

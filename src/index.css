@@ -11,6 +11,7 @@
 
 :where(html, body, #root, .App) {
 	overflow: hidden;
+	position: relative;
 }
 
 
@@ -39,7 +40,9 @@ body {
 	--clr-highlight-2: rgb(255 255 255 / .2);
 	--clr-darken: rgb(0 0 0 / .1);
 	--clr-darken-2: rgb(0 0 0 / .3);
-
+	
+	--focus-outline: 3px solid var(--clr-red);
+	--focus-transition: outline-width 80ms ease-out;
 	--shadow-normal: 0 8px 8px rgb(0 0 0 / .2);
 
 	--font-size-h1: 1.75em;
@@ -76,19 +79,26 @@ input {
 .scrollable-y::-webkit-scrollbar {
 	width: 14px;
 }
+
 .scrollable-y::-webkit-scrollbar-track {
 	background: transparent;
 }
+
 .scrollable-y::-webkit-scrollbar-thumb {
 	border: 3px solid rgb(0 0 0 / 0);
 	background: var(--clr-base-25);
 	background-clip: padding-box;
 	padding: 5px;
-	border-radius: 100px;
-	
+	border-radius: 100px;	
 }
 
-/* :focus {
-	outline: 2px solid var(--clr-red);
-	outline-offset: -1px;
-} */
+:focus-visible {
+	outline: 3px solid var(--clr-red);
+	outline-offset: 1px;
+	transition: var(--focus-transition);
+}
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+	display: none;
+}
