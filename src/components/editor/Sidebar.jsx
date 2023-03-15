@@ -11,12 +11,19 @@ import { filesPaths } from './constants';
 
 function SceneSidebar() {
 
+
+	// ========================================
+	// State
+	// ========================================
+
+
 	/** @type [FileParameters[], Dispatch<SetStateAction<FileParameters[]>>]*/
 	const soundsListState = useState([]);
 	const [soundsList, setSoundsList] = soundsListState;
 	/** @type [FileParameters[], Dispatch<SetStateAction<FileParameters[]>>] */
 	const searchedSoundsListState = useState([]);
 	const [searchedSoundsList, setSearchedSoundsList] = searchedSoundsListState;
+
 	/** @type [EffectParameters[], Dispatch<SetStateAction<EffectParameters[]>>]*/
 	const effectsListState = useState([
 		{ name: 'Echo' },
@@ -27,16 +34,45 @@ function SceneSidebar() {
 	const searchedEffectsListState = useState([]);
 	const [searchedEffectsList, setSearchedEffectsList] = searchedEffectsListState;
 
+	/** @type [EffectParameters[], Dispatch<SetStateAction<EffectParameters[]>>]*/
+	const scenesListState = useState([]);
+	const [scenesList, setScenesList] = scenesListState;
+	/** @type [EffectParameters[], Dispatch<SetStateAction<EffectParameters[]>>] */
+	const searchedScenesListState = useState([]);
+	const [searchedScenesList, setSearchedScenesList] = searchedScenesListState;
+
 	const [searchQuery, setSearchQuery] = useState('');
 	const [currentTab, setCurrentTab] = useState('sounds');
 
+
+	// ========================================
+	// Hooks
+	// ========================================
+
+
 	useEffect(() => {
-		const files = window['sceneAPI'].getFilesFromFolder(filesPaths.ROOT_FOLDER + filesPaths.SOUNDS_FOLDER);
-		files.then(resolve => {
-			setSoundsList(resolve.map(file => {
+		const soundFiles = window['fileAPI'].getFilesFromFolder(filesPaths.SOUNDS_FOLDER);
+		soundFiles.then(resolve => {
+			if (resolve === null) return;
+
+			setSoundsList(resolve.map(soundFile => {
 				return {
-					name: file.substring(0, file.lastIndexOf('.')),
-					extension: file.substring(file.lastIndexOf('.') + 1)
+					name: soundFile.substring(0, soundFile.lastIndexOf('.')),
+					extension: soundFile.substring(soundFile.lastIndexOf('.') + 1)
+				};
+			}));
+		});
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	useEffect(() => {
+		const sceneFiles = window['fileAPI'].getFilesFromFolder(filesPaths.SAVES_FOLDER);
+		sceneFiles.then(resolve => {
+			if (resolve === null) return;
+
+			setScenesList(resolve.map(sceneFile => {
+				return {
+					name: sceneFile.substring(0, sceneFile.lastIndexOf('.'))
 				};
 			}));
 		});
@@ -56,6 +92,11 @@ function SceneSidebar() {
 					setSearchedEffectsList(searchedList);
 					break;
 				}
+				case 'templates': {
+					const searchedList = fuzzySearchInList(searchQuery, scenesList);
+					setSearchedScenesList(searchedList);
+					break;
+				}
 			}
 		else
 			switch (currentTab) {
@@ -65,6 +106,10 @@ function SceneSidebar() {
 				}
 				case 'effects': {
 					setSearchedEffectsList(effectsList);
+					break;
+				}
+				case 'templates': {
+					setSearchedScenesList(scenesList);
 					break;
 				}
 			}
@@ -80,6 +125,12 @@ function SceneSidebar() {
 		let results = FuzzySearch.go(query, list, { limit: 20, keys: ['name'] });
 		return results.map(result => result.obj);
 	}
+
+
+	// ========================================
+	// Render
+	// ========================================
+
 
 	return (
 		<div className="sidebar">
@@ -133,6 +184,13 @@ function SceneSidebar() {
 							key={ i }
 							{ ...prop }
 							effect={ prop }/>
+					)
+				) : null }
+				{ currentTab === 'templates' ? (
+					searchedScenesList.map((prop, i) =>
+						<SidebarEffect
+							key={ i }
+							{ ...prop }/>
 					)
 				) : null }
 			</div>
