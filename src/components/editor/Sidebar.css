@@ -1,9 +1,10 @@
 .sidebar {
+	grid-area: sidebar;
 	background: var(--clr-base-10);
 	width: 270px;
 	flex-basis: 270px;
 	flex-shrink: 0;
-	height: 100vh;
+	height: 100%;
 	overflow: hidden;
 	display: flex;
 	flex-direction: column;

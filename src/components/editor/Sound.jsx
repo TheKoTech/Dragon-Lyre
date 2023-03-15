@@ -1,22 +1,22 @@
 import React, { useEffect, useState } from 'react';
-import { useDrop } from 'react-dnd';
 import './Sound.css';
 import 'react-range-slider-input/dist/style.css';
 
 import Slider from '../common/Slider';
 import PopupMenu from '../common/PopupMenu';
+import PopupMenuItem from '../common/PopupMenuItem';
 import IconButton from '../common/IconButton';
 import EffectsList from './EffectsList';
 import DoubleSlider from '../common/DoubleSlider';
-import PopupMenuItem from '../common/PopupMenuItem';
-
+import 'react-range-slider-input/dist/style.css';
+import { useDrop, useDrag } from 'react-dnd';
 import { ddTypes } from './constants.jsx';
 
 
 /**
  * @param {Object} Sound
  * @param {number} Sound.id ID of the sound.
- * @param {string} Sound.name The name of the sound.
+ * @param {string} Sound.title The name of the sound.
  * @param {number} Sound.volume
  * @param {number} Sound.minInterval
  * @param {number} Sound.maxInterval
@@ -28,24 +28,26 @@ import { ddTypes } from './constants.jsx';
  * @param {function(value: number, id: number)} Sound.onIntervalChange
  * @param {function(id: number)} Sound.onDelete
  * @param {function(id: number)} Sound.onSoundEnd
- * @param {function(soundId: number, effectId: number)} Sound.onEffectDrop
+ * @param {function(soundId: number, effectId: number)} Sound.onEffectClick
+ * @param {function(number)} Sound.onEditorSoundOver
  */
 function Sound({
-	               id,
-	               name,
-	               volume,
-	               minInterval,
-	               maxInterval,
-	               source,
-	               effectsList,
-	               onPlayBtn,
-	               onTitleChange,
-	               onVolumeChange,
-	               onIntervalChange,
-	               onDelete,
-	               onSoundEnd,
-	               onEffectDrop
-               }) {
+	id,
+	name,
+	volume,
+	minInterval,
+	maxInterval,
+	source,
+	effectsList,
+	onPlayBtn,
+	onTitleChange,
+	onVolumeChange,
+	onIntervalChange,
+	onDelete,
+	onSoundEnd,
+	onEffectDrop,
+	onEditorSoundOver,
+}) {
 
 	/** @type [boolean, Dispatch<SetStateAction<boolean>>] */
 	const popupMenuIsShownState = useState(false);
@@ -57,12 +59,36 @@ function Sound({
 	const timeToStartSoundState = useState(undefined);
 	const [soundStartTime, setSoundStartTime] = timeToStartSoundState;
 
-	const [, dropRef] = useDrop(() => ({
-		accept: ddTypes.SIDEBAR_EFFECT,
-		drop: effect => {
-			onEffectDrop(id, effect.name);
+	const [{ isOver }, dropSidebarRef] = useDrop(() => ({
+		accept: [ddTypes.SIDEBAR_EFFECT],
+		drop: effect => { console.log(`Effect ${ effect.title } was dropped on sound ${ name }`) }
+	}));
+
+	const [{ isDragging }, dragRef] = useDrag(() => ({
+		type: ddTypes.EDITOR_SOUND,
+		item: { id },
+		collect: monitor => ({
+			isDragging: monitor.isDragging()
+		})
+	}), []);
+
+	const [isEditorSoundOver, setIsEditorSoundOver] = useState([false, undefined]);
+
+	const [{ }, dropEditorRef] = useDrop(() => ({
+		accept: ddTypes.EDITOR_SOUND,
+		hover: (item, monitor) => {
+			if (monitor.getItemType() === ddTypes.EDITOR_SOUND) {
+				// console.log(monitor.isOver(), item.id)
+				setIsEditorSoundOver([monitor.isOver(), item.id])
+			}
 		}
-	}), [onEffectDrop]);
+	}), []);
+
+	useEffect(() => {
+		if (isEditorSoundOver[0]) {
+			onEditorSoundOver(isEditorSoundOver[1], id);
+		}
+	}, [isEditorSoundOver[0]]);
 
 	useEffect(() => {
 		if (soundStartTime !== undefined) {
@@ -84,20 +110,23 @@ function Sound({
 	}
 
 	return (
-		<div className="sound" ref={ dropRef }>
-			<div className="sound-name">
+		<div className="sound" ref={ (el) => { dropSidebarRef(el); dropEditorRef(el) } } style={ { opacity: isDragging ? 0 : null } }>
+			<div className="sound__drag-area" ref={ dragRef } />
+			<div className="sound-title">
 				<input
 					type="button"
 					value="Play"
+					className="sound-play-btn"
 					onClick={ () => onPlayBtn(id) }
 				/>
 				<input
 					type="text"
+					className="sound-name"
 					value={ name }
 					onChange={ (e) => onTitleChange(e.target.value, id) }
 				/>
-				<IconButton iconName={ 'Effects' } onClick={ () => setParamsTab(prevState => !prevState) }/>
-				<IconButton iconName={ 'Options' } onClick={ () => setPopupMenuIsShown(true) }/>
+				<IconButton iconName={ 'Effects' } onClick={ () => setParamsTab(prevState => !prevState) } />
+				<IconButton iconName={ 'Options' } onClick={ () => setPopupMenuIsShown(true) } />
 			</div>
 			<PopupMenu
 				show={ popupMenuIsShown }
