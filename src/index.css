@@ -82,6 +82,8 @@ input {
 .scrollable-y {
 	scrollbar-gutter: stable;
 	overflow-y: auto;
+	height: 100%;
+	max-height: 100%;
 }
 
 .scrollable-y::-webkit-scrollbar {
@@ -94,14 +96,14 @@ input {
 
 .scrollable-y::-webkit-scrollbar-thumb {
 	border: 3px solid rgb(0 0 0 / 0);
-	background: var(--clr-base-25);
+	background: var(--clr-highlight);
 	background-clip: padding-box;
 	padding: 5px;
 	border-radius: 100px;
 }
 
 .scrollable-y::-webkit-scrollbar-thumb:hover {
-	background: var(--clr-base-30);
+	background: var(--clr-highlight-2);
 	background-clip: padding-box;
 }
 

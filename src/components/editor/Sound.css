@@ -10,7 +10,7 @@
 	flex-shrink: 1;
 	min-width: 240px;
 	max-width: 240px;
-	height: 160px;
+	height: 120px;
 	box-sizing: border-box;
 }
 
@@ -20,7 +20,7 @@
 	inset: 0;
 }
 
-.sound-title {
+.sound__title {
 	display: flex;
 	max-width: 100%;
 	gap: 8px;
@@ -28,40 +28,89 @@
 	z-index: 1;
 }
 
-.sound-title>input {
+.sound__title>input {
 	font-size: var(--font-size-h3);
 	width: 100%;
 	box-sizing: border-box;
 }
 
-.sound-play-btn {
+.sound__title>input[type="text"] {
+	border: none;
+	background: none;
+	color: var(--clr-text-normal);
+}
+
+.sound__params {
+	display: grid;
+	grid-template-areas:
+		"play-button volume"
+		"play-button interval";
+	grid-template-columns: auto 1fr;
+	gap: 4px 10px;
+	align-items: center;
+	height: 100%;
+}
+
+.sound__params>.slider {
+	grid-area: volume;
+}
+
+.sound__params>.double-slider {
+	grid-area: interval;
+}
+
+.sound__params>.play-button {
+	grid-area: play-button;
+	position: relative;
 	display: block;
+	justify-self: center;
+	height: 54px;
+	width: 54px;
+	padding: 0;
+	margin: 0;
+	border-radius: 99px;
+	z-index: 1;
 }
 
-.sound .sound-name {
-	border: none;
-	background: none;
-	color: var(--clr-text-normal);
-}
+.sound__params .play-button input {
+	box-sizing: border-box;
+	height: 100%;
+	width: 100%;
+	padding: 0;
+	margin: 0;
 
-
-.effects-list {
-	display: flex;
-	flex-direction: column;
-	gap: 3px;
-}
-
-.effects-list > * {
-	background: none;
-	font: inherit;
-	text-align: left;
-	border: none;
-	color: var(--clr-text-normal);
-	font-size: .9em;
-	padding: 3px 12px;
-	border-radius: 4px;
-}
-
-.effects-list > :hover {
 	background: var(--clr-base-25);
+	border: 3px solid var(--clr-border);
+	border-radius: 99px;
+}
+
+.sound__params .play-button svg {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	translate: -50% -50%;
+	filter: invert() brightness(.8);
+}
+
+.sound__params>.play-button:hover input {
+	background: var(--clr-base-30);
+	cursor: pointer;
+}
+
+.sound__params>.play-button input.active {
+	background: var(--clr-blue);
+	border-color: #5893ff;
+}
+
+.sound__params>.play-button:hover input.active{
+	background: #5ab5ff;
+	border-color: rgb(136, 197, 255);
+}
+
+.sound__params>.play-button .active + svg{
+	translate: -33% -50%;
+}
+
+.sound__params>.play-button :hover {
+	cursor: pointer;
 }

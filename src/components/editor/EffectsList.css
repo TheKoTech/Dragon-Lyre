@@ -1,0 +1,64 @@
+.sound-effects {
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	inset: -5px -5px auto -5px;
+	min-height: calc(100% + 12px);
+	max-height: calc(200% + 10px);
+	z-index: 10;
+	box-sizing: border-box;
+
+	padding: 6px 0 6px 8px;
+	background: var(--clr-base-20);
+	border: 1px solid var(--clr-border);
+	border-radius: 8px;
+
+	box-shadow: var(--shadow-normal);
+}
+
+.sound-effects:focus-within {
+	z-index: 11;
+}
+
+.sound-effects__title {
+	display: flex;
+	gap: 5px;
+	box-sizing: border-box;
+	justify-content: space-between;
+	width: 100%;
+	padding-right: 6px;
+}
+
+.sound-effects__title>h4 {
+	width: 100%;
+	padding: 0 8px;
+}
+
+.sound-effects__list {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.sound-effects__list>* {
+	background: none;
+	font: inherit;
+	text-align: left;
+	border: none;
+	color: var(--clr-text-normal);
+	padding: 3px 8px;
+	border-radius: 4px;
+}
+
+.sound-effects__list>:hover {
+	background: var(--clr-base-25);
+}
+
+.sound-effects__list :first-child {
+	margin-top: 5px;
+}
+
+.sound-effects__list :last-child {
+	margin-bottom: 24px;
+}
