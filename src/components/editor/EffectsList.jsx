@@ -3,16 +3,15 @@ import IconButton from '../common/IconButton'
 import './EffectsList.css'
 import EffectsListItem from './EffectsListItem'
 
-export default function EffectsList({ effectsList = [], show, onClick, onClose }) {
+export default function EffectsList({ effectsList = [], show, onClose, onToggle, onDelete }) {
 	const ref = useRef();
 	useEffect(() => {
 		ref.current && ref.current.focus()
 	}, [show]);
 	return show ? (
-		<div className='sound-effects' tabIndex={ 0 } ref={ref}>
+		<div className='sound-effects' tabIndex={ 0 } ref={ ref }>
 			<span className="sound-effects__title">
 				<h4>Title</h4>
-				{/* <IconButton iconName={ `Options` } onClick={ () => { } } /> */}
 				<IconButton iconName={ `Close` } onClick={ onClose } />
 			</span>
 			<div className='sound-effects__list scrollable-y'>
@@ -20,7 +19,8 @@ export default function EffectsList({ effectsList = [], show, onClick, onClose }
 					<EffectsListItem
 						key={ effect.id }
 						name={ effect.name }
-						onClick={ () => onClick(effect.id) }
+						onDelete={ () => onDelete(effect.id) }
+						onToggle={ () => onToggle(effect.id) }
 					/>
 				) }
 			</div>

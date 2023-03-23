@@ -5,7 +5,7 @@
 	gap: 1px;
 	inset: -5px -5px auto -5px;
 	min-height: calc(100% + 12px);
-	max-height: calc(200% + 10px);
+	max-height: calc(200% - 10px);
 	z-index: 10;
 	box-sizing: border-box;
 
@@ -41,7 +41,9 @@
 	gap: 4px;
 }
 
-.sound-effects__list>* {
+.sound-effects-item {
+	display: flex;
+	justify-content: space-between;
 	background: none;
 	font: inherit;
 	text-align: left;
@@ -51,14 +53,14 @@
 	border-radius: 4px;
 }
 
-.sound-effects__list>:hover {
+.sound-effects-item:hover {
 	background: var(--clr-base-25);
 }
 
-.sound-effects__list :first-child {
+.sound-effects-item:first-child {
 	margin-top: 5px;
 }
 
-.sound-effects__list :last-child {
+.sound-effects-item:last-child {
 	margin-bottom: 24px;
 }

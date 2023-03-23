@@ -72,10 +72,8 @@
 	z-index: 1;
 }
 
-.sound__params .play-button input {
+.sound__params .play-button {
 	box-sizing: border-box;
-	height: 100%;
-	width: 100%;
 	padding: 0;
 	margin: 0;
 
@@ -92,22 +90,16 @@
 	filter: invert() brightness(.8);
 }
 
-.sound__params>.play-button:hover input {
+.sound__params>.play-button:hover {
 	background: var(--clr-base-30);
 	cursor: pointer;
 }
 
-.sound__params>.play-button input.active {
-	background: var(--clr-blue);
-	border-color: #5893ff;
+.sound__params>.play-button.active {
+	border-color: var(--clr-blue);
 }
 
-.sound__params>.play-button:hover input.active{
-	background: #5ab5ff;
-	border-color: rgb(136, 197, 255);
-}
-
-.sound__params>.play-button .active + svg{
+.sound__params>.play-button.active svg{
 	translate: -33% -50%;
 }
 

@@ -49,7 +49,8 @@ function Sound({
 	onDeleteBtn,
 	onSoundEnd,
 	onEffectDrop,
-	onEditorSoundOver
+	onEditorSoundOver,
+	effectHandlers,
 }) {
 
 
@@ -68,7 +69,8 @@ function Sound({
 	const timeToStartSoundState = useState(undefined);
 	const [soundStartTime, setSoundStartTime] = timeToStartSoundState;
 
-	const [isEditorSoundOver, setIsEditorSoundOver] = useState([false, undefined]);
+	/** Defines if another sound from Editor is over the current one and the soundOver ID */
+	const [soundsReorderData, setSoundsReorderData] = useState({ isOver: false, id: undefined });
 
 
 	// ========================================
@@ -95,16 +97,16 @@ function Sound({
 		accept: ddTypes.EDITOR_SOUND,
 		hover: (item, monitor) => {
 			if (monitor.getItemType() === ddTypes.EDITOR_SOUND) {
-				setIsEditorSoundOver([monitor.isOver(), item.id])
+				setSoundsReorderData({ isOver: monitor.isOver(), id: item.id })
 			}
 		}
 	}));
 
 	useEffect(() => {
-		if (isEditorSoundOver[0]) {
-			onEditorSoundOver(isEditorSoundOver[1], id);
+		if (soundsReorderData.isOver) {
+			onEditorSoundOver(soundsReorderData.id, id);
 		}
-	}, [isEditorSoundOver[0]]);
+	}, [soundsReorderData.isOver]);
 
 	useEffect(() => {
 		if (soundStartTime !== undefined) {
@@ -130,6 +132,7 @@ function Sound({
 	// Render
 	// ========================================
 
+	console.log(effectHandlers)
 
 	return (
 		<div className="sound" ref={ (el) => { dropSidebarRef(el); dropEditorRef(el) } } style={ { opacity: isDragging ? 0 : null } }>
@@ -157,16 +160,15 @@ function Sound({
 				/>
 			</PopupMenu>
 			<div className="sound__params">
-				<div className="play-button">
-					<input
-						className={ `play-button${ isPlaying ? ` active` : `` }` }
-						onClick={ () => onPlayBtn(id) }
-					/>
+				<button
+					className={ `play-button${ isPlaying ? ` active` : `` }` }
+					onClick={ () => onPlayBtn(id) }
+				>
 					{ isPlaying
 						? <Play />
 						: <Pause />
 					}
-				</div>
+				</button>
 				<Slider
 					value={ volume }
 					min={ 0.0 }
@@ -186,6 +188,8 @@ function Sound({
 				show={ showEffects }
 				effectsList={ effectsList }
 				onClose={ () => setShowEffects(false) }
+				onDelete={ (effId) => effectHandlers.onDelete(id, effId) }
+				onToggle={ (effId) => effectHandlers.onToggle(id, effId) }
 			/>
 		</div>
 	);
