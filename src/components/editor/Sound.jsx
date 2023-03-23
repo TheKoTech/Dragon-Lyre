@@ -159,15 +159,7 @@ function Sound({
 				/>
 			</PopupMenu>
 			<div className="sound__params">
-				<button
-					className={ `play-button${ isPlaying ? ` active` : `` }` }
-					onClick={ () => onPlayBtn(id) }
-				>
-					{ isPlaying
-						? <Play />
-						: <Pause />
-					}
-				</button>
+				<PlayButton isPlaying={ isPlaying } onClick={ () => onPlayBtn(id) } />
 				<Slider
 					value={ volume }
 					min={ 0.0 }
@@ -200,6 +192,23 @@ function Sound({
 			/>
 		</div>
 	);
+}
+
+function PlayButton({ isPlaying, onClick, ...props }) {
+	return (
+		<button
+			className={ `play-button${ isPlaying ? ` active` : `` }` }
+			onClick={ onClick }
+		>
+			{ isPlaying
+				? <Play />
+				: <Pause />
+			}
+			<svg className='play-button__progress-bar' viewBox='0 0 100 100' >
+				<circle r="55" cx="50" cy="50" fill="transparent" stroke-dasharray="345.543" stroke-dashoffset="0" />
+			</svg>
+		</button>
+	)
 }
 
 export default Sound;
