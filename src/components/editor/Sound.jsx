@@ -182,6 +182,14 @@ function Sound({
 					value={ [minInterval, maxInterval] }
 					onInput={ (e) => onIntervalChange(e, id) }
 				/>
+				<IconButton
+					onClick={ () => console.log(`todo: mute`) }
+					iconName={ volume !== 0 ? `Volume` : `VolumeDisabled` }
+				/>
+				<IconButton
+					onClick={ () => console.log(`todo: disable interval`) }
+					iconName={ `Clock` }
+				/>
 			</div>
 			<EffectsList
 				show={ showEffects }

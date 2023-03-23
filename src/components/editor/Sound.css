@@ -43,9 +43,9 @@
 .sound__params {
 	display: grid;
 	grid-template-areas:
-		"play-button volume"
-		"play-button interval";
-	grid-template-columns: auto 1fr;
+		"play-button volume mute"
+		"play-button interval loop";
+	grid-template-columns: auto 1fr auto;
 	gap: 4px 10px;
 	align-items: center;
 	height: 100%;
@@ -99,10 +99,14 @@
 	border-color: var(--clr-blue);
 }
 
-.sound__params>.play-button.active svg{
+.sound__params>.play-button.active svg {
 	translate: -33% -50%;
 }
 
 .sound__params>.play-button :hover {
 	cursor: pointer;
+}
+
+.sound__params .icon-button {
+	z-index: 1;
 }
