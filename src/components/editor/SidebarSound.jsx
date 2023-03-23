@@ -24,7 +24,7 @@ function SidebarSound({ name, extension, tags }) {
 			extension: extension
 		},
 		collect: (monitor) => ({
-			isDragging: !!monitor.isDragging(),
+			isDragging: monitor.isDragging(),
 		})
 	}));
 

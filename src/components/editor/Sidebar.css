@@ -25,7 +25,7 @@
 	padding: 6px;
 }
 
-.sidebar__sounds {
+.sidebar__content {
 	display: flex;
 	flex-direction: column;
 	flex: 1 1 auto;
@@ -37,10 +37,10 @@
 	user-select: none;
 }
 
-.sidebar__sounds>* {
+.sidebar__content>* {
 	margin-right: 5px;
 }
 
-.sidebar__sounds>*:last-child {
+.sidebar__content>*:last-child {
 	margin-bottom: 100px;
 }

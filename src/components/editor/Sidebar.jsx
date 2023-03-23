@@ -161,7 +161,7 @@ function SceneSidebar() {
 				placeholder={ `Search ${ currentTab }...` }
 				onChange={ (e) => setSearchQuery(e.target.value) }
 			/>
-			<div className="sidebar__sounds scrollable-y">
+			<div className="sidebar__content scrollable-y">
 				{ currentTab === 'sounds' ? (
 					searchedSoundsList.map((props, i) =>
 						<SidebarSound
