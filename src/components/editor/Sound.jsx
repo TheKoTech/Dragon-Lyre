@@ -32,6 +32,7 @@ import { Pause, Play } from '../../assets/icons';
  * @param {function(id: number)} Sound.onSoundEnd
  * @param {function(soundId: number, effectName: string)} Sound.onEffectDrop
  * @param {function(number)} Sound.onEditorSoundOver
+ * @param {Object} Sound.effectHandlers
  */
 function Sound({
 	id,
@@ -131,8 +132,6 @@ function Sound({
 	// ========================================
 	// Render
 	// ========================================
-
-	console.log(effectHandlers)
 
 	return (
 		<div className="sound" ref={ (el) => { dropSidebarRef(el); dropEditorRef(el) } } style={ { opacity: isDragging ? 0 : null } }>
