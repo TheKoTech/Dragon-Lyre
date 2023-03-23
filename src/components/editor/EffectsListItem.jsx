@@ -20,7 +20,7 @@ export default function EffectsListItem({ name, onToggle, onDelete, ...props }) 
 			<span>
 				{ name }
 			</span>
-			<IconButton iconName={ `Close` } onClick={ handleDelete } />
+			<IconButton iconName={ `Cross` } onClick={ handleDelete } />
 		</a>
 	)
 }

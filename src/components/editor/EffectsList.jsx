@@ -22,7 +22,7 @@ export default function EffectsList({ effectsList = [], show, onClose, onToggle,
 		<div className='sound-effects' tabIndex={ 0 } ref={ ref }>
 			<span className="sound-effects__title">
 				<h4>Title</h4>
-				<IconButton iconName={ `Close` } onClick={ onClose } />
+				<IconButton iconName={ `Cross` } onClick={ onClose } />
 			</span>
 			<div className='sound-effects__list scrollable-y'>
 				{ effectsList.map(effect =>

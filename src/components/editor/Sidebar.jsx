@@ -143,14 +143,14 @@ function SceneSidebar() {
 					active={ currentTab === `sounds` }
 				/>
 				<IconButton
-					iconName="Effects"
+					iconName="EffectsFrameless"
 					onClick={ () => {
 						setCurrentTab('effects');
 					} }
 					active={ currentTab === `effects` }
 				/>
 				<IconButton
-					iconName="Temp"
+					iconName="Template"
 					onClick={ () => {
 						setCurrentTab('templates');
 					} }
