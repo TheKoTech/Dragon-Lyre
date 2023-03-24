@@ -14,6 +14,7 @@ function createWindow() {
 			// communicate between node-land and browser-land.
 			preload: path.join(__dirname, 'preload.js'),
 			nodeIntegration: true,
+			spellcheck: false,
 			devTools: true // Must be disabled before build the project.
 		}
 	});

@@ -1,7 +1,7 @@
 export const soundDefaults = {
-	SOUND_VOLUME: 1,
-	SOUND_MIN_INTERVAL: 0,
-	SOUND_MAX_INTERVAL: 5
+	VOLUME: 1,
+	MIN_INTERVAL: 0,
+	MAX_INTERVAL: 5
 }
 
 export const effectDefaults = {

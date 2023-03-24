@@ -2,7 +2,7 @@ import React from 'react'
 import { useDrag } from 'react-dnd';
 import './SidebarEffect.css'
 
-import { ddTypes } from './constants.jsx';
+import { ddTypes } from './constants.js';
 
 export default function SidebarEffect({ name, effect }) {
 

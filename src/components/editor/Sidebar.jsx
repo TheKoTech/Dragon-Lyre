@@ -11,6 +11,17 @@ import { filesPaths } from './constants';
 
 function SceneSidebar() {
 
+	// ========================================
+	// Types
+	// ========================================
+
+
+	/**
+	 * @typedef {Object} FileParameters
+	 * @property {string} name File name without extension.
+	 * @property {string} extension File extension without dot.
+	 */
+
 
 	// ========================================
 	// State
@@ -24,20 +35,20 @@ function SceneSidebar() {
 	const searchedSoundsListState = useState([]);
 	const [searchedSoundsList, setSearchedSoundsList] = searchedSoundsListState;
 
-	/** @type [EffectParameters[], Dispatch<SetStateAction<EffectParameters[]>>]*/
+	/** @type [NodeEffectParameters[], Dispatch<SetStateAction<NodeEffectParameters[]>>]*/
 	const effectsListState = useState([
 		{ name: 'Echo' },
 		{ name: 'Distortion' }
 	]);
 	const [effectsList,] = effectsListState;
-	/** @type [EffectParameters[], Dispatch<SetStateAction<EffectParameters[]>>] */
+	/** @type [NodeEffectParameters[], Dispatch<SetStateAction<NodeEffectParameters[]>>] */
 	const searchedEffectsListState = useState([]);
 	const [searchedEffectsList, setSearchedEffectsList] = searchedEffectsListState;
 
-	/** @type [EffectParameters[], Dispatch<SetStateAction<EffectParameters[]>>]*/
+	/** @type [NodeEffectParameters[], Dispatch<SetStateAction<NodeEffectParameters[]>>]*/
 	const scenesListState = useState([]);
 	const [scenesList, setScenesList] = scenesListState;
-	/** @type [EffectParameters[], Dispatch<SetStateAction<EffectParameters[]>>] */
+	/** @type [NodeEffectParameters[], Dispatch<SetStateAction<NodeEffectParameters[]>>] */
 	const searchedScenesListState = useState([]);
 	const [searchedScenesList, setSearchedScenesList] = searchedScenesListState;
 
