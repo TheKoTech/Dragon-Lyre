@@ -7,20 +7,21 @@ import Editor from './components/editor/Editor';
 import ModalWindow from './components/common/ModalWindow';
 import SettingsWindow from './components/common/SettingsWindow';
 
+import { SoundNodesList } from './components/editor/sound-nodes-list';
 import { filesPaths } from './components/editor/constants';
 
 function App() {
-
 
 	// ========================================
 	// State
 	// ========================================
 
-
-	const [settingsShown, setSettingsShown] = useState(false);
-	/** Stores values and additional params for the app settings. */
+	/** @type [SoundNodesList, Dispatch<SetStateAction<SoundNodesList>>] */
+	const soundsListState = useState(new SoundNodesList());
+	const [soundsList,] = soundsListState;
 	const settingsState = useState([]);
 	const [settings, setSettings] = settingsState;
+	const [settingsShown, setSettingsShown] = useState(false);
 
 
 	// ========================================
@@ -44,11 +45,74 @@ function App() {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
+
+	// ========================================
+	// Handlers
+	// ========================================
+
+
+	/**
+	 * @param {string} fileName
+	 */
+	function handleSoundCreate(fileName) {
+		soundsList.createSound(fileName);
+	}
+
+	/**
+	 * @param {number} id Sound ID.
+	 */
+	function handleSoundStart(id) {
+		soundsList.startSound(id);
+	}
+
+	/**
+	 * @param id Sound ID.
+	 */
+	function handleSoundPause(id) {
+		soundsList.pauseSound(id);
+	}
+
+	/**
+	 * @param {number} id Sound ID.
+	 */
+	function handleSoundStop(id) {
+		soundsList.stopSound(id);
+	}
+
+	/**
+	 * @param {number} id Sound ID.
+	 */
+	function handleSoundDelete(id) {
+		soundsList.deleteSound(id);
+	}
+
+	/**
+	 * @param {number} id Sound ID.
+	 * @param {number} value
+	 */
+	function handleSoundGainChange(id, value) {
+		soundsList.changeGain(id, value);
+	}
+
+	/**
+	 * @param {number} id
+	 * @param {number[]} value
+	 */
+	function handleSoundIntervalChange(id, value) {
+		soundsList.changeInterval(id, value);
+	}
+
+	function handleSceneSave(name) {
+		const sceneJson = soundsList.getJsonFromSoundsList(name);
+		// Add a checkmark animation in then block.
+		window['fileAPI'].writeFile(filesPaths.SAVES_FOLDER, name + '.json', sceneJson).then();
+	}
+
 	/**
 	 * Triggered when the SettingsWindow queues a settings save.
 	 * @param {Object[]} newSettings New settings to save.
 	 */
-	function handleSaveQueued(newSettings) {
+	function handleSettingsSave(newSettings) {
 		setSettings(newSettings);
 
 		const jsonString = JSON.stringify(newSettings);
@@ -56,11 +120,25 @@ function App() {
 		window['fileAPI'].writeFile(filesPaths.SETTINGS_FOLDER, 'settings.json', jsonString).then();
 	}
 
+
+	// ========================================
+	// Render
+	// ========================================
+
+
 	return (
 		<DndProvider backend={ HTML5Backend }>
 			<div className="App">
 				<Editor
-					audioContext={ window.audioContext }
+					onCreateSound={ handleSoundCreate }
+					onStartSound={ handleSoundStart }
+					onPauseSound={ handleSoundPause }
+					onStopSound={ handleSoundStop }
+					onDeleteSound={ handleSoundDelete }
+					onChangeSoundGain={ handleSoundGainChange }
+					onChangeSoundInterval={ handleSoundIntervalChange }
+					onSceneSave={ handleSceneSave }
+
 					onSettings={ () => setSettingsShown(true) }
 				/>
 			</div>
@@ -74,7 +152,7 @@ function App() {
 					title={ `Settings` }>
 					<SettingsWindow
 						initialSettings={ settings }
-						onSaveQueued={ handleSaveQueued }/>
+						onSaveQueued={ handleSettingsSave }/>
 				</ModalWindow>
 				: null
 			}

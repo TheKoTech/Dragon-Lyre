@@ -7,17 +7,23 @@ import SceneSidebar from './Sidebar';
 import EditorContent from './EditorContent';
 import EditorTitlebar from './EditorTitlebar';
 
-import SoundAdding from './sound-adding';
-import SoundPlayback from './sound-playback';
-import SoundSaving from './sound-saving';
-import { ddTypes, filesPaths } from './constants';
+import { ddTypes, soundDefaults } from './constants';
 
 
 /**
  * @param {Object} Scene
  * @param {Function} Scene.onSettings
  */
-function Editor({ onSettings }) {
+function Editor({
+	                onCreateSound,
+	                onStartSound,
+	                onPauseSound,
+	                onDeleteSound,
+	                onChangeSoundGain,
+	                onChangeSoundInterval,
+	                onSceneSave,
+	                onSettings
+                }) {
 
 	// ========================================
 	// Types
@@ -25,38 +31,20 @@ function Editor({ onSettings }) {
 
 
 	/**
-	 * @typedef {Object} SoundParameters
-	 * @property {number} id Sound ID.
-	 * @property {string} name Sound name in the app.
-	 * @property {string} fileName File name in the system.
+	 * @typedef {Object} SoundCardParameters
+	 * @property {number} id Sound ID. Must match the ID of the sound in {@link SoundNodesParameters}.
+	 * @property {string} name Sound display name.
 	 * @property {number} volume Sound volume (in the range from 0 to 1).
-	 * @property {number | undefined} startedAt Fractional number representing the start time of the sound (by time in
-	 *     the AudioContext).
-	 * @property {number | undefined} stoppedAt Fractional number representing the stop time of the sound (by time in
-	 *     the AudioContext).
-	 * @property {boolean} isPlaying Indicates whether the sound is playing. By default, is false.
-	 * @property {number} minInterval Minimum interval between sound repetitions (in seconds).
-	 * @property {number} maxInterval Maximum interval between sound repetitions (in seconds).
-	 * @property {AudioBuffer} buffer An object that contains all information about the sound file. From it, you can
-	 *     get AudioBufferSourceNode.
-	 * @property {GainNode | undefined} gain An object that allowing you to control the volume of the sound.
-	 *     Connected to the AudioContext
-	 * @property {AudioBufferSourceNode | undefined} source An object that represents a thread that directly controls
-	 *     audio playback. Connected to GainNode.
-	 * @property {EffectParameters[]} effectsList List containing effect nodes.
+	 * @property {number} minInterval Lower limit of interval range (in seconds).
+	 * @property {number} maxInterval Upper limit of interval range (in seconds).
+	 * @property {boolean} isPlaying Indicates that the sound is in the playback stage.
+	 * @property {CardEffectParameters[]} effectsList The array of {@link CardEffectParameters}.
 	 */
 
 	/**
-	 * @typedef {Object} EffectParameters
-	 * @property {number} id Effect ID.
-	 * @property {string} name Effect name in the app.
-	 * @property {GainNode | undefined} node An object that contains the implementation of one of the effects.
-	 */
-
-	/**
-	 * @typedef {Object} FileParameters
-	 * @property {string} name File name without extension.
-	 * @property {string} extension File extension without dot.
+	 * @typedef {Object} CardEffectParameters
+	 * @property {number} id Effect ID. Must match the ID of the effect in {@link NodeEffectParameters}.
+	 * @property {string} name The name of the effect that is used when creating and displaying it.
 	 */
 
 
@@ -65,10 +53,10 @@ function Editor({ onSettings }) {
 	// ========================================
 
 
-	/** @type [SoundParameters[], Dispatch<SetStateAction<SoundParameters[]>>] */
+	/** @type [SoundCardParameters[], Dispatch<SetStateAction<SoundCardParameters[]>>] */
 	const soundsListState = useState([]);
 	const [soundsList, setSoundsList] = soundsListState;
-	const [sceneTitle, setSceneTitle] = useState('New Scene');
+	const [sceneName, setSceneName] = useState('New Scene');
 
 
 	// ========================================
@@ -80,16 +68,33 @@ function Editor({ onSettings }) {
 		accept: [ddTypes.SIDEBAR_SOUND, ddTypes.EDITOR_SOUND],
 		drop: (item, monitor) => {
 			if (monitor.getItemType() === ddTypes.SIDEBAR_SOUND) {
-				SoundAdding.addFilesInSoundList(soundsListState, [item.name + '.' + item.extension]);
+				createSound(item.name, item.extension);
 			}
 			if (monitor.getItemType() === ddTypes.EDITOR_SOUND) {
-				console.log(item.id)
+				console.log(item.id);
 			}
 		},
 		collect: monitor => ({
 			isOver: monitor.isOver()
 		})
-	}));
+	}), [soundsList]);
+
+
+	function createSound(name, extension) {
+		const newSound = {
+			id: Math.max(...soundsList.map(sound => sound.id), -1) + 1,
+			name: name,
+			volume: soundDefaults.VOLUME,
+			minInterval: soundDefaults.MIN_INTERVAL,
+			maxInterval: soundDefaults.MAX_INTERVAL,
+			isPlaying: false,
+			effectsList: []
+		};
+
+		onCreateSound([name + '.' + extension]);
+
+		setSoundsList(prevList => ([...prevList, newSound]));
+	}
 
 
 	// ========================================
@@ -98,159 +103,111 @@ function Editor({ onSettings }) {
 
 
 	/**
-	 * Assigns a new name to the sound with given ID.
+	 * @param {number} id Sound ID.
 	 * @param {string} value New sound name.
-	 * @param {number} id Sound ID.
 	 */
-	const handleSoundNameChange = (value, id) => {
-		setSoundsList(prevList => {
-			return prevList.map(sound => {
-				return sound.id === id
+	function handleSoundNameChange(id, value) {
+		setSoundsList(prevList =>
+			prevList.map(sound =>
+				sound.id === id
 					? { ...sound, name: value }
-					: sound;
-			});
-		});
-	};
-
-	/**
-	 * Changes the sound playback state. Overwrites SoundParameters with new ones.
-	 * @param {number} id Sound ID.
-	 */
-	const handlePlayBtn = (id) => {
-		const sound = soundsList.find(sound => sound.id === id);
-		const newSound = sound.isPlaying
-			? SoundPlayback.stopSound(sound)
-			: SoundPlayback.startSound(sound);
-
-		setSoundsList(prevList => {
-			return prevList.map(sound => {
-				return sound.id === id
-					? newSound
-					: sound;
-			});
-		});
-	};
-
-	/**
-	 * @param {number} value
-	 * @param {number} id Sound ID.
-	 */
-	const handleVolumeChange = (value, id) => {
-		const sound = soundsList.find(sound => sound.id === id);
-		if (sound.gain) {
-			sound.gain.gain.value = +value;
-		}
-
-		setSoundsList(prevList => {
-			return prevList.map(sound => {
-				return sound.id === id
-					? { ...sound, volume: +value }
-					: sound;
-			});
-		});
-	};
-
-	/**
-	 * @param {Array} value New interval array.
-	 * @param {number} id Sound ID.
-	 */
-	const handleIntervalChange = (value, id) => {
-		setSoundsList(prevList => {
-			return prevList.map(sound => {
-				return sound.id === id
-					? {
-						...sound,
-						minInterval: +value[0],
-						maxInterval: +value[1]
-					}
-					: sound;
-			});
-		});
-	};
-
-	/**
-	 * Stops and removes the sound with the given ID from the list.
-	 * @param {number} id Sound ID.
-	 */
-	const handleDeleteBtn = (id) => {
-		const sound = soundsList.find(sound => sound.id === id);
-		SoundPlayback.stopSound(sound);
-
-		setSoundsList(prevList => prevList.filter(sound => sound.id !== id));
-	};
-
-	/**
-	 * Replaces the old sound with the one just created in the list of sounds.
-	 * @param {number} id ID of the sound to be replaced.
-	 */
-	const handleSoundEnd = (id) => {
-		const sound = soundsList.find(sound => sound.id === id);
-		const newSound = SoundPlayback.startSound(sound);
-
-		setSoundsList(prevList => {
-			return prevList.map(sound => {
-				return sound.id === id
-					? newSound
-					: sound;
-			});
-		});
-	};
-
-	/**
-	 * Saves data about the entire scene to a json file.
-	 */
-	function handleSaveBtn() {
-		const jsonString = SoundSaving.getJsonFromSoundList(soundsList, sceneTitle);
-		const saveFileName = sceneTitle + '.json';
-		// Add a checkmark animation in then block.
-		window['fileAPI'].writeFile(filesPaths.SAVES_FOLDER, saveFileName, jsonString).then();
-	}
-
-	function handleNewScene() {
-		console.log(`New scene button pressed`)
+					: sound
+			)
+		);
 	}
 
 	/**
-	 * Renames the file in which the scene data is saved.
-	 * @param {string} value New scene title.
+	 * @param {number} id Sound ID.
 	 */
-	function handleOnTitleSceneChange(value) {
-		const oldName = filesPaths.SAVES_FOLDER + sceneTitle + '.json';
-		const newName = filesPaths.SAVES_FOLDER + value + '.json';
-		// Add a checkmark animation in then block.
-		window['fileAPI'].renameFile(oldName, newName).then();
+	function handlePlayButtonClick(id) {
+		const sound = soundsList.find(sound => sound.id === id);
+		sound.isPlaying ? onPauseSound(id) : onStartSound(id);
 
-		setSceneTitle(value);
+		setSoundsList(prevList =>
+			prevList.map(sound =>
+				sound.id === id
+					? { ...sound, isPlaying: !sound.isPlaying }
+					: sound
+			)
+		);
 	}
 
 	/**
-	 * @param {number} soundId
-	 * @param {string} effect Name
+	 * @param {number} id Sound ID.
+	 * @param {number} value New volume.
 	 */
-	function handleEffectDrop(soundId, effectName) {
-		const sound = soundsList.find(sound => sound.id === soundId);
+	function handleSoundVolumeChange(id, value) {
+		onChangeSoundGain(id, value);
 
-		sound.effectsList.push({
-			id: SoundAdding.getNewElementId(sound.effectsList),
-			name: effectName,
-			node: undefined
-		});
+		setSoundsList(prevList =>
+			prevList.map(sound =>
+				sound.id === id
+					? { ...sound, volume: value }
+					: sound
+			)
+		);
+	}
 
-		if (sound.isPlaying) {
-			const newEffect = sound.effectsList[sound.effectsList.length - 1];
-			const lastEffect = sound.effectsList[sound.effectsList.length - 2];
-			newEffect.node = SoundPlayback.createEffect(newEffect.name);
+	/**
+	 * @param {number} id Sound ID.
+	 * @param {number[]} value New interval array.
+	 */
+	function handleSoundIntervalChange(id, value) {
+		onChangeSoundInterval(id, value);
 
-			if (lastEffect) {
-				lastEffect.node.disconnect(sound.gain);
-				lastEffect.node.connect(newEffect.node);
-			} else {
-				sound.source.disconnect(sound.gain);
-				sound.source.connect(newEffect.node);
-			}
+		setSoundsList(prevList =>
+			prevList.map(sound =>
+				sound.id === id
+					? { ...sound, minInterval: value[0], maxInterval: value[1] }
+					: sound
+			)
+		);
+	}
 
-			newEffect.node.connect(sound.gain);
-		}
+	/**
+	 * @param {number} id Sound ID.
+	 */
+	function handleDeleteButtonClick(id) {
+		onDeleteSound(id);
+
+		setSoundsList(prevList =>
+			prevList.filter(sound =>
+				sound.id !== id
+			)
+		);
+	}
+
+	function handleSceneSaveButtonClick() {
+		onSceneSave(sceneName);
+	}
+
+	function handleNewSceneButtonClick() {
+		console.log(`New scene button pressed`);
+	}
+
+	/**
+	 * @param {string} value New scene name value.
+	 */
+	function handleSceneNameChange(value) {
+		setSceneName(value);
+	}
+
+	/**
+	 * @param {number} id Sound ID.
+	 * @param {string} effectName The name of the effect that is used when creating and displaying it.
+	 */
+	function handleEffectDrop(id, effectName) {
+		const sound = soundsList.find(sound => sound.id === id);
+		const newEffectId = Math.max(...sound.effectsList.map(effect => effect.id), -1) + 1;
+		const newEffectsList = [...sound.effectsList, { id: newEffectId, name: effectName }];
+
+		setSoundsList(prevList =>
+			prevList.map(sound =>
+				sound.id === id
+					? { ...sound, effectsList: newEffectsList }
+					: sound
+			)
+		);
 	}
 
 	/**
@@ -259,16 +216,16 @@ function Editor({ onSettings }) {
 	 * @param {number} destinationId
 	 */
 	function handleEditorSoundOver(sourceId, destinationId) {
-		if (sourceId === destinationId) return
-		console.log(`Sound ${ sourceId } hovered over ${ destinationId }`)
+		if (sourceId === destinationId) return;
+		console.log(`Sound ${ sourceId } hovered over ${ destinationId }`);
 		setSoundsList(sl => {
-			const destinationIndex = sl.findIndex(sound => sound.id === destinationId)
+			const destinationIndex = sl.findIndex(sound => sound.id === destinationId);
 
-			const sortedSoundsList = sl.filter(sound => sound.id !== sourceId)
-			sortedSoundsList.splice(destinationIndex, 0, sl.find(sound => sound.id === sourceId))
-			console.log(...sortedSoundsList.map(e => e.id))
-			return sortedSoundsList
-		})
+			const sortedSoundsList = sl.filter(sound => sound.id !== sourceId);
+			sortedSoundsList.splice(destinationIndex, 0, sl.find(sound => sound.id === sourceId));
+			console.log(...sortedSoundsList.map(e => e.id));
+			return sortedSoundsList;
+		});
 	}
 
 
@@ -278,9 +235,13 @@ function Editor({ onSettings }) {
 
 
 	return (
-		<div className='editor'>
-			<SceneSidebar />
-			<EditorTitlebar onSave={ handleSaveBtn } onSettings={ onSettings } onNewScene={ handleNewScene } />
+		<div className="editor">
+			<SceneSidebar/>
+			<EditorTitlebar
+				onSave={ handleSceneSaveButtonClick }
+				onSettings={ onSettings }
+				onNewScene={ handleNewSceneButtonClick }
+			/>
 			<EditorContent
 				dropRef={ dropRef }
 				style={ { outline: isOver ? 'solid green 3px' : '' } } // placeholder
@@ -288,22 +249,21 @@ function Editor({ onSettings }) {
 				<input
 					className="editor__content_title"
 					type="text"
-					value={ sceneTitle }
-					onChange={ (e) => handleOnTitleSceneChange(e.target.value) }
+					value={ sceneName }
+					onChange={ (e) => handleSceneNameChange(e.target.value) }
 				/>
 				<div
-					className='editor__content_sounds-list'
+					className="editor__content_sounds-list"
 				>
-					{ soundsList.map((props) =>
+					{ soundsList.map(sound =>
 						<Sound
-							key={ props.id }
-							{ ...props }
-							onTitleChange={ handleSoundNameChange }
-							onPlayBtn={ handlePlayBtn }
-							onVolumeChange={ handleVolumeChange }
-							onIntervalChange={ handleIntervalChange }
-							onDeleteBtn={ handleDeleteBtn }
-							onSoundEnd={ handleSoundEnd }
+							key={ sound.id }
+							{ ...sound }
+							onNameChange={ handleSoundNameChange }
+							onPlayButtonClick={ handlePlayButtonClick }
+							onVolumeChange={ handleSoundVolumeChange }
+							onIntervalChange={ handleSoundIntervalChange }
+							onDeleteButtonClick={ handleDeleteButtonClick }
 							onEffectDrop={ handleEffectDrop }
 							onEditorSoundOver={ handleEditorSoundOver }
 						/>

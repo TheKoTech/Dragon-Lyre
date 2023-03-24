@@ -4,32 +4,30 @@ import 'react-range-slider-input/dist/style.css';
 
 import Slider from '../common/Slider';
 import PopupMenu from '../common/PopupMenu';
-import PopupMenuItem from '../common/PopupMenuItem';
 import IconButton from '../common/IconButton';
 import EffectsList from './EffectsList';
 import DoubleSlider from '../common/DoubleSlider';
-import 'react-range-slider-input/dist/style.css';
+import PopupMenuItem from '../common/PopupMenuItem';
+
 import { useDrop, useDrag } from 'react-dnd';
-import { ddTypes } from './constants.jsx';
+import { ddTypes } from './constants.js';
 
 
 /**
  * @param {Object} Sound
- * @param {number} Sound.id ID of the sound.
- * @param {string} Sound.name The name of the sound.
+ * @param {number} Sound.id
+ * @param {string} Sound.name
  * @param {number} Sound.volume
  * @param {number} Sound.minInterval
  * @param {number} Sound.maxInterval
- * @param {AudioBufferSourceNode | undefined} Sound.source
- * @param {EffectParameters[]} Sound.effectsList
- * @param {function(id: number)} Sound.onPlayBtn
- * @param {function(value: string, id: number)} Sound.onTitleChange
- * @param {function(value: number, id: number)} Sound.onVolumeChange
- * @param {function(value: number, id: number)} Sound.onIntervalChange
- * @param {function(id: number)} Sound.onDeleteBtn
- * @param {function(id: number)} Sound.onSoundEnd
- * @param {function(soundId: number, effectName: string)} Sound.onEffectDrop
- * @param {function(number)} Sound.onEditorSoundOver
+ * @param {NodeEffectParameters[]} Sound.effectsList
+ * @param {function(id: number)} Sound.onPlayButtonClick
+ * @param {function(id: number, value: string)} Sound.onNameChange
+ * @param {function(id: number, value: number)} Sound.onVolumeChange
+ * @param {function(id: number, value: number[])} Sound.onIntervalChange
+ * @param {function(id: number)} Sound.onDeleteButtonClick
+ * @param {function(id: number, effectName: string)} Sound.onEffectDrop
+ * @param {function(sourceId: number, destinationId: number)} Sound.onEditorSoundOver
  */
 function Sound({
 	               id,
@@ -37,14 +35,12 @@ function Sound({
 	               volume,
 	               minInterval,
 	               maxInterval,
-	               source,
 	               effectsList,
-	               onPlayBtn,
-	               onTitleChange,
+	               onPlayButtonClick,
+	               onNameChange,
 	               onVolumeChange,
 	               onIntervalChange,
-	               onDeleteBtn,
-	               onSoundEnd,
+	               onDeleteButtonClick,
 	               onEffectDrop,
 	               onEditorSoundOver
                }) {
@@ -55,16 +51,8 @@ function Sound({
 	// ========================================
 
 
-	/** @type [boolean, Dispatch<SetStateAction<boolean>>] */
-	const popupMenuIsShownState = useState(false);
-	const [popupMenuIsShown, setPopupMenuIsShown] = popupMenuIsShownState;
-	/** @type [boolean, Dispatch<SetStateAction<boolean>>] */
-	const paramsTabState = useState(true);
-	const [paramsTab, setParamsTab] = paramsTabState;
-	/** @type [number, Dispatch<SetStateAction<number>>] */
-	const timeToStartSoundState = useState(undefined);
-	const [soundStartTime, setSoundStartTime] = timeToStartSoundState;
-	
+	const [popupMenuIsShown, setPopupMenuIsShown] = useState(false);
+	const [paramsTab, setParamsTab] = useState(true);
 	const [isEditorSoundOver, setIsEditorSoundOver] = useState([false, undefined]);
 
 
@@ -73,12 +61,12 @@ function Sound({
 	// ========================================
 
 
-	const [{ isOver }, dropSidebarRef] = useDrop(() => ({
+	const [, dropSidebarRef] = useDrop(() => ({
 		accept: ddTypes.SIDEBAR_EFFECT,
 		drop: effect => {
 			onEffectDrop(id, effect.name);
 		}
-	}));
+	}), [onEffectDrop]);
 
 	const [{ isDragging }, dragRef] = useDrag(() => ({
 		type: ddTypes.EDITOR_SOUND,
@@ -92,7 +80,7 @@ function Sound({
 		accept: ddTypes.EDITOR_SOUND,
 		hover: (item, monitor) => {
 			if (monitor.getItemType() === ddTypes.EDITOR_SOUND) {
-				setIsEditorSoundOver([monitor.isOver(), item.id])
+				setIsEditorSoundOver([monitor.isOver(), item.id]);
 			}
 		}
 	}));
@@ -103,25 +91,6 @@ function Sound({
 		}
 	}, [isEditorSoundOver[0]]);
 
-	useEffect(() => {
-		if (soundStartTime !== undefined) {
-			const interval = setInterval(() => {
-				if (soundStartTime < Date.now()) {
-					setSoundStartTime(undefined);
-					onSoundEnd(id);
-				}
-			}, 50);
-			return () => clearInterval(interval);
-		}
-	}, [soundStartTime]);
-
-	if (source) {
-		source.onended = () => {
-			const randomInterval = Math.random() * (maxInterval - minInterval) + minInterval;
-			setSoundStartTime(Date.now() + randomInterval * 1000);
-		};
-	}
-
 
 	// ========================================
 	// Render
@@ -129,23 +98,26 @@ function Sound({
 
 
 	return (
-		<div className="sound" ref={ (el) => { dropSidebarRef(el); dropEditorRef(el) } } style={ { opacity: isDragging ? 0 : null } }>
-			<div className="sound__drag-area" ref={ dragRef } />
+		<div className="sound" ref={ (el) => {
+			dropSidebarRef(el);
+			dropEditorRef(el);
+		} } style={ { opacity: isDragging ? 0 : null } }>
+			<div className="sound__drag-area" ref={ dragRef }/>
 			<div className="sound-title">
 				<input
 					type="button"
 					value="Play"
 					className="sound-play-btn"
-					onClick={ () => onPlayBtn(id) }
+					onClick={ () => onPlayButtonClick(id) }
 				/>
 				<input
 					type="text"
 					className="sound-name"
 					value={ name }
-					onChange={ (e) => onTitleChange(e.target.value, id) }
+					onChange={ (e) => onNameChange(id, e.target.value) }
 				/>
-				<IconButton iconName={ 'Effects' } onClick={ () => setParamsTab(prevState => !prevState) } />
-				<IconButton iconName={ 'Options' } onClick={ () => setPopupMenuIsShown(true) } />
+				<IconButton iconName={ 'Effects' } onClick={ () => setParamsTab(prevState => !prevState) }/>
+				<IconButton iconName={ 'Options' } onClick={ () => setPopupMenuIsShown(true) }/>
 			</div>
 			<PopupMenu
 				show={ popupMenuIsShown }
@@ -157,7 +129,7 @@ function Sound({
 				/>
 				<PopupMenuItem
 					text={ `Delete` }
-					onClick={ () => onDeleteBtn(id) }
+					onClick={ () => onDeleteButtonClick(id) }
 				/>
 			</PopupMenu>
 			{ paramsTab ? (
@@ -167,14 +139,14 @@ function Sound({
 						min={ 0.0 }
 						max={ 1.0 }
 						step={ 0.01 }
-						onInput={ (e) => onVolumeChange(e, id) }
+						onInput={ (e) => onVolumeChange(id, e) }
 					/>
 					<DoubleSlider
 						min={ 0 }
 						max={ 60 }
 						step={ 1 }
 						value={ [minInterval, maxInterval] }
-						onInput={ (e) => onIntervalChange(e, id) }
+						onInput={ (e) => onIntervalChange(id, e) }
 					/>
 				</div>
 			) : (
