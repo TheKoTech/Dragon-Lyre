@@ -227,20 +227,20 @@ function Editor({
 	const effectHandlers = {
 		/**
 		 * Called on EffectsListItem delete button click
-		 * @param {number} soundId the effect's sound ID
+		 * @param {number} soundId the effect's sound ID.
 		 * @param {number} effectId
 		 */
 		onDelete: (soundId, effectId) => {
-			console.log(`Delete effect ${ soundId }`)
+			console.log(`Delete effect ${ effectId } in ${ soundId }`)
 		},
 
 		/**
 		 * Called on EffectsListItem's toggle event
-		 * @param {number} soundId the effect's sound ID
+		 * @param {number} soundId the effect's sound ID.
 		 * @param {number} effectId
 		 */
 		onToggle: (soundId, effectId) => {
-			console.log(`Toggle effect ${ soundId }`)
+			console.log(`Toggle effect ${ effectId } in ${ soundId }`)
 		}
 	}
 

@@ -6,13 +6,13 @@ import EffectsListItem from './EffectsListItem'
 /**
  * The window containing all the effects of a Sound.
  * @param {Object} EffectsList
- * @param {EffectParameters[] | undefined} EffectsList.effectsList effects to render
+ * @param {CardEffectParameters[] | undefined} EffectsList.effectsList effects to render
  * @param {function()} EffectsList.onClose 
  * @param {function(number)} EffectsList.onToggle
  * @param {function(number)} EffectsList.onDelete
  */
 export default function EffectsList({ effectsList = [], show, onClose, onToggle, onDelete }) {
-	/** used to auto focus on component render */
+	/** used to autofocus on component render */
 	const ref = useRef();
 	useEffect(() => {
 		ref.current && ref.current.focus()

@@ -21,7 +21,7 @@ import { Pause, Play } from '../../assets/icons';
  * @param {number} Sound.volume
  * @param {number} Sound.minInterval
  * @param {number} Sound.maxInterval
- * @param {NodeEffectParameters[]} Sound.effectsList
+ * @param {CardEffectParameters[]} Sound.effectsList
  * @param {function(id: number)} Sound.onPlayButtonClick
  * @param {function(id: number, value: string)} Sound.onNameChange
  * @param {function(id: number, value: number)} Sound.onVolumeChange
@@ -37,6 +37,7 @@ function Sound({
 	               volume,
 	               minInterval,
 	               maxInterval,
+	               isPlaying,
 	               effectsList,
 	               onPlayButtonClick,
 	               onNameChange,
@@ -56,8 +57,7 @@ function Sound({
 
 	const [popupShown, setPopupShown] = useState(false);
 	const [effectsShown, setEffectsShown] = useState(false);
-	const [isEditorSoundOver, setIsEditorSoundOver] = useState([false, undefined]);
-	/** Defines if another sound from Editor is over the current one and the soundOver ID. */
+	/** Defines if another sound from Editor is over the current one, and the soundOver ID. */
 	const [soundsReorderData, setSoundsReorderData] = useState({ isOver: false, id: undefined });
 
 	// ========================================
@@ -84,7 +84,7 @@ function Sound({
 		accept: ddTypes.EDITOR_SOUND,
 		hover: (item, monitor) => {
 			if (monitor.getItemType() === ddTypes.EDITOR_SOUND) {
-				setSoundsReorderData({ isOver: monitor.isOver(), id: item.id })
+				setSoundsReorderData({ isOver: monitor.isOver(), id: item.id });
 			}
 		}
 	}));
@@ -101,16 +101,19 @@ function Sound({
 	// ========================================
 
 	return (
-		<div className="sound" ref={ (el) => { dropSidebarRef(el); dropEditorRef(el) } } style={ { opacity: isDragging ? 0 : null } }>
-			<div className="sound__drag-area" ref={ dragRef } />
+		<div className="sound" ref={ (el) => {
+			dropSidebarRef(el);
+			dropEditorRef(el);
+		} } style={ { opacity: isDragging ? 0 : null } }>
+			<div className="sound__drag-area" ref={ dragRef }/>
 			<div className="sound__title">
 				<input
 					type="text"
 					value={ name }
 					onChange={ (e) => onNameChange(id, e.target.value) }
 				/>
-				<IconButton iconName={ 'Effects' } onClick={ () => setEffectsShown(true) } />
-				<IconButton iconName={ 'Options' } onClick={ () => setPopupShown(true) } />
+				<IconButton iconName={ 'Effects' } onClick={ () => setEffectsShown(true) }/>
+				<IconButton iconName={ 'Options' } onClick={ () => setPopupShown(true) }/>
 			</div>
 			<PopupMenu
 				show={ popupShown }
@@ -131,8 +134,8 @@ function Sound({
 					onClick={ () => onPlayButtonClick(id) }
 				>
 					{ isPlaying
-						? <Play />
-						: <Pause />
+						? <Play/>
+						: <Pause/>
 					}
 				</button>
 				<Slider
@@ -151,11 +154,11 @@ function Sound({
 				/>
 			</div>
 			<EffectsList
-				show={ showEffects }
+				show={ effectsShown }
 				effectsList={ effectsList }
-				onClose={ () => setShowEffects(false) }
-				onDelete={ (effId) => effectHandlers.onDelete(id, effId) }
-				onToggle={ (effId) => effectHandlers.onToggle(id, effId) }
+				onClose={ () => setEffectsShown(false) }
+				onDelete={ (effectID) => effectHandlers.onDelete(id, effectID) }
+				onToggle={ (effectId) => effectHandlers.onToggle(id, effectId) }
 			/>
 		</div>
 	);
