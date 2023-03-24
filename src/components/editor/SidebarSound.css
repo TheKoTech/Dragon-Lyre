@@ -7,16 +7,31 @@
 	cursor: grab;
 }
 
+.sidebar-sound__title {
+	/* container-name: sidebar-sound-title;
+	container-type: inline-size; */
+	overflow: hidden;
+}
+
 .sidebar-sound h3 {
+	/* container: sidebar-sound-title; */
+	
+	display: -webkit-box;
+	-webkit-line-clamp: 1;
+	-webkit-box-orient: vertical;
+
 	font-weight: normal;
+	overflow: hidden;
 	letter-spacing: .01em;
+	line-height: 1.2;
+	/* max-height: 1.2em; */
 }
 
 .sidebar-sound__tags {
 	display: flex;
 	gap: 5px;
 	margin-top: 5px;
-	
+
 	font-size: .8em;
 }
 

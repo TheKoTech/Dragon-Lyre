@@ -70,9 +70,6 @@ function Editor({
 			if (monitor.getItemType() === ddTypes.SIDEBAR_SOUND) {
 				createSound(item.name, item.extension);
 			}
-			if (monitor.getItemType() === ddTypes.EDITOR_SOUND) {
-				console.log(item.id);
-			}
 		},
 		collect: monitor => ({
 			isOver: monitor.isOver()
@@ -217,15 +214,34 @@ function Editor({
 	 */
 	function handleEditorSoundOver(sourceId, destinationId) {
 		if (sourceId === destinationId) return;
-		console.log(`Sound ${ sourceId } hovered over ${ destinationId }`);
 		setSoundsList(sl => {
 			const destinationIndex = sl.findIndex(sound => sound.id === destinationId);
 
 			const sortedSoundsList = sl.filter(sound => sound.id !== sourceId);
 			sortedSoundsList.splice(destinationIndex, 0, sl.find(sound => sound.id === sourceId));
-			console.log(...sortedSoundsList.map(e => e.id));
 			return sortedSoundsList;
 		});
+	}
+
+	/** An object to group all the sound effect handlers */
+	const effectHandlers = {
+		/**
+		 * Called on EffectsListItem delete button click
+		 * @param {number} soundId the effect's sound ID
+		 * @param {number} effectId
+		 */
+		onDelete: (soundId, effectId) => {
+			console.log(`Delete effect ${ soundId }`)
+		},
+
+		/**
+		 * Called on EffectsListItem's toggle event
+		 * @param {number} soundId the effect's sound ID
+		 * @param {number} effectId
+		 */
+		onToggle: (soundId, effectId) => {
+			console.log(`Toggle effect ${ soundId }`)
+		}
 	}
 
 
@@ -266,6 +282,7 @@ function Editor({
 							onDeleteButtonClick={ handleDeleteButtonClick }
 							onEffectDrop={ handleEffectDrop }
 							onEditorSoundOver={ handleEditorSoundOver }
+							effectHandlers={ effectHandlers }
 						/>
 					) }
 				</div>
