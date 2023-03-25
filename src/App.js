@@ -88,20 +88,47 @@ function App() {
 
 	/**
 	 * @param {number} id Sound ID.
-	 * @param {number} value
+	 * @param {number} value New volume.
 	 */
 	function handleSoundGainChange(id, value) {
 		soundsList.changeGain(id, value);
 	}
 
 	/**
-	 * @param {number} id
-	 * @param {number[]} value
+	 * @param {number} id Sound ID.
+	 * @param {number[]} value New interval array.
 	 */
 	function handleSoundIntervalChange(id, value) {
 		soundsList.changeInterval(id, value);
 	}
 
+	/**
+	 * @param {number} id Sound ID.
+	 * @param {string} effectName The name of the effect that is used when creating and displaying it.
+	 */
+	function handleEffectCreate(id, effectName) {
+		soundsList.createEffectInSound(id, effectName);
+	}
+
+	/**
+	 * @param {number} id Sound ID.
+	 * @param {number} effectId Effect ID.
+	 */
+	function handleEffectDelete(id, effectId) {
+		soundsList.deleteEffectInSound(id, effectId);
+	}
+
+	/**
+	 * @param {number} id Sound ID.
+	 * @param {number} effectId Effect ID.
+	 */
+	function handleEffectToggle(id, effectId) {
+		soundsList.toggleEffectInSound(id, effectId);
+	}
+
+	/**
+	 * @param name Scene name.
+	 */
 	function handleSceneSave(name) {
 		const sceneJson = soundsList.getJsonFromSoundsList(name);
 		// Add a checkmark animation in then block.
@@ -128,7 +155,7 @@ function App() {
 
 	return (
 		<DndProvider backend={ HTML5Backend }>
-			<div className="App">
+			<div className='App'>
 				<Editor
 					onCreateSound={ handleSoundCreate }
 					onStartSound={ handleSoundStart }
@@ -137,6 +164,9 @@ function App() {
 					onDeleteSound={ handleSoundDelete }
 					onChangeSoundGain={ handleSoundGainChange }
 					onChangeSoundInterval={ handleSoundIntervalChange }
+					onCreateEffect={ handleEffectCreate }
+					onDeleteEffect={ handleEffectDelete }
+					onToggleEffect={ handleEffectToggle }
 					onSceneSave={ handleSceneSave }
 
 					onSettings={ () => setSettingsShown(true) }

@@ -1,5 +1,7 @@
 import { filesPaths, soundDefaults } from './constants';
 import TimeoutTimer from './timeout-timer';
+import { EchoNode } from '../effects/echo-node';
+import { DistortionNode } from '../effects/distortion-node';
 
 export class SoundNodesList {
 
@@ -37,6 +39,8 @@ export class SoundNodesList {
 	 * @typedef {Object} NodeEffectParameters
 	 * @property {number} id Effect ID. Must match the ID of the effect in {@link CardEffectParameters}.
 	 * @property {string} name The name of the effect that is used when creating and displaying it.
+	 * @property {boolean} isEnabled
+	 * @property {Object} options
 	 * @property {AudioNode | undefined} node An {@link AudioNode} where the effect implementation is located.
 	 */
 
@@ -236,7 +240,7 @@ export class SoundNodesList {
 		const sourceNode = window.audioContext.createBufferSource();
 		const effectsNodes = sound.effectsList.filter(effect => effect.node === undefined).length === 0
 			? sound.effectsList.map(effect => effect.node)
-			: sound.effectsList.map(effect => this.#createEffect(effect.name));
+			: sound.effectsList.map(effect => this.#createEffectNode(effect.name));
 		const gainNode = sound.gain || window.audioContext.createGain();
 
 		sourceNode.connect(effectsNodes[0] || gainNode);
@@ -259,16 +263,6 @@ export class SoundNodesList {
 	};
 
 	/**
-	 * Creates an effect with the given name.
-	 * @param {string} name The name of the effect that is used when creating and displaying it.
-	 * @param {Object} options Effect parameters.
-	 * @returns {AudioNode}
-	 */
-	#createEffect(name, options = {}) {
-		return window.audioContext[`create${ name }`](options);
-	};
-
-	/**
 	 * Generates a random number in the given interval.
 	 * Starts a timer with this number, when the time expires, starts a sound.
 	 * @param {number} id Sound ID.
@@ -287,6 +281,79 @@ export class SoundNodesList {
 			sound.timeout = undefined;
 		}, randomInterval * 1000);
 		sound.timeout.start();
+	}
+
+
+	// ========================================
+	// Logic: Effects
+	// ========================================
+
+	/**
+	 * Creates an effect {@link AudioNode} with the given name.
+	 * @param {string} name The name of the effect that is used when creating and displaying it.
+	 * @param {Object} options Effect parameters.
+	 * @returns {AudioNode}
+	 */
+	#createEffectNode(name, options = {}) {
+		return window.audioContext[`create${ name }`](options);
+	};
+
+	/**
+	 *
+	 * @param {number} id Sound ID.
+	 * @param {string} effectName The name of the effect that is used when creating and displaying it.
+	 */
+	createEffectInSound(id, effectName) {
+		const sound = this.#getSoundById(id);
+
+		sound.effectsList.push({
+			id: Math.max(...sound.effectsList.map(effect => effect.id), -1) + 1,
+			name: effectName,
+			isEnabled: true,
+			options: {},
+			node: undefined
+		});
+
+		if (!sound.isPaused && sound.isPlaying || sound.isPending) {
+			const newEffect = sound.effectsList[sound.effectsList.length - 1];
+			const lastEffect = sound.effectsList[sound.effectsList.length - 2];
+			newEffect.node = this.#createEffectNode(newEffect.name);
+
+			if (lastEffect) {
+				lastEffect.node.disconnect(sound.gain);
+				lastEffect.node.connect(newEffect.node);
+			} else {
+				sound.source.disconnect(sound.gain);
+				sound.source.connect(newEffect.node);
+			}
+
+			newEffect.node.connect(sound.gain);
+		}
+	}
+
+	/**
+	 *
+	 * @param id Sound ID.
+	 * @param effectId Effect ID.
+	 */
+	deleteEffectInSound(id, effectId) {
+		const sound = this.#getSoundById(id);
+		const effectIndex = sound.effectsList.findIndex(effect => effect.id === effectId);
+
+		if (sound.isPlaying || sound.isPending) {
+			const leftNode = sound.effectsList.slice(effectIndex - 1, effectIndex)[0]?.node || sound.source;
+			const effect = sound.effectsList.slice(effectIndex, effectIndex + 1)[0];
+			const rightNode = sound.effectsList.slice(effectIndex + 1, effectIndex + 2)[0]?.node || sound.gain;
+
+			effect.node.disconnect();
+			leftNode.disconnect(effect.node);
+			leftNode.connect(rightNode);
+		}
+
+		sound.effectsList.splice(effectIndex, 1);
+	}
+
+	toggleEffectInSound(id, effectId) {
 	}
 
 
@@ -317,31 +384,4 @@ export class SoundNodesList {
 			)
 		});
 	};
-
-	// /**
-	//  * Gets sounds parameters from the save and adds it to `soundList`.
-	//  * @param {Object} saveObject
-	//  */
-	// setJsonToSoundList(saveObject) {
-	// 	let id = this.#getNewSoundId();
-	// 	const sounds = saveObject['sounds'].map(sound =>
-	// 		({
-	// 			id: id++,
-	// 			fileName: sound.fileName,
-	// 			volume: sound.volume,
-	// 			minInterval: sound.minInterval,
-	// 			maxInterval: sound.maxInterval,
-	// 			isPlaying: false,
-	// 			effectsList: sound.effectsList.map((jsonEffect, i) => {
-	// 				return {
-	// 					id: i,
-	// 					name: jsonEffect.name,
-	// 					node: jsonEffect.options && this.#createEffect(jsonEffect.name, jsonEffect.options)
-	// 				};
-	// 			})
-	// 		})
-	// 	);
-	//
-	// 	// this.#addNewSoundInSoundList(sounds);
-	// };
 }

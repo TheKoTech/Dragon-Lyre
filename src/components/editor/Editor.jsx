@@ -21,6 +21,9 @@ function Editor({
 	                onDeleteSound,
 	                onChangeSoundGain,
 	                onChangeSoundInterval,
+	                onCreateEffect,
+	                onDeleteEffect,
+	                onToggleEffect,
 	                onSceneSave,
 	                onSettings
                 }) {
@@ -45,6 +48,8 @@ function Editor({
 	 * @typedef {Object} CardEffectParameters
 	 * @property {number} id Effect ID. Must match the ID of the effect in {@link NodeEffectParameters}.
 	 * @property {string} name The name of the effect that is used when creating and displaying it.
+	 * @property {boolean} isEnabled
+	 * @property {Object} options
 	 */
 
 
@@ -196,7 +201,17 @@ function Editor({
 	function handleEffectDrop(id, effectName) {
 		const sound = soundsList.find(sound => sound.id === id);
 		const newEffectId = Math.max(...sound.effectsList.map(effect => effect.id), -1) + 1;
-		const newEffectsList = [...sound.effectsList, { id: newEffectId, name: effectName }];
+		const newEffectsList = [
+			...sound.effectsList,
+			{
+				id: newEffectId,
+				name: effectName,
+				isEnabled: true,
+				options: {}
+			}
+		];
+
+		onCreateEffect(id, effectName);
 
 		setSoundsList(prevList =>
 			prevList.map(sound =>
@@ -226,12 +241,22 @@ function Editor({
 	/** An object to group all the sound effect handlers */
 	const effectHandlers = {
 		/**
-		 * Called on EffectsListItem delete button click
-		 * @param {number} soundId the effect's sound ID.
-		 * @param {number} effectId
+		 * @param {number} id Sound ID.
+		 * @param {number} effectId Effect ID.
 		 */
-		onDelete: (soundId, effectId) => {
-			console.log(`Delete effect ${ effectId } in ${ soundId }`)
+		onDelete: (id, effectId) => {
+			const sound = soundsList.find(sound => sound.id === id);
+			const newEffectsList = sound.effectsList.filter(effect => effect.id !== effectId);
+
+			onDeleteEffect(id, effectId);
+
+			setSoundsList(prevList =>
+				prevList.map(sound =>
+					sound.id === id
+						? { ...sound, effectsList: newEffectsList }
+						: sound
+				)
+			);
 		},
 
 		/**
@@ -240,9 +265,9 @@ function Editor({
 		 * @param {number} effectId
 		 */
 		onToggle: (soundId, effectId) => {
-			console.log(`Toggle effect ${ effectId } in ${ soundId }`)
+			onToggleEffect(soundId, effectId);
 		}
-	}
+	};
 
 
 	// ========================================
@@ -251,7 +276,7 @@ function Editor({
 
 
 	return (
-		<div className="editor">
+		<div className='editor'>
 			<SceneSidebar/>
 			<EditorTitlebar
 				onSave={ handleSceneSaveButtonClick }
@@ -263,13 +288,13 @@ function Editor({
 				style={ { outline: isOver ? 'solid green 3px' : '' } } // placeholder
 			>
 				<input
-					className="editor__content_title"
-					type="text"
+					className='editor__content_title'
+					type='text'
 					value={ sceneName }
 					onChange={ (e) => handleSceneNameChange(e.target.value) }
 				/>
 				<div
-					className="editor__content_sounds-list"
+					className='editor__content_sounds-list'
 				>
 					{ soundsList.map(sound =>
 						<Sound
