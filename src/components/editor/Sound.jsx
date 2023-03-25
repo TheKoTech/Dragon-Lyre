@@ -10,7 +10,7 @@ import DoubleSlider from '../common/DoubleSlider';
 import PopupMenuItem from '../common/PopupMenuItem';
 
 import { useDrop, useDrag } from 'react-dnd';
-import { ddTypes } from './constants.jsx';
+import { ddTypes } from './constants.js';
 import { Pause, Play } from '../../assets/icons';
 
 
