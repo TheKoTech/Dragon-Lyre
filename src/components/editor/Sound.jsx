@@ -32,22 +32,22 @@ import { Pause, Play } from '../../assets/icons';
  * @param {Object} Sound.effectHandlers
  */
 function Sound({
-	               id,
-	               name,
-	               volume,
-	               minInterval,
-	               maxInterval,
-	               isPlaying,
-	               effectsList,
-	               onPlayButtonClick,
-	               onNameChange,
-	               onVolumeChange,
-	               onIntervalChange,
-	               onDeleteButtonClick,
-	               onEffectDrop,
-	               onEditorSoundOver,
-	               effectHandlers
-               }) {
+	id,
+	name,
+	volume,
+	minInterval,
+	maxInterval,
+	isPlaying,
+	effectsList,
+	onPlayButtonClick,
+	onNameChange,
+	onVolumeChange,
+	onIntervalChange,
+	onDeleteButtonClick,
+	onEffectDrop,
+	onEditorSoundOver,
+	effectHandlers
+}) {
 
 
 	// ========================================
@@ -105,15 +105,15 @@ function Sound({
 			dropSidebarRef(el);
 			dropEditorRef(el);
 		} } style={ { opacity: isDragging ? 0 : null } }>
-			<div className="sound__drag-area" ref={ dragRef }/>
+			<div className="sound__drag-area" ref={ dragRef } />
 			<div className="sound__title">
 				<input
 					type="text"
 					value={ name }
 					onChange={ (e) => onNameChange(id, e.target.value) }
 				/>
-				<IconButton iconName={ 'Effects' } onClick={ () => setEffectsShown(true) }/>
-				<IconButton iconName={ 'Options' } onClick={ () => setPopupShown(true) }/>
+				<IconButton iconName={ 'Effects' } onClick={ () => setEffectsShown(true) } />
+				<IconButton iconName={ 'Options' } onClick={ () => setPopupShown(true) } />
 			</div>
 			<PopupMenu
 				show={ popupShown }
@@ -134,8 +134,8 @@ function Sound({
 					onClick={ () => onPlayButtonClick(id) }
 				>
 					{ isPlaying
-						? <Play/>
-						: <Pause/>
+						? <Pause />
+						: <Play />
 					}
 				</button>
 				<Slider
