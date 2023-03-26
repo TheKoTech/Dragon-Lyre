@@ -36,10 +36,12 @@ export default function SettingsWindow({ initialSettings, onSaveQueued }) {
 			onSaveQueued(settings);
 			setIsSaveQueued(false);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isMouseDown, isFocusedOnInput, settings]);
 
 	useEffect(() => {
 		setSettings(initialSettings);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	return (

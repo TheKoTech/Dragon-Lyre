@@ -35,6 +35,7 @@ export default function ModalWindow({ onClose, width, title, children }) {
 		return () => {
 			document.removeEventListener('keydown', handleKeyDown);
 		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [onClose]);
 
 	return (

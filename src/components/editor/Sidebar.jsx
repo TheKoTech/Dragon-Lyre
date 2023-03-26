@@ -12,43 +12,30 @@ import { filesPaths } from './constants';
 function SceneSidebar() {
 
 	// ========================================
-	// Types
-	// ========================================
-
-
-	/**
-	 * @typedef {Object} FileParameters
-	 * @property {string} name File name without extension.
-	 * @property {string} extension File extension without dot.
-	 */
-
-
-	// ========================================
 	// State
 	// ========================================
 
 
-	/** @type [FileParameters[], Dispatch<SetStateAction<FileParameters[]>>]*/
+	/** @type [{name: string, extension: string}[], Dispatch<SetStateAction<{name: string, extension: string}[]>>]*/
 	const soundsListState = useState([]);
 	const [soundsList, setSoundsList] = soundsListState;
-	/** @type [FileParameters[], Dispatch<SetStateAction<FileParameters[]>>] */
+	/** @type [{name: string, extension: string}[], Dispatch<SetStateAction<{name: string, extension: string}[]>>]*/
 	const searchedSoundsListState = useState([]);
 	const [searchedSoundsList, setSearchedSoundsList] = searchedSoundsListState;
 
-	/** @type [NodeEffectParameters[], Dispatch<SetStateAction<NodeEffectParameters[]>>]*/
+	/** @type [{name: string}[], Dispatch<SetStateAction<{name: string}[]>>]*/
 	const effectsListState = useState([
 		{ name: 'Echo' },
 		{ name: 'Distortion' }
 	]);
 	const [effectsList,] = effectsListState;
-	/** @type [NodeEffectParameters[], Dispatch<SetStateAction<NodeEffectParameters[]>>] */
+	/** @type [{name: string}[], Dispatch<SetStateAction<{name: string}[]>>] */
 	const searchedEffectsListState = useState([]);
 	const [searchedEffectsList, setSearchedEffectsList] = searchedEffectsListState;
-
-	/** @type [NodeEffectParameters[], Dispatch<SetStateAction<NodeEffectParameters[]>>]*/
+	/** @type [{name: string}[], Dispatch<SetStateAction<{name: string}[]>>] */
 	const scenesListState = useState([]);
 	const [scenesList, setScenesList] = scenesListState;
-	/** @type [NodeEffectParameters[], Dispatch<SetStateAction<NodeEffectParameters[]>>] */
+	/** @type [{name: string}[], Dispatch<SetStateAction<{name: string}[]>>] */
 	const searchedScenesListState = useState([]);
 	const [searchedScenesList, setSearchedScenesList] = searchedScenesListState;
 
@@ -103,7 +90,7 @@ function SceneSidebar() {
 					setSearchedEffectsList(searchedList);
 					break;
 				}
-				case 'templates': {
+				default: {
 					const searchedList = fuzzySearchInList(searchQuery, scenesList);
 					setSearchedScenesList(searchedList);
 					break;
@@ -119,18 +106,19 @@ function SceneSidebar() {
 					setSearchedEffectsList(effectsList);
 					break;
 				}
-				case 'templates': {
+				default: {
 					setSearchedScenesList(scenesList);
 					break;
 				}
 			}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [searchQuery, currentTab, soundsList, effectsList]);
 
 	/**
 	 * Fuzzily filters list by the given query.
 	 * @param {string} query Search query.
-	 * @param {[]} list List to filter.
-	 * @returns {[]}
+	 * @param {Object[]} list List to filter.
+	 * @returns {Object[]}
 	 */
 	function fuzzySearchInList(query, list) {
 		let results = FuzzySearch.go(query, list, { limit: 20, keys: ['name'] });
