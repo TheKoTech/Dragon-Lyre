@@ -1,0 +1,50 @@
+/**
+ * @class
+ * @public
+ * @constructor
+ */
+export default class NodeEffect {
+
+	/** Effect ID. Must match the ID of the effect in {@link CardEffectParameters}.
+	 * @type {number} */
+	id;
+
+	/** The name of the effect that is used when creating and displaying it.
+	 * @type {string} */
+	name;
+
+	/** If the effect is enabled, then it will be included in the chain of nodes.
+	 * @type {boolean} */
+	isEnabled = true;
+
+	/** Effect parameters that the user can change. Used in the class constructor.
+	 * @type {Object} */
+	options = {};
+
+	/** An {@link AudioNode} where the effect implementation is located.
+	 * @type {AudioNode} */
+	node;
+
+	/**
+	 * @param {number} id Effect ID. Must match the ID of the effect in {@link CardEffectParameters}.
+	 * @param {string} name The name of the effect that is used when creating and displaying it.
+	 */
+	constructor(id, name) {
+		this.id = id;
+		this.name = name;
+	}
+
+	/**
+	 * Creates a new object with a new ID, transfers all parameters except the `node`.
+	 * @param {number} id New effect ID.
+	 * @return {NodeEffect}
+	 */
+	clone(id) {
+		const newEffect = new NodeEffect(id, this.name);
+
+		newEffect.isEnabled = this.isEnabled;
+		newEffect.options = this.options;
+
+		return newEffect;
+	}
+}
