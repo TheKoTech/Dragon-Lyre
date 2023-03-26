@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react'
-import SettingsItem from './SettingsItem'
-import './SettingsWindow.css'
+import React, { useState, useEffect } from 'react';
+import SettingsItem from './SettingsItem';
+import './SettingsWindow.css';
 
 
 export default function SettingsWindow({ initialSettings, onSaveQueued }) {
@@ -15,7 +15,7 @@ export default function SettingsWindow({ initialSettings, onSaveQueued }) {
 	/**
 	 * Saves the value in the settings file as `settingName`.
 	 * todo: write into a file
-	 * @param {any} newValue the value of the 
+	 * @param {any} newValue the value of the
 	 * @param {string} settingName the name by which the value will be saved
 	 */
 	const handleInput = (newValue, settingName) => {
@@ -29,7 +29,7 @@ export default function SettingsWindow({ initialSettings, onSaveQueued }) {
 		);
 
 		setIsSaveQueued(true);
-	}
+	};
 
 	useEffect(() => {
 		if (isSaveQueued && !isMouseDown && !isFocusedOnInput) {
@@ -44,35 +44,33 @@ export default function SettingsWindow({ initialSettings, onSaveQueued }) {
 
 	return (
 		<div className="settings scrollable-y">
-			{ settings.map((props, i) => {
-				return (
-					<SettingsItem
-						key={ i }
-						{ ...props }
-						onInput={ handleInput }
-						onMouseUp={ () => {
-							if (props.inputType !== `Text` && props.inputType !== `Number`) {
-								setIsMouseDown(false)
-							}
-						} }
-						onMouseDown={ () => {
-							if (props.inputType !== `Text` && props.inputType !== `Number`) {
-								setIsMouseDown(true)
-							}
-						} }
-						onBlur={ () => {
-							if (props.inputType === `Text` || props.inputType === `Number`) {
-								setIsFocusedOnInput(false)
-							}
-						} }
-						onFocus={ () => {
-							if (props.inputType === `Text` || props.inputType === `Number`) {
-								setIsFocusedOnInput(true)
-							}
-						} }
-					/>)
-			}
+			{ settings.map((props, i) =>
+				<SettingsItem
+					key={ i }
+					{ ...props }
+					onInput={ handleInput }
+					onMouseUp={ () => {
+						if (props.inputType !== `Text` && props.inputType !== `Number`) {
+							setIsMouseDown(false);
+						}
+					} }
+					onMouseDown={ () => {
+						if (props.inputType !== `Text` && props.inputType !== `Number`) {
+							setIsMouseDown(true);
+						}
+					} }
+					onBlur={ () => {
+						if (props.inputType === `Text` || props.inputType === `Number`) {
+							setIsFocusedOnInput(false);
+						}
+					} }
+					onFocus={ () => {
+						if (props.inputType === `Text` || props.inputType === `Number`) {
+							setIsFocusedOnInput(true);
+						}
+					} }
+				/>
 			) }
 		</div>
-	)
+	);
 }

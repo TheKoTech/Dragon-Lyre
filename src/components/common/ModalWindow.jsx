@@ -1,6 +1,6 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef } from 'react';
 import IconButton from './IconButton';
-import './ModalWindow.css'
+import './ModalWindow.css';
 
 export default function ModalWindow({ onClose, width, title, children }) {
 
@@ -21,34 +21,34 @@ export default function ModalWindow({ onClose, width, title, children }) {
 	}, [onClose]);
 
 	const handleKeyDown = (e) => {
-		if (e.altKey) return
-		if (e.ctrlKey) return
-		if (e.shiftKey) return
+		if (e.altKey) return;
+		if (e.ctrlKey) return;
+		if (e.shiftKey) return;
 
 		if (e.code === 'Escape') {
-			onClose(e)
-		};
-	}
+			onClose(e);
+		}
+	};
 
 	useEffect(() => {
-		document.addEventListener('keydown', handleKeyDown)
+		document.addEventListener('keydown', handleKeyDown);
 		return () => {
-			document.removeEventListener('keydown', handleKeyDown)
-		}
+			document.removeEventListener('keydown', handleKeyDown);
+		};
 	}, [onClose]);
 
 	return (
-		<div className='modal'>
-			<div className="modal__overlay" />
+		<div className="modal">
+			<div className="modal__overlay"/>
 			<div
 				className="modal__content"
 				ref={ wrapperRef }
 				style={ { width: width ? width : 1400 } }
 			>
-				<IconButton onClick={ onClose } iconName='Close' />
+				<IconButton onClick={ onClose } iconName="Cross"/>
 				<h1>{ title }</h1>
 				{ children }
 			</div>
 		</div>
-	)
+	);
 }

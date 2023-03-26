@@ -48,7 +48,7 @@ function Editor({
 	 * @typedef {Object} CardEffectParameters
 	 * @property {number} id Effect ID. Must match the ID of the effect in {@link NodeEffectParameters}.
 	 * @property {string} name The name of the effect that is used when creating and displaying it.
-	 * @property {boolean} isEnabled
+	 * @property {boolean} isEnabled If the effect is enabled, then it will be included in the chain of nodes.
 	 * @property {Object} options
 	 */
 
