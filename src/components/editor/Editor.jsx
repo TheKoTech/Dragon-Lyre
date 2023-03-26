@@ -7,7 +7,7 @@ import SceneSidebar from './Sidebar';
 import EditorContent from './EditorContent';
 import EditorTitlebar from './EditorTitlebar';
 
-import { ddTypes, soundDefaults } from './constants';
+import { ddTypes, getNewId, soundDefaults } from './constants';
 
 
 /**
@@ -18,6 +18,7 @@ function Editor({
 	                onCreateSound,
 	                onStartSound,
 	                onPauseSound,
+	                onDuplicateSound,
 	                onDeleteSound,
 	                onChangeSoundGain,
 	                onChangeSoundInterval,
@@ -35,7 +36,7 @@ function Editor({
 
 	/**
 	 * @typedef {Object} SoundCardParameters
-	 * @property {number} id Sound ID. Must match the ID of the sound in {@link SoundNodesParameters}.
+	 * @property {number} id Sound ID. Must match the ID of the sound in {@link SoundNodes}.
 	 * @property {string} name Sound display name.
 	 * @property {number} volume Sound volume (in the range from 0 to 1).
 	 * @property {number} minInterval Lower limit of interval range (in seconds).
@@ -46,7 +47,7 @@ function Editor({
 
 	/**
 	 * @typedef {Object} CardEffectParameters
-	 * @property {number} id Effect ID. Must match the ID of the effect in {@link NodeEffectParameters}.
+	 * @property {number} id Effect ID. Must match the ID of the effect in {@link NodeEffect}.
 	 * @property {string} name The name of the effect that is used when creating and displaying it.
 	 * @property {boolean} isEnabled If the effect is enabled, then it will be included in the chain of nodes.
 	 * @property {Object} options
@@ -84,7 +85,7 @@ function Editor({
 
 	function createSound(name, extension) {
 		const newSound = {
-			id: Math.max(...soundsList.map(sound => sound.id), -1) + 1,
+			id: getNewId(soundsList),
 			name: name,
 			volume: soundDefaults.VOLUME,
 			minInterval: soundDefaults.MIN_INTERVAL,
@@ -169,6 +170,26 @@ function Editor({
 	/**
 	 * @param {number} id Sound ID.
 	 */
+	function handleDuplicateButtonClick(id) {
+		const sound = soundsList.find(sound => sound.id === id);
+		const newSound = {
+			id: getNewId(soundsList),
+			name: sound.name,
+			volume: sound.volume,
+			minInterval: sound.minInterval,
+			maxInterval: sound.maxInterval,
+			isPlaying: false,
+			effectsList: sound.effectsList
+		};
+
+		onDuplicateSound(id);
+
+		setSoundsList(prevList => ([...prevList, newSound]));
+	}
+
+	/**
+	 * @param {number} id Sound ID.
+	 */
 	function handleDeleteButtonClick(id) {
 		onDeleteSound(id);
 
@@ -200,7 +221,7 @@ function Editor({
 	 */
 	function handleEffectDrop(id, effectName) {
 		const sound = soundsList.find(sound => sound.id === id);
-		const newEffectId = Math.max(...sound.effectsList.map(effect => effect.id), -1) + 1;
+		const newEffectId = getNewId(sound.effectsList);
 		const newEffectsList = [
 			...sound.effectsList,
 			{
@@ -304,6 +325,7 @@ function Editor({
 							onPlayButtonClick={ handlePlayButtonClick }
 							onVolumeChange={ handleSoundVolumeChange }
 							onIntervalChange={ handleSoundIntervalChange }
+							onDuplicateButtonClick={ handleDuplicateButtonClick }
 							onDeleteButtonClick={ handleDeleteButtonClick }
 							onEffectDrop={ handleEffectDrop }
 							onEditorSoundOver={ handleEditorSoundOver }

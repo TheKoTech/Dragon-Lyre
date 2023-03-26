@@ -55,7 +55,8 @@ function App() {
 	 * @param {string} fileName
 	 */
 	function handleSoundCreate(fileName) {
-		soundsList.createSound(fileName);
+		const autoplay = settings.find(setting => setting.name === 'autoplaySoundWhenAdded')?.value ?? false;
+		soundsList.createSound(fileName, autoplay);
 	}
 
 	/**
@@ -77,6 +78,13 @@ function App() {
 	 */
 	function handleSoundStop(id) {
 		soundsList.stopSound(id);
+	}
+
+	/**
+	 * @param {number} id Sound ID.
+	 */
+	function handleSoundDuplicate(id) {
+		soundsList.duplicateSound(id);
 	}
 
 	/**
@@ -161,6 +169,7 @@ function App() {
 					onStartSound={ handleSoundStart }
 					onPauseSound={ handleSoundPause }
 					onStopSound={ handleSoundStop }
+					onDuplicateSound={ handleSoundDuplicate }
 					onDeleteSound={ handleSoundDelete }
 					onChangeSoundGain={ handleSoundGainChange }
 					onChangeSoundInterval={ handleSoundIntervalChange }

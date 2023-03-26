@@ -21,11 +21,13 @@ import { Pause, Play } from '../../assets/icons';
  * @param {number} Sound.volume
  * @param {number} Sound.minInterval
  * @param {number} Sound.maxInterval
+ * @param {boolean} Sound.isPlaying
  * @param {CardEffectParameters[]} Sound.effectsList
  * @param {function(id: number)} Sound.onPlayButtonClick
  * @param {function(id: number, value: string)} Sound.onNameChange
  * @param {function(id: number, value: number)} Sound.onVolumeChange
  * @param {function(id: number, value: number[])} Sound.onIntervalChange
+ * @param {function(id: number)} Sound.onDuplicateButtonClick
  * @param {function(id: number)} Sound.onDeleteButtonClick
  * @param {function(id: number, effectName: string)} Sound.onEffectDrop
  * @param {function(sourceId: number, destinationId: number)} Sound.onEditorSoundOver
@@ -43,6 +45,7 @@ function Sound({
 	onNameChange,
 	onVolumeChange,
 	onIntervalChange,
+	onDuplicateButtonClick,
 	onDeleteButtonClick,
 	onEffectDrop,
 	onEditorSoundOver,
@@ -121,7 +124,7 @@ function Sound({
 			>
 				<PopupMenuItem
 					text={ `Duplicate` }
-					onClick={ () => null }
+					onClick={ () => onDuplicateButtonClick(id) }
 				/>
 				<PopupMenuItem
 					text={ `Delete` }
