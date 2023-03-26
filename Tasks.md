@@ -18,7 +18,7 @@ kanban-plugin: basic
 ## <h3 style="color:var(--color-red)">Баги</h3>
 
 - [ ] Popup меню не закрывается на клик внутри
-- [ ] Settings не всегда обновляется в App.js
+- [ ] При изменении settingsState в UseEffect, состояние не меняется. Пустой объект settings наблюдается как в UseEffect, так и в handleSoundCreate.
 
 
 ## ### Общие
