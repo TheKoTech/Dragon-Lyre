@@ -24,3 +24,12 @@ export const filesPaths = {
 	SAVES_FOLDER: './public/saves/',
 	SETTINGS_FOLDER: './public/'
 }
+
+/**
+ *
+ * @param {{id: number}[]} list
+ * @return {number}
+ */
+export function getNewId(list) {
+	return Math.max(...list.map(element => element.id), -1) + 1;
+}
