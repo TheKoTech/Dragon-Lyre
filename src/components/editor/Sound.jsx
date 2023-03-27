@@ -133,7 +133,7 @@ function Sound({
 				/>
 			</PopupMenu>
 			<div className="sound__params">
-				<PlayButton isPlaying={ isPlaying } onClick={ () => onPlayBtn(id) } />
+				<PlayButton isPlaying={ isPlaying } onClick={ () => onPlayButtonClick(id) } />
 				<Slider
 					value={ volume }
 					min={ 0.0 }
@@ -146,7 +146,7 @@ function Sound({
 					max={ 60 }
 					step={ 1 }
 					value={ [minInterval, maxInterval] }
-					onInput={ (e) => onIntervalChange(e, id) }
+					onInput={ (e) => onIntervalChange(id,e ) }
 				/>
 			</div>
 			<EffectsList
@@ -160,7 +160,7 @@ function Sound({
 	);
 }
 
-function PlayButton({ isPlaying, onClick, ...props }) {
+function PlayButton({ isPlaying, onClick }) {
 	return (
 		<button
 			className={ `play-button${ isPlaying ? ` active` : `` }` }
@@ -171,7 +171,7 @@ function PlayButton({ isPlaying, onClick, ...props }) {
 				: <Pause />
 			}
 			<svg className='play-button__progress-bar' viewBox='0 0 100 100' >
-				<circle r="55" cx="50" cy="50" fill="transparent" stroke-dasharray="345.543" stroke-dashoffset="0" />
+				<circle r="55" cx="50" cy="50" fill="transparent" strokeDasharray="345.543" strokeDashoffset="0" />
 			</svg>
 		</button>
 	)
