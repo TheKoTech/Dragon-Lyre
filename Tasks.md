@@ -18,7 +18,6 @@ kanban-plugin: basic
 ## <h3 style="color:var(--color-red)">Баги</h3>
 
 - [ ] Popup меню не закрывается на клик внутри
-- [ ] При изменении settingsState в UseEffect, состояние не меняется. Пустой объект settings наблюдается как в UseEffect, так и в handleSoundCreate.
 - [ ] Пустая сцена неправильно рендерит свой размер
 
 
@@ -49,6 +48,7 @@ kanban-plugin: basic
 
 ## ### <div class='tasks_completed'>Завершено</div>
 
+- [ ] При изменении settingsState в UseEffect, состояние не меняется. Пустой объект settings наблюдается как в UseEffect, так и в handleSoundCreate.
 - [ ] Убрать границы иконок<br><br>#Вова
 - [ ] Показать :focus CSS property только после нажатия Tab, убирать на любой клик<br><br>Оказывается, это уже было
 - [ ] Исправить вылезание текста за границы звуков в сайдбаре и обрезание в заголовке звука сцены<br><br>@{2023-03-28}<br>#Вова
