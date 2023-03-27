@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import IconButton from '../common/IconButton'
 import './EffectsList.css'
 import EffectsListItem from './EffectsListItem'
@@ -11,13 +11,22 @@ import EffectsListItem from './EffectsListItem'
  * @param {function(number)} EffectsList.onToggle
  * @param {function(number)} EffectsList.onDelete
  */
-export default function EffectsList({ effectsList = [], show, onClose, onToggle, onDelete }) {
+export default function EffectsList({ effectsList: effects = [], show, onClose, onToggle, onDelete }) {
+
+
+
+	const [renderedEffects, setRenderedEffects] = useState(effects);
+
+	useEffect(() => {
+		setRenderedEffects(effects)
+	}, [effects]);
+
 	/** used to autofocus on component render */
 	const ref = useRef();
 	useEffect(() => {
 		ref.current && ref.current.focus()
 	}, [show]);
-	
+
 	return show ? (
 		<div className='sound-effects' tabIndex={ 0 } ref={ ref }>
 			<span className="sound-effects__title">
@@ -25,7 +34,7 @@ export default function EffectsList({ effectsList = [], show, onClose, onToggle,
 				<IconButton iconName={ `Cross` } onClick={ onClose } />
 			</span>
 			<div className='sound-effects__list scrollable-y'>
-				{ effectsList.map(effect =>
+				{ renderedEffects.map(effect =>
 					<EffectsListItem
 						key={ effect.id }
 						name={ effect.name }

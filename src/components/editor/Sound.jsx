@@ -52,6 +52,8 @@ function Sound({
 	effectHandlers
 }) {
 
+	const intervalTypes = [`single`, `double`, `disabled`];
+
 
 	// ========================================
 	// State
@@ -64,8 +66,9 @@ function Sound({
 	const [soundsReorderData, setSoundsReorderData] = useState({ isOver: false, id: undefined });
 	const [isMuted, setIsMuted] = useState(false);
 	const [unmuteVolume, setUnmuteVolume] = useState(volume);
-	const intervalTypes = [`single`, `double`, `disabled`];
 	const [intervalType, setIntervalType] = useState(0);
+	const [cachedInterval, setCachedInterval] = useState([minInterval, maxInterval]);
+
 
 	// ========================================
 	// Hooks
@@ -109,10 +112,10 @@ function Sound({
 	// ========================================
 
 
-	const handleVolumeChange = (e) => {
+	const handleVolumeChange = (value) => {
 		setIsMuted(false)
-		setUnmuteVolume(e)
-		onVolumeChange(id, e)
+		setUnmuteVolume(value)
+		onVolumeChange(id, value)
 	}
 
 	const handleMute = () => {
@@ -122,6 +125,30 @@ function Sound({
 
 	const handleIntervalType = () => {
 		setIntervalType(it => (it + 1) % intervalTypes.length)
+		const type = intervalTypes.at(intervalType + 1)
+
+		if (type === `single`) onIntervalChange(id, [0, cachedInterval[1]])
+		if (type === `double`) onIntervalChange(id, cachedInterval)
+		if (type === `disabled`) onIntervalChange(id, [0, 0])
+	}
+
+	const handleIntervalChange = (value) => {
+		if (intervalTypes[intervalType] === `single`) {
+			setCachedInterval(ci => [
+				ci[0] < value ? ci[0] : 0,
+				value
+			])
+			onIntervalChange(id, [0, value])
+		}
+
+		if (intervalTypes[intervalType] === `double`) {
+			setCachedInterval(value)
+			onIntervalChange(id, value)
+		}
+
+		if (intervalTypes[intervalType] === `disabled`) {
+			onIntervalChange(id, [0, 0])
+		}
 	}
 
 
@@ -170,11 +197,11 @@ function Sound({
 				{ intervalTypes[intervalType] === `single` || intervalTypes[intervalType] === `disabled`
 					?
 					<Slider
-						value={ maxInterval }
+						value={ cachedInterval[1] }
 						min={ 0 }
 						max={ 60 }
 						step={ 1 }
-						onInput={ (e) => onIntervalChange(id, [0, e]) }
+						onInput={ handleIntervalChange }
 						disabled={ intervalTypes[intervalType] === `disabled` }
 					/>
 					: null }
@@ -184,8 +211,8 @@ function Sound({
 						min={ 0 }
 						max={ 60 }
 						step={ 1 }
-						value={ [minInterval, maxInterval] }
-						onInput={ (e) => onIntervalChange(id, e) }
+						value={ cachedInterval }
+						onInput={ handleIntervalChange }
 					/>
 					: null }
 				<IconButton iconName={ isMuted ? `VolumeDisabled` : `Volume` } onClick={ handleMute } />
