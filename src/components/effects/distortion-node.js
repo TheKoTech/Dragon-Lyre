@@ -1,7 +1,7 @@
 import { effectDefaults } from '../editor/constants';
 
 export function DistortionNode(audioContext, options) {
-	options = options || {};
+	options = options ?? {};
 
 	this.name = 'Distortion';
 
@@ -23,7 +23,7 @@ export function DistortionNode(audioContext, options) {
 		this.curve = curve;
 	};
 
-	this.setDistortionCurve(options.k || effectDefaults.DISTORTION_K);
+	this.setDistortionCurve(options.k ?? effectDefaults.DISTORTION_K);
 
 	this.getSaveData = () => {
 		return {

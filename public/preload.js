@@ -10,7 +10,7 @@ process.once('loaded', () => {
 	contextBridge.exposeInMainWorld('fileAPI', {
 		/**
 		 * Returns all files contained in a folder.
-		 * @param {File} folderName
+		 * @param {string} folderName
 		 * @returns {Promise<string[]>}
 		 */
 		getFilesFromFolder: (folderName) => {
