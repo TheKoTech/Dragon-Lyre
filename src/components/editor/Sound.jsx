@@ -197,7 +197,7 @@ function Sound({
 				{ intervalTypes[intervalType] === `single` || intervalTypes[intervalType] === `disabled`
 					?
 					<Slider
-						value={ cachedInterval[1] }
+						value={ intervalTypes[intervalType] !== `disabled` ? cachedInterval[1] : 0 }
 						min={ 0 }
 						max={ 60 }
 						step={ 1 }
