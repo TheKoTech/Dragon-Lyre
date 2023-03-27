@@ -22,14 +22,16 @@ export class SoundNodesList {
 	/**
 	 * Creates a sound with all parameters and adds it to the {@link soundsList}.
 	 * @param {string} fileName The full name of the sound file without the path.
-	 * @param {boolean} autoplay
 	 */
-	createSound(fileName, autoplay) {
+	createSound(fileName) {
 		const newSound = new SoundNodes(getNewId(this.soundsList), fileName);
-		this.soundsList.push(newSound);
-		if (autoplay) {
-			this.startSound(newSound.id);
-		}
+
+		newSound.loadBuffer().then(() => {
+			this.soundsList.push(newSound);
+			if (window.settings.find(setting => setting.name === 'autoplaySoundWhenAdded').value) {
+				this.startSound(newSound.id);
+			}
+		});
 	}
 
 	duplicateSound(id) {

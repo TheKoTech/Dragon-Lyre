@@ -90,7 +90,7 @@ function Editor({
 			volume: soundDefaults.VOLUME,
 			minInterval: soundDefaults.MIN_INTERVAL,
 			maxInterval: soundDefaults.MAX_INTERVAL,
-			isPlaying: false,
+			isPlaying: window.settings.find(setting => setting.name === 'autoplaySoundWhenAdded').value,
 			effectsList: []
 		};
 

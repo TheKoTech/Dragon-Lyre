@@ -10,7 +10,7 @@ export default class SoundNodes {
 	 * @type {number} */
 	id;
 
-	/** The full name of the sound file without the path. 
+	/** The full name of the sound file without the path.
 	 * @type {string} */
 	fileName;
 
@@ -74,20 +74,27 @@ export default class SoundNodes {
 	constructor(id, fileName) {
 		this.id = id;
 		this.fileName = fileName;
-		this.#getAudioBufferFromFile(fileName).then(buffer => {
-			this.buffer = buffer;
-		});
 	}
 
-	/** Asynchronously decode audio data contained in the sound file.
-	 * @param {string} fileName The full name of the sound file without the path.
-	 * @returns {Promise<AudioBuffer>}
+	/**
+	 * Asynchronously decode audio data contained in the sound file.
+	 * @return {Promise<void>}
 	 */
-	async #getAudioBufferFromFile(fileName) {
-		const response = await fetch(filesPaths.SOUNDS_FOLDER.substring(filesPaths.ROOT_FOLDER.length) + fileName);
+	async loadBuffer() {
+		const response = await fetch(filesPaths.SOUNDS_FOLDER.substring(filesPaths.ROOT_FOLDER.length) + this.fileName);
 		const arrayBuffer = await response.arrayBuffer();
-		return await window.audioContext.decodeAudioData(arrayBuffer);
-	};
+
+		// const buffer = await window['fileAPI'].readFile(filesPaths.SOUNDS_FOLDER + this.fileName);
+		// const arrayBuffer2 = new ArrayBuffer(buffer.length * 2);
+		// const view = new Uint8Array(buffer);
+		// for (let i = 0, strLen = buffer.length; i < strLen; i++) {
+		// 	view[i] = buffer.charCodeAt(0);
+		// }
+		// const array = Uint8Array.from(buffer, x => x.charCodeAt(0));
+		// const arrayBuffer2 = array.buffer.slice(array.byteOffset, array.byteLength + array.byteOffset)
+
+		this.buffer = await window.audioContext.decodeAudioData(arrayBuffer);
+	}
 
 	/**
 	 * Creates a new object with a new ID, transfers parameters not related to playback state.

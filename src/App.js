@@ -40,6 +40,7 @@ function App() {
 			if (resolve === null) return;
 
 			const settingsObject = JSON.parse(resolve);
+			window.settings = settingsObject;
 			setSettings(settingsObject);
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -55,8 +56,7 @@ function App() {
 	 * @param {string} fileName
 	 */
 	function handleSoundCreate(fileName) {
-		const autoplay = settings.find(setting => setting.name === 'autoplaySoundWhenAdded')?.value ?? false;
-		soundsList.createSound(fileName, autoplay);
+		soundsList.createSound(fileName);
 	}
 
 	/**
@@ -148,6 +148,7 @@ function App() {
 	 * @param {Object[]} newSettings New settings to save.
 	 */
 	function handleSettingsSave(newSettings) {
+		window.settings = newSettings;
 		setSettings(newSettings);
 
 		const jsonString = JSON.stringify(newSettings);
