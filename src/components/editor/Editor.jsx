@@ -15,19 +15,19 @@ import { ddTypes, getNewId, soundDefaults } from './constants';
  * @param {Function} Scene.onSettings
  */
 function Editor({
-	                onCreateSound,
-	                onStartSound,
-	                onPauseSound,
-	                onDuplicateSound,
-	                onDeleteSound,
-	                onChangeSoundGain,
-	                onChangeSoundInterval,
-	                onCreateEffect,
-	                onDeleteEffect,
-	                onToggleEffect,
-	                onSceneSave,
-	                onSettings
-                }) {
+	onCreateSound,
+	onStartSound,
+	onPauseSound,
+	onDuplicateSound,
+	onDeleteSound,
+	onChangeSoundGain,
+	onChangeSoundInterval,
+	onCreateEffect,
+	onDeleteEffect,
+	onToggleEffect,
+	onSceneSave,
+	onSettings
+}) {
 
 	// ========================================
 	// Types
@@ -298,7 +298,7 @@ function Editor({
 
 	return (
 		<div className='editor'>
-			<SceneSidebar/>
+			<SceneSidebar />
 			<EditorTitlebar
 				onSave={ handleSceneSaveButtonClick }
 				onSettings={ onSettings }
