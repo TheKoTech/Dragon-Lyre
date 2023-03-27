@@ -17,7 +17,7 @@ export default function Toggle({ value, onInput, ...props }) {
 				onKeyDown={ (e) => e.key === `Enter` ? onInput(!value) : undefined }
 				{ ...props }
 			/>
-			<span className='slider' />
+			<span className='toggle__slider' />
 		</div>
 	)
 }
