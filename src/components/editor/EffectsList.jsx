@@ -8,12 +8,13 @@ import EffectsListItem from './EffectsListItem'
 /**
  * The window containing all the effects of a Sound.
  * @param {Object} EffectsList
- * @param {CardEffectParameters[] | undefined} EffectsList.effectsList effects to render
- * @param {function()} EffectsList.onClose 
+ * @param {CardEffectParameters[] | undefined} EffectsList.effects effects to render
+ * @param {function()} EffectsList.onClose
  * @param {function(number)} EffectsList.onToggle
  * @param {function(number)} EffectsList.onDelete
+ * @param {function(CardEffectParameters[])} EffectsList.onReorder
  */
-export default function EffectsList({ effectsList: effects = [], show, onClose, onToggle, onDelete }) {
+export default function EffectsList({ effects = [], show, onClose, onToggle, onDelete, onReorder }) {
 
 	const [renderedEffects, setRenderedEffects] = useState(effects);
 
@@ -22,7 +23,8 @@ export default function EffectsList({ effectsList: effects = [], show, onClose, 
 	}, [effects]);
 
 	const [, dropRef] = useDrop({
-		accept: ddTypes.SOUND_EFFECT
+		accept: ddTypes.SOUND_EFFECT,
+		drop: () => onReorder(renderedEffects)
 	})
 
 	/** Used to autofocus on component render */
@@ -34,9 +36,12 @@ export default function EffectsList({ effectsList: effects = [], show, onClose, 
 
 	const handleReorder = useCallback((dragIndex, hoverIndex) => {
 		setRenderedEffects(re => {
-			
+			const newRe = [...re]
+			newRe.splice(dragIndex, 1)
+			newRe.splice(hoverIndex, 0, re[dragIndex])
+			return newRe
 		})
-	})
+	}, [])
 
 
 	return show ? (
@@ -49,19 +54,18 @@ export default function EffectsList({ effectsList: effects = [], show, onClose, 
 			} }
 		>
 			<span className="sound-effects__title">
-				<h4>Title</h4>
+				<h4>Effects</h4>
 				<IconButton iconName={ `Cross` } onClick={ onClose } />
 			</span>
 			<div className='sound-effects__list scrollable-y'>
 				{ renderedEffects.map((effect, index) =>
 					<EffectsListItem
 						key={ effect.id }
-						id={ effect.id }
 						index={ index }
 						name={ effect.name }
 						onDelete={ () => onDelete(effect.id) }
 						onToggle={ () => onToggle(effect.id) }
-						moveEffect={ handleReorder }
+						onReorder={ handleReorder }
 					/>
 				) }
 			</div>

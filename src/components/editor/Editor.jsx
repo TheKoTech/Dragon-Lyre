@@ -287,7 +287,17 @@ function Editor({
 		 */
 		onToggle: (soundId, effectId) => {
 			onToggleEffect(soundId, effectId);
+		},
+
+		/**
+		 * Called on reorder of the EffectsList
+		 * @param {number} soundId the id of the sound to reorder the effects in
+		 * @param {CardEffectParameters[]} newEffects new effects to render
+		 */
+		onReorder: (soundId, newEffects) => {
+			console.log(`reorder in ${soundId}!`, newEffects)
 		}
+
 	};
 
 
