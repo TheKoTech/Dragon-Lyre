@@ -20,9 +20,9 @@ export const ddTypes = {
 
 export const filesPaths = {
 	ROOT_FOLDER: './public/',
-	SOUNDS_FOLDER: './public/sounds/',
-	SAVES_FOLDER: './public/saves/',
-	SETTINGS_FOLDER: './public/'
+	SOUNDS_FOLDER: './public/data/sounds/',
+	SAVES_FOLDER: './public/data/saves/',
+	SETTINGS_FOLDER: './public/data/'
 }
 
 /**
