@@ -2,11 +2,10 @@ import React, { useEffect, useState } from 'react';
 import './Sidebar.css';
 
 import SearchBar from '../common/SearchBar';
-import IconButton from '../common/IconButton';
 import SidebarSound from './SidebarSound';
 import SidebarEffect from './SidebarEffect';
 
-import FuzzySearch from './fuzzy-search';
+import FuzzySearch from '../../model/fuzzy-search';
 import { filesPaths } from './constants';
 
 function SceneSidebar({ width, tab }) {

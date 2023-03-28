@@ -7,7 +7,7 @@ import Editor from './components/editor/Editor';
 import ModalWindow from './components/common/ModalWindow';
 import SettingsWindow from './components/common/SettingsWindow';
 
-import { SoundNodesList } from './components/editor/sound-nodes-list';
+import { SoundNodesList } from './model/sound-nodes-list';
 import { filesPaths } from './components/editor/constants';
 
 function App() {

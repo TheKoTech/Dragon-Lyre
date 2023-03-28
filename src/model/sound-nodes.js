@@ -1,4 +1,4 @@
-import { filesPaths, soundDefaults } from './constants';
+import { filesPaths, soundDefaults } from '../components/editor/constants';
 
 /** @class
  * @public

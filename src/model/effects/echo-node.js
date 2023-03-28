@@ -1,4 +1,4 @@
-import { effectDefaults } from '../editor/constants';
+import { effectDefaults } from '../../components/editor/constants';
 
 export function EchoNode(audioContext, options) {
 	options = options ?? {};

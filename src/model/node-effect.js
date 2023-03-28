@@ -1,5 +1,5 @@
-import { EchoNode } from '../effects/echo-node';
-import { DistortionNode } from '../effects/distortion-node';
+import { EchoNode } from './effects/echo-node';
+import { DistortionNode } from './effects/distortion-node';
 
 /**
  * @class

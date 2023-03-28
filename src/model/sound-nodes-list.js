@@ -2,7 +2,7 @@ import SoundNodes from './sound-nodes';
 import NodeEffect from './node-effect';
 import TimeoutTimer from './timeout-timer';
 
-import { getNewId } from './constants';
+import { getNewId } from '../components/editor/constants';
 
 export class SoundNodesList {
 
