@@ -1,28 +1,13 @@
 .sidebar {
 	grid-area: sidebar;
 	background: var(--clr-base-10);
-	width: 270px;
-	flex-basis: 270px;
-	flex-shrink: 0;
+
+	flex-shrink: 1;
 	height: 100%;
 	overflow: hidden;
 	display: flex;
 	flex-direction: column;
-}
-
-.sidebar__tabs {
-	display: flex;
-	flex: 0 0 36px;
-	align-items: center;
-	gap: 6px;
-	background: var(--clr-base-25);
-
-	-webkit-app-region: drag;
-	padding-left: 10px;
-}
-
-.sidebar__tabs .icon-button {
-	padding: 6px;
+	transition: width 120ms cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
 .sidebar__content {
@@ -32,6 +17,7 @@
 	gap: 7px;
 	height: 100%;
 	box-sizing: border-box;
+	overflow-x: hidden;
 
 	margin: 10px 0 0 8px;
 	user-select: none;

@@ -65,7 +65,10 @@ function Editor({
 	const soundsListState = useState([]);
 	const [soundsList, setSoundsList] = soundsListState;
 	const [sceneName, setSceneName] = useState('New Scene');
+	const [sidebarWidth, setSidebarWidth] = useState(270);
 
+	const [sidebarTab, setSidebarTab] = useState('sounds');
+	const [showSidebar, setShowSidebar] = useState(true);
 
 	// ========================================
 	// Hooks
@@ -202,13 +205,6 @@ function Editor({
 		);
 	}
 
-	function handleSceneSaveButtonClick() {
-		onSceneSave(sceneName);
-	}
-
-	function handleNewSceneButtonClick() {
-		console.log(`New scene button pressed`);
-	}
 
 	/**
 	 * @param {string} value New scene name value.
@@ -261,6 +257,16 @@ function Editor({
 		});
 	}
 
+	const titlebarHandlers = {
+
+		onSettings: onSettings,
+		handleSceneSaveButtonClick: () => onSceneSave(sceneName),
+		onNewScene: () => console.log(`New scene button clicked!`),
+		onTabClick: (tab) => setSidebarTab(tab),
+		onToggleSidebar: () => setShowSidebar(ss => !ss),
+
+	}
+
 	/** An object to group all the sound effect handlers */
 	const effectHandlers = {
 		/**
@@ -300,15 +306,13 @@ function Editor({
 	// ========================================
 	// Render
 	// ========================================
-
+	console.log(showSidebar)
 
 	return (
 		<div className='editor'>
-			<SceneSidebar />
+			<SceneSidebar tab={ sidebarTab } width={ showSidebar ? sidebarWidth : 0 } />
 			<EditorTitlebar
-				onSave={ handleSceneSaveButtonClick }
-				onSettings={ onSettings }
-				onNewScene={ handleNewSceneButtonClick }
+				{ ...titlebarHandlers }
 			/>
 			<EditorContent
 				dropRef={ dropRef }

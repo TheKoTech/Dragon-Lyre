@@ -7,6 +7,7 @@
 	font-size: .9rem;
 	align-items: center;
 	-webkit-app-region: no-drag;
+	cursor: pointer;
 }
 
 .icon-button label {
@@ -15,7 +16,6 @@
 
 .icon-button:not(.active):hover {
 	background-color: var(--clr-highlight);
-	cursor: pointer;
 }
 
 .icon-button.active {

@@ -9,7 +9,7 @@ import SidebarEffect from './SidebarEffect';
 import FuzzySearch from './fuzzy-search';
 import { filesPaths } from './constants';
 
-function SceneSidebar() {
+function SceneSidebar({ width, tab }) {
 
 	// ========================================
 	// State
@@ -40,7 +40,6 @@ function SceneSidebar() {
 	const [searchedScenesList, setSearchedScenesList] = searchedScenesListState;
 
 	const [searchQuery, setSearchQuery] = useState('');
-	const [currentTab, setCurrentTab] = useState('sounds');
 
 
 	// ========================================
@@ -79,7 +78,7 @@ function SceneSidebar() {
 
 	useEffect(() => {
 		if (searchQuery)
-			switch (currentTab) {
+			switch (tab) {
 				case 'sounds': {
 					const searchedList = fuzzySearchInList(searchQuery, soundsList);
 					setSearchedSoundsList(searchedList);
@@ -97,7 +96,7 @@ function SceneSidebar() {
 				}
 			}
 		else
-			switch (currentTab) {
+			switch (tab) {
 				case 'sounds': {
 					setSearchedSoundsList(soundsList);
 					break;
@@ -112,7 +111,7 @@ function SceneSidebar() {
 				}
 			}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [searchQuery, currentTab, soundsList, effectsList]);
+	}, [searchQuery, tab, soundsList, effectsList]);
 
 	/**
 	 * Fuzzily filters list by the given query.
@@ -132,36 +131,13 @@ function SceneSidebar() {
 
 
 	return (
-		<div className="sidebar">
-			<div className="sidebar__tabs">
-				<IconButton
-					iconName="Sound"
-					onClick={ () => {
-						setCurrentTab('sounds');
-					} }
-					active={ currentTab === `sounds` }
-				/>
-				<IconButton
-					iconName="EffectsFrameless"
-					onClick={ () => {
-						setCurrentTab('effects');
-					} }
-					active={ currentTab === `effects` }
-				/>
-				<IconButton
-					iconName="Template"
-					onClick={ () => {
-						setCurrentTab('templates');
-					} }
-					active={ currentTab === `templates` }
-				/>
-			</div>
+		<div className={ `sidebar` } style={ { width } }>
 			<SearchBar
-				placeholder={ `Search ${ currentTab }...` }
+				placeholder={ `Search ${ tab }...` }
 				onChange={ (e) => setSearchQuery(e.target.value) }
 			/>
 			<div className="sidebar__content scrollable-y">
-				{ currentTab === 'sounds' ? (
+				{ tab === 'sounds' ? (
 					searchedSoundsList.map((props, i) =>
 						<SidebarSound
 							key={ i }
@@ -177,19 +153,19 @@ function SceneSidebar() {
 						/>
 					)
 				) : null }
-				{ currentTab === 'effects' ? (
+				{ tab === 'effects' ? (
 					searchedEffectsList.map((prop, i) =>
 						<SidebarEffect
 							key={ i }
 							{ ...prop }
-							effect={ prop }/>
+							effect={ prop } />
 					)
 				) : null }
-				{ currentTab === 'templates' ? (
+				{ tab === 'templates' ? (
 					searchedScenesList.map((prop, i) =>
 						<SidebarEffect
 							key={ i }
-							{ ...prop }/>
+							{ ...prop } />
 					)
 				) : null }
 			</div>
