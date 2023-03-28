@@ -1,6 +1,7 @@
 export { ReactComponent as Arrow } from './icons/arrow.svg'
 export { ReactComponent as ArrowDrag } from './icons/arrow-dnd.svg'
 export { ReactComponent as Clock } from './icons/clock.svg'
+export { ReactComponent as ClockDisabled } from './icons/clock-disabled.svg'
 export { ReactComponent as Cross } from './icons/cross.svg'
 export { ReactComponent as HideSidebar } from './icons/hide-sidebar.svg'
 export { ReactComponent as SmallCross } from './icons/cross-small.svg'

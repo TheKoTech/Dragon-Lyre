@@ -136,22 +136,25 @@ function Sound({
 	}
 
 	const handleIntervalChange = (value) => {
-		if (intervalTypes[intervalType] === `single`) {
+		if (intervalTypes[intervalType] === `double`) {
+
+			setCachedInterval(value)
+			onIntervalChange(id, value)
+
+		} else {
+
+			setIntervalType(0)
 			setCachedInterval(ci => [
 				ci[0] < value ? ci[0] : 0,
 				value
 			])
 			onIntervalChange(id, [0, value])
+
 		}
 
-		if (intervalTypes[intervalType] === `double`) {
-			setCachedInterval(value)
-			onIntervalChange(id, value)
-		}
-
-		if (intervalTypes[intervalType] === `disabled`) {
-			onIntervalChange(id, [0, 0])
-		}
+		// if (intervalTypes[intervalType] === `disabled`) {
+		// 	onIntervalChange(id, [0, 0])
+		// }
 	}
 
 
@@ -205,7 +208,6 @@ function Sound({
 						max={ 60 }
 						step={ 1 }
 						onInput={ handleIntervalChange }
-						disabled={ intervalTypes[intervalType] === `disabled` }
 					/>
 					: null }
 				{ intervalTypes[intervalType] === `double`
@@ -219,7 +221,7 @@ function Sound({
 					/>
 					: null }
 				<IconButton iconName={ isMuted ? `VolumeDisabled` : `Volume` } onClick={ handleMute } />
-				<IconButton iconName={ `Clock` } onClick={ handleIntervalType } />
+				<IconButton iconName={ intervalTypes[intervalType] !== `disabled` ? `Clock` : `ClockDisabled` } onClick={ handleIntervalType } />
 			</div>
 			<EffectsList
 				show={ effectsShown }
@@ -227,7 +229,7 @@ function Sound({
 				onClose={ () => setEffectsShown(false) }
 				onDelete={ (effectID) => effectHandlers.onDelete(id, effectID) }
 				onToggle={ (effectId) => effectHandlers.onToggle(id, effectId) }
-				onReorder={ (item)=> effectHandlers.onReorder(id, item)}
+				onReorder={ (item) => effectHandlers.onReorder(id, item) }
 			/>
 		</div>
 	);
