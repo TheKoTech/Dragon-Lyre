@@ -98,6 +98,7 @@ export class SoundNodesList {
 			sound.source.stop();
 			sound.pauseTime = window.audioContext.currentTime;
 		} else if (sound.isPending) {
+			sound.gain.gain.value = 0;
 			sound.timeout.pause();
 		}
 

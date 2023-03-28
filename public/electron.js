@@ -23,8 +23,6 @@ function createWindow() {
 		}
 	}
 
-	console.log();
-
 	const win = new BrowserWindow({
 		minWidth: 600,
 		minHeight: 600,

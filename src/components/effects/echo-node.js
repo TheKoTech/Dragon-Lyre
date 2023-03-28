@@ -34,7 +34,7 @@ AudioContext.prototype.createEcho = function () {
 };
 
 function EchoNodeFactory(audioContext) {
-	let gainNode = audioContext.createGain();
+	const gainNode = audioContext.createGain();
 	EchoNode.call(gainNode, audioContext);
 	return gainNode;
 }
