@@ -2,12 +2,33 @@ const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
 const localShortcut = require('electron-localshortcut');
 const { readdir, readFile, writeFile, rename } = require('node:fs/promises');
-const { existsSync, mkdirSync } = require('fs');
+const { existsSync, mkdirSync, readFileSync, writeFileSync } = require('fs');
+
+const windowConfig = {
+	width: undefined,
+	height: undefined,
+	x: undefined,
+	y: undefined,
+	isMaximized: false
+};
 
 function createWindow() {
+	try {
+		const windowConfigJson = readFileSync('./public/data/window-config.json', { encoding: 'utf-8' });
+		Object.assign(windowConfig, JSON.parse(windowConfigJson));
+	} catch (error) {
+		if (error.code !== 'ENOENT') {
+			console.error(error);
+		}
+	}
+
 	const win = new BrowserWindow({
 		minWidth: 600,
 		minHeight: 600,
+		width: windowConfig.width,
+		height: windowConfig.height,
+		x: windowConfig.x,
+		y: windowConfig.y,
 		frame: false,
 		webPreferences: {
 			// Set the path of an additional "preload" script that can be used to
@@ -18,6 +39,10 @@ function createWindow() {
 			devTools: true // Must be disabled before build the project.
 		}
 	});
+	if (windowConfig.isMaximized) {
+		win.maximize();
+	}
+
 	registerLocalShortcuts(win);
 
 	if (app.isPackaged) {
@@ -26,7 +51,23 @@ function createWindow() {
 		win.loadURL('http://localhost:3000').then();
 		win.webContents.openDevTools();
 	}
-	return win;
+
+	win.on('resized', () => {
+		windowConfig.width = win.getSize()[0];
+		windowConfig.height = win.getSize()[1];
+		rewriteWindowConfigFile();
+	});
+
+	win.on('moved', () => {
+		windowConfig.x = win.getPosition()[0];
+		windowConfig.y = win.getPosition()[1];
+		rewriteWindowConfigFile();
+	});
+}
+
+function rewriteWindowConfigFile() {
+	const configJson = JSON.stringify(windowConfig);
+	writeFileSync('./public/data/window-config.json', configJson, { encoding: 'utf-8' });
 }
 
 function registerLocalShortcuts(win) {
@@ -34,6 +75,12 @@ function registerLocalShortcuts(win) {
 		win.reload();
 	});
 }
+
+
+// ========================================
+// Events
+// ========================================
+
 
 // This method will be called when Electron has finished its initialization and
 // is ready to create the browser windows.
@@ -110,8 +157,12 @@ ipcMain.handle('app:maximize', () => {
 	const win = BrowserWindow.getFocusedWindow();
 	if (win.isMaximized()) {
 		win.unmaximize();
+		windowConfig.isMaximized = false;
+		rewriteWindowConfigFile();
 	} else {
 		win.maximize();
+		windowConfig.isMaximized = true;
+		rewriteWindowConfigFile();
 	}
 });
 

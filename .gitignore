@@ -29,4 +29,4 @@ yarn.lock
 /.fleet
 /public/data/sounds
 /public/data/saves
-
+/public/data/window-config.json
