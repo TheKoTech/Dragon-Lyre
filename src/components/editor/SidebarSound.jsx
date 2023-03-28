@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useDrag } from 'react-dnd';
 import './SidebarSound.css';
 
@@ -17,6 +17,8 @@ function Tag({ label, color }) {
  */
 function SidebarSound({ name, extension, tags }) {
 
+	const [isPlaying, setIsPlaying] = useState(false);
+
 	const [{ isDragging }, dragRef] = useDrag(() => ({
 		type: ddTypes.SIDEBAR_SOUND,
 		item: {
@@ -28,11 +30,21 @@ function SidebarSound({ name, extension, tags }) {
 		})
 	}));
 
+	const handlePlay = () => {
+		if (isPlaying) {
+			console.log(`Pause`);
+		} else {
+			console.log(`Play`);
+		}
+		setIsPlaying(ip => !ip);
+	}
+
 	return (
 		<div
-			className="sidebar-sound"
+			className={ `sidebar-sound` }
 			ref={ dragRef }
-			style={ { opacity: isDragging ? 0 : 1 } }
+			style={ { opacity: isDragging ? 0 : 1, outline: isPlaying ? `3px solid var(--clr-blue)` : `` } }
+			onClick={ handlePlay }
 		>
 			<h3>{ name }</h3>
 			{

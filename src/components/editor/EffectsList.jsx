@@ -1,36 +1,74 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useState, useEffect, useRef, useCallback } from 'react'
+import { useDrop } from 'react-dnd';
 import IconButton from '../common/IconButton'
+import { ddTypes } from './constants';
 import './EffectsList.css'
 import EffectsListItem from './EffectsListItem'
 
 /**
  * The window containing all the effects of a Sound.
  * @param {Object} EffectsList
- * @param {CardEffectParameters[] | undefined} EffectsList.effectsList effects to render
- * @param {function()} EffectsList.onClose 
+ * @param {CardEffectParameters[] | undefined} EffectsList.effects effects to render
+ * @param {function()} EffectsList.onClose
  * @param {function(number)} EffectsList.onToggle
  * @param {function(number)} EffectsList.onDelete
+ * @param {function(CardEffectParameters[])} EffectsList.onReorder
  */
-export default function EffectsList({ effectsList = [], show, onClose, onToggle, onDelete }) {
-	/** used to autofocus on component render */
-	const ref = useRef();
+export default function EffectsList({ effects = [], show, onClose, onToggle, onDelete, onReorder }) {
+
+	const [renderedEffects, setRenderedEffects] = useState(effects);
+
 	useEffect(() => {
-		ref.current && ref.current.focus()
+		setRenderedEffects(effects)
+	}, [effects]);
+
+	/** Only call onReorder on drop */
+	const [, dropRef] = useDrop({
+		accept: ddTypes.SOUND_EFFECT,
+		drop: (item) => {
+			onReorder({ source: item.initialIndex, destination: item.currentIndex })
+		}
+	})
+
+	/** Used to autofocus on component render */
+	const focusRef = useRef();
+	useEffect(() => {
+		focusRef.current && focusRef.current.focus()
 	}, [show]);
-	
+
+
+	const handleReorder = useCallback((dragIndex, hoverIndex) => {
+		setRenderedEffects(re => {
+			const newRe = [...re]
+			newRe.splice(dragIndex, 1)
+			newRe.splice(hoverIndex, 0, re[dragIndex])
+			return newRe
+		})
+	}, [])
+
+
 	return show ? (
-		<div className='sound-effects' tabIndex={ 0 } ref={ ref }>
+		<div
+			className='sound-effects'
+			tabIndex={ 0 }
+			ref={ el => {
+				focusRef.current = el;
+				dropRef(el)
+			} }
+		>
 			<span className="sound-effects__title">
-				<h4>Title</h4>
+				<h4>Effects</h4>
 				<IconButton iconName={ `Cross` } onClick={ onClose } />
 			</span>
 			<div className='sound-effects__list scrollable-y'>
-				{ effectsList.map(effect =>
+				{ renderedEffects.map((effect, index) =>
 					<EffectsListItem
 						key={ effect.id }
+						index={ index }
 						name={ effect.name }
 						onDelete={ () => onDelete(effect.id) }
 						onToggle={ () => onToggle(effect.id) }
+						onReorder={ handleReorder }
 					/>
 				) }
 			</div>

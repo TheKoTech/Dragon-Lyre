@@ -2,7 +2,7 @@
 	display: flex;
 	position: relative;
 	background: var(--clr-base-20);
-	padding: 5px 15px 10px 15px;
+	padding: 5px 8px 10px 15px;
 	flex-direction: column;
 	row-gap: 5px;
 	border-radius: 8px;
@@ -43,19 +43,20 @@
 .sound__params {
 	display: grid;
 	grid-template-areas:
-		"play-button volume"
-		"play-button interval";
-	grid-template-columns: auto 1fr;
+		"play-button volume mute"
+		"play-button interval interval-toggle";
+	grid-template-columns: 60px 100px auto;
 	gap: 4px 10px;
 	align-items: center;
+	justify-content: space-between;
 	height: 100%;
 }
 
-.sound__params>.slider {
+.sound__params>.slider:first-of-type {
 	grid-area: volume;
 }
 
-.sound__params>.double-slider {
+.sound__params>:is(.double-slider, .slider:last-of-type) {
 	grid-area: interval;
 }
 
@@ -64,8 +65,8 @@
 	position: relative;
 	display: block;
 	justify-self: center;
-	height: 54px;
-	width: 54px;
+	height: 60px;
+	width: 60px;
 	padding: 0;
 	margin: 0;
 	border-radius: 99px;
@@ -78,11 +79,11 @@
 	margin: 0;
 
 	background: var(--clr-base-25);
-	border: 3px solid var(--clr-border);
+	border: 5px solid var(--clr-base-35);
 	border-radius: 99px;
 }
 
-.sound__params .play-button svg {
+.sound__params .play-button svg:first-child {
 	position: absolute;
 	left: 50%;
 	top: 50%;
@@ -90,8 +91,28 @@
 	filter: invert() brightness(.8);
 }
 
+.sound__params .play-button.active svg:first-child {
+	translate: -50% -50%;
+}
+
+.sound__params .play-button__progress-bar {
+	position: absolute;
+	content: '';
+	inset: 0;
+	overflow: visible;
+}
+
+.sound__params .play-button__progress-bar circle {
+	stroke-width: 10px;
+	stroke: var(--clr-blue);
+	stroke-dashoffset:
+		calc(345.575 - 345.575 * var(--progress-bar-percentage, 1));
+	stroke-linecap: round;
+	transform: rotateZ(-90deg) translateX(-100%);
+}
+
 .sound__params>.play-button:hover {
-	background: var(--clr-base-30);
+	background: var(--clr-base-20);
 	cursor: pointer;
 }
 
@@ -99,10 +120,10 @@
 	border-color: var(--clr-blue);
 }
 
-.sound__params>.play-button.active svg{
-	translate: -50% -50%;
-}
-
 .sound__params>.play-button :hover {
 	cursor: pointer;
+}
+
+.sound__params .icon-button {
+	z-index: 1;
 }

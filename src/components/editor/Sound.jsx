@@ -32,25 +32,30 @@ import { Pause, Play } from '../../assets/icons';
  * @param {function(id: number, effectName: string)} Sound.onEffectDrop
  * @param {function(sourceId: number, destinationId: number)} Sound.onEditorSoundOver
  * @param {Object} Sound.effectHandlers
+ * @param {function(number, number)} Sound.effectHandlers.onDelete
+ * @param {function(number, number)} Sound.effectHandlers.onToggle
+ * @param {function(number, number)} Sound.effectHandlers.onReorder
  */
 function Sound({
-	               id,
-	               name,
-	               volume,
-	               minInterval,
-	               maxInterval,
-	               isPlaying,
-	               effectsList,
-	               onPlayButtonClick,
-	               onNameChange,
-	               onVolumeChange,
-	               onIntervalChange,
-	               onDuplicateButtonClick,
-	               onDeleteButtonClick,
-	               onEffectDrop,
-	               onEditorSoundOver,
-	               effectHandlers
-               }) {
+	id,
+	name,
+	volume,
+	minInterval,
+	maxInterval,
+	isPlaying,
+	effectsList,
+	onPlayButtonClick,
+	onNameChange,
+	onVolumeChange,
+	onIntervalChange,
+	onDuplicateButtonClick,
+	onDeleteButtonClick,
+	onEffectDrop,
+	onEditorSoundOver,
+	effectHandlers
+}) {
+
+	const intervalTypes = [`single`, `double`, `disabled`];
 
 
 	// ========================================
@@ -62,6 +67,11 @@ function Sound({
 	const [effectsShown, setEffectsShown] = useState(false);
 	/** Defines if another sound from Editor is over the current one, and the soundOver ID. */
 	const [soundsReorderData, setSoundsReorderData] = useState({ isOver: false, id: undefined });
+	const [isMuted, setIsMuted] = useState(false);
+	const [unmuteVolume, setUnmuteVolume] = useState(volume);
+	const [intervalType, setIntervalType] = useState(0);
+	const [cachedInterval, setCachedInterval] = useState([minInterval, maxInterval]);
+
 
 	// ========================================
 	// Hooks
@@ -101,23 +111,69 @@ function Sound({
 
 
 	// ========================================
+	// Handlers
+	// ========================================
+
+
+	const handleVolumeChange = (value) => {
+		setIsMuted(false)
+		setUnmuteVolume(value)
+		onVolumeChange(id, value)
+	}
+
+	const handleMute = () => {
+		onVolumeChange(id, isMuted ? unmuteVolume : 0)
+		setIsMuted(m => !m)
+	}
+
+	const handleIntervalType = () => {
+		setIntervalType(it => (it + 1) % intervalTypes.length)
+		const type = intervalTypes.at(intervalType + 1)
+
+		if (type === `single`) onIntervalChange(id, [0, cachedInterval[1]])
+		if (type === `double`) onIntervalChange(id, cachedInterval)
+		if (type === `disabled`) onIntervalChange(id, [0, 0])
+	}
+
+	const handleIntervalChange = (value) => {
+		if (intervalTypes[intervalType] === `single`) {
+			setCachedInterval(ci => [
+				ci[0] < value ? ci[0] : 0,
+				value
+			])
+			onIntervalChange(id, [0, value])
+		}
+
+		if (intervalTypes[intervalType] === `double`) {
+			setCachedInterval(value)
+			onIntervalChange(id, value)
+		}
+
+		if (intervalTypes[intervalType] === `disabled`) {
+			onIntervalChange(id, [0, 0])
+		}
+	}
+
+
+	// ========================================
 	// Render
 	// ========================================
 
+
 	return (
-		<div className="sound" ref={ (el) => {
-			dropSidebarRef(el);
-			dropEditorRef(el);
-		} } style={ { opacity: isDragging ? 0 : null } }>
-			<div className="sound__drag-area" ref={ dragRef }/>
+		<div className="sound"
+			ref={ (el) => { dropSidebarRef(el); dropEditorRef(el); } }
+			style={ { opacity: isDragging ? 0 : null } }
+		>
+			<div className="sound__drag-area" ref={ dragRef } />
 			<div className="sound__title">
 				<input
 					type="text"
 					value={ name }
 					onChange={ (e) => onNameChange(id, e.target.value) }
 				/>
-				<IconButton iconName={ 'Effects' } onClick={ () => setEffectsShown(true) }/>
-				<IconButton iconName={ 'Options' } onClick={ () => setPopupShown(true) }/>
+				<IconButton iconName={ 'Effects' } onClick={ () => setEffectsShown(true) } />
+				<IconButton iconName={ 'Options' } onClick={ () => setPopupShown(true) } />
 			</div>
 			<PopupMenu
 				show={ popupShown }
@@ -133,39 +189,65 @@ function Sound({
 				/>
 			</PopupMenu>
 			<div className="sound__params">
-				<button
-					className={ `play-button${ isPlaying ? ` active` : `` }` }
-					onClick={ () => onPlayButtonClick(id) }
-				>
-					{ isPlaying
-						? <Pause/>
-						: <Play/>
-					}
-				</button>
+				<PlayButton isPlaying={ isPlaying } onClick={ () => onPlayButtonClick(id) } />
 				<Slider
-					value={ volume }
+					value={ isMuted ? 0 : volume }
 					min={ 0.0 }
 					max={ 1.0 }
 					step={ 0.01 }
-					onInput={ (e) => onVolumeChange(id, e) }
+					onInput={ handleVolumeChange }
 				/>
-				<DoubleSlider
-					min={ 0 }
-					max={ 60 }
-					step={ 1 }
-					value={ [minInterval, maxInterval] }
-					onInput={ (e) => onIntervalChange(id, e) }
-				/>
+				{ intervalTypes[intervalType] === `single` || intervalTypes[intervalType] === `disabled`
+					?
+					<Slider
+						value={ intervalTypes[intervalType] !== `disabled` ? cachedInterval[1] : 0 }
+						min={ 0 }
+						max={ 60 }
+						step={ 1 }
+						onInput={ handleIntervalChange }
+						disabled={ intervalTypes[intervalType] === `disabled` }
+					/>
+					: null }
+				{ intervalTypes[intervalType] === `double`
+					?
+					<DoubleSlider
+						min={ 0 }
+						max={ 60 }
+						step={ 1 }
+						value={ cachedInterval }
+						onInput={ handleIntervalChange }
+					/>
+					: null }
+				<IconButton iconName={ isMuted ? `VolumeDisabled` : `Volume` } onClick={ handleMute } />
+				<IconButton iconName={ `Clock` } onClick={ handleIntervalType } />
 			</div>
 			<EffectsList
 				show={ effectsShown }
-				effectsList={ effectsList }
+				effects={ effectsList }
 				onClose={ () => setEffectsShown(false) }
 				onDelete={ (effectID) => effectHandlers.onDelete(id, effectID) }
 				onToggle={ (effectId) => effectHandlers.onToggle(id, effectId) }
+				onReorder={ (item)=> effectHandlers.onReorder(id, item)}
 			/>
 		</div>
 	);
+}
+
+function PlayButton({ isPlaying, onClick }) {
+	return (
+		<button
+			className={ `play-button${ isPlaying ? ` active` : `` }` }
+			onClick={ onClick }
+		>
+			{ isPlaying
+				? <Pause />
+				: <Play />
+			}
+			<svg className='play-button__progress-bar' viewBox='0 0 100 100' >
+				<circle r="55" cx="50" cy="50" fill="transparent" strokeDasharray="345.575" strokeDashoffset="0" />
+			</svg>
+		</button>
+	)
 }
 
 export default Sound;

@@ -19,7 +19,7 @@
 	border: none;
 }
 
-.toggle>.slider {
+.toggle>.toggle__slider {
 	position: absolute;
 	inset: 0;
 
@@ -29,7 +29,7 @@
 	cursor: pointer;
 }
 
-.toggle>.slider::before {
+.toggle>.toggle__slider::before {
 	content: '';
 	position: absolute;
 	inset: var(--slider-padding);
@@ -40,15 +40,15 @@
 	background: var(--clr-base-100);
 }
 
-.toggle input:checked+.slider {
+.toggle input:checked+.toggle__slider {
 	background: var(--clr-blue);
 }
 
-.toggle input:checked+.slider::before {
+.toggle input:checked+.toggle__slider::before {
 	transform: translateX(100%);
 }
 
-.toggle input:focus-visible+.slider {
+.toggle input:focus-visible+.toggle__slider {
 	outline: var(--focus-outline);
 	outline-offset: 1px;
 }
