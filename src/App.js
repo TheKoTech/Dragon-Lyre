@@ -7,7 +7,7 @@ import Editor from './components/editor/Editor';
 import ModalWindow from './components/common/ModalWindow';
 import SettingsWindow from './components/common/SettingsWindow';
 
-import { SoundNodesList } from './model/sound-nodes-list';
+import { SoundControl } from './model/sound-control';
 import { filesPaths } from './components/editor/constants';
 
 function App() {
@@ -16,7 +16,7 @@ function App() {
 	// State
 	// ========================================
 
-	const [soundsList,] = useState(new SoundNodesList());
+	const [sounds,] = useState(new SoundControl());
 	const settingsState = useState([]);
 	const [settings, setSettings] = settingsState;
 	const [settingsShown, setSettingsShown] = useState(false);
@@ -69,50 +69,50 @@ function App() {
 	 *     seconds) is passed as an argument.
 	 */
 	function handleSoundCreate(fileName, callback) {
-		soundsList.createSound(fileName, callback);
+		sounds.createSound(fileName, callback);
 	}
 
 	/**
 	 * @param {number} id Sound ID.
 	 */
 	function handleSoundStart(id) {
-		soundsList.startSound(id);
+		sounds.startSound(id);
 	}
 
 	/**
-	 * @param id Sound ID.
+	 * @param {number} id Sound ID.
 	 */
 	function handleSoundPause(id) {
-		soundsList.pauseSound(id);
+		sounds.pauseSound(id);
 	}
 
 	/**
 	 * @param {number} id Sound ID.
 	 */
 	function handleSoundStop(id) {
-		soundsList.stopSound(id);
+		sounds.stopSound(id);
 	}
 
 	/**
 	 * @param {number} id Sound ID.
 	 */
 	function handleSoundDuplicate(id) {
-		soundsList.duplicateSound(id);
+		sounds.duplicateSound(id);
 	}
 
 	/**
 	 * @param {number} id Sound ID.
 	 */
 	function handleSoundDelete(id) {
-		soundsList.deleteSound(id);
+		sounds.deleteSound(id);
 	}
 
 	/**
 	 * @param {number} id Sound ID.
 	 * @param {number} value New volume.
 	 */
-	function handleSoundGainChange(id, value) {
-		soundsList.changeGain(id, value);
+	function handleSoundVolumeChange(id, value) {
+		sounds.changeSoundVolume(id, value);
 	}
 
 	/**
@@ -120,7 +120,20 @@ function App() {
 	 * @param {number[]} value New interval array.
 	 */
 	function handleSoundIntervalChange(id, value) {
-		soundsList.changeInterval(id, value);
+		sounds.changeSoundInterval(id, value);
+	}
+
+	/**
+	 * @param {string} fileName The full name of the sound file without the path.
+	 */
+	function handleOnetimeSoundStart(fileName) {
+		sounds.startOnetimeSound(fileName);
+	}
+
+	/**
+	 */
+	function handleOnetimeSoundStop() {
+		sounds.stopOnetimeSound();
 	}
 
 	/**
@@ -128,7 +141,7 @@ function App() {
 	 * @param {string} effectName The name of the effect that is used when creating and displaying it.
 	 */
 	function handleEffectCreate(id, effectName) {
-		soundsList.createEffectInSound(id, effectName);
+		sounds.createEffectInSound(id, effectName);
 	}
 
 	/**
@@ -136,7 +149,7 @@ function App() {
 	 * @param {number} effectId Effect ID.
 	 */
 	function handleEffectDelete(id, effectId) {
-		soundsList.deleteEffectInSound(id, effectId);
+		sounds.deleteEffectInSound(id, effectId);
 	}
 
 	/**
@@ -144,14 +157,14 @@ function App() {
 	 * @param {number} effectId Effect ID.
 	 */
 	function handleEffectToggle(id, effectId) {
-		soundsList.toggleEffectInSound(id, effectId);
+		sounds.toggleEffectInSound(id, effectId);
 	}
 
 	/**
 	 * @param name Scene name.
 	 */
 	function handleSceneSave(name) {
-		const sceneJson = soundsList.getJsonFromSoundsList(name);
+		const sceneJson = sounds.getJsonFromSoundsList(name);
 		// Add a checkmark animation in then block.
 		window['fileAPI'].writeFile(filesPaths.SAVES_FOLDER, name + '.json', sceneJson).then();
 	}
@@ -184,8 +197,10 @@ function App() {
 					onStopSound={ handleSoundStop }
 					onDuplicateSound={ handleSoundDuplicate }
 					onDeleteSound={ handleSoundDelete }
-					onChangeSoundGain={ handleSoundGainChange }
+					onChangeSoundVolume={ handleSoundVolumeChange }
 					onChangeSoundInterval={ handleSoundIntervalChange }
+					onStartOnetimeSound = { handleOnetimeSoundStart }
+					onStopOnetimeSound = { handleOnetimeSoundStop }
 					onCreateEffect={ handleEffectCreate }
 					onDeleteEffect={ handleEffectDelete }
 					onToggleEffect={ handleEffectToggle }
