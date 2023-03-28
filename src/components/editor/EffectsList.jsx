@@ -22,9 +22,12 @@ export default function EffectsList({ effects = [], show, onClose, onToggle, onD
 		setRenderedEffects(effects)
 	}, [effects]);
 
+	/** Only call onReorder on drop */
 	const [, dropRef] = useDrop({
 		accept: ddTypes.SOUND_EFFECT,
-		drop: () => onReorder(renderedEffects)
+		drop: (item) => {
+			onReorder({ source: item.initialIndex, destination: item.currentIndex })
+		}
 	})
 
 	/** Used to autofocus on component render */

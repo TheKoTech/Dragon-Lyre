@@ -25,6 +25,7 @@ function Editor({
 	onCreateEffect,
 	onDeleteEffect,
 	onToggleEffect,
+	onReorderEffect,
 	onSceneSave,
 	onSettings
 }) {
@@ -281,7 +282,7 @@ function Editor({
 		},
 
 		/**
-		 * Called on EffectsListItem's toggle event
+		 * Called on EffectsListItem's disable\enable event
 		 * @param {number} soundId the effect's sound ID.
 		 * @param {number} effectId
 		 */
@@ -289,14 +290,8 @@ function Editor({
 			onToggleEffect(soundId, effectId);
 		},
 
-		/**
-		 * Called on reorder of the EffectsList
-		 * @param {number} soundId the id of the sound to reorder the effects in
-		 * @param {CardEffectParameters[]} newEffects new effects to render
-		 */
-		onReorder: (soundId, newEffects) => {
-			console.log(`reorder in ${soundId}!`, newEffects)
-		}
+		
+		onReorder: onReorderEffect
 
 	};
 

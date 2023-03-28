@@ -28,7 +28,7 @@ export default function EffectsListItem({ index, name, onReorder, onToggle, onDe
 
 			if (!ref.current) return
 
-			const dragIndex = item.index
+			const dragIndex = item.currentIndex
 			const hoverIndex = index
 
 			if (dragIndex === hoverIndex) return
@@ -57,13 +57,13 @@ export default function EffectsListItem({ index, name, onReorder, onToggle, onDe
 			// Generally it's better to avoid mutations,
 			// but it's good here for the sake of performance
 			// to avoid expensive index searches.
-			item.index = hoverIndex
+			item.currentIndex = hoverIndex
 		}
 	})
 
 	const [{ isDragging }, dragRef] = useDrag({
 		type: ddTypes.SOUND_EFFECT,
-		item: () => ({ index }),
+		item: () => ({ currentIndex: index, initialIndex: index }),
 		collect: monitor => ({ isDragging: monitor.isDragging() })
 	})
 

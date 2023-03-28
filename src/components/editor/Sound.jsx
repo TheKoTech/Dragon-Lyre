@@ -34,7 +34,7 @@ import { Pause, Play } from '../../assets/icons';
  * @param {Object} Sound.effectHandlers
  * @param {function(number, number)} Sound.effectHandlers.onDelete
  * @param {function(number, number)} Sound.effectHandlers.onToggle
- * @param {function(number, CardEffectParameters[])} Sound.effectHandlers.onReorder
+ * @param {function(number, number)} Sound.effectHandlers.onReorder
  */
 function Sound({
 	id,
@@ -227,7 +227,7 @@ function Sound({
 				onClose={ () => setEffectsShown(false) }
 				onDelete={ (effectID) => effectHandlers.onDelete(id, effectID) }
 				onToggle={ (effectId) => effectHandlers.onToggle(id, effectId) }
-				onReorder={ (effects)=> effectHandlers.onReorder(id, effects)}
+				onReorder={ (item)=> effectHandlers.onReorder(id, item)}
 			/>
 		</div>
 	);
