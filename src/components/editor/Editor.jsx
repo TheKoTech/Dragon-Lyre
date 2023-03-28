@@ -21,7 +21,7 @@ function Editor({
 	                onPauseSound,
 	                onDuplicateSound,
 	                onDeleteSound,
-	                onChangeSoundGain,
+	                onChangeSoundVolume,
 	                onChangeSoundInterval,
 	                onCreateEffect,
 	                onDeleteEffect,
@@ -65,7 +65,7 @@ function Editor({
 	const soundsState = useState([]);
 	const [sounds, setSounds] = soundsState;
 	const [sceneName, setSceneName] = useState('New Scene');
-	const [sidebarWidth, setSidebarWidth] = useState(270);
+	const [sidebarWidth,] = useState(270);
 
 	const [sidebarTab, setSidebarTab] = useState('sounds');
 	const [showSidebar, setShowSidebar] = useState(true);
@@ -148,7 +148,7 @@ function Editor({
 	 * @param {number} value New volume.
 	 */
 	function handleSoundVolumeChange(id, value) {
-		onChangeSoundGain(id, value);
+		onChangeSoundVolume(id, value);
 
 		setSounds(prevList =>
 			prevList.map(sound =>
