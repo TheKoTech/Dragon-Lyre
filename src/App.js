@@ -51,7 +51,6 @@ function App() {
 
 
 	/**
-	 * Triggered when the SettingsWindow queues a settings save.
 	 * @param {Object[]} newSettings New settings to save.
 	 */
 	function handleSettingsSave(newSettings) {
@@ -65,10 +64,12 @@ function App() {
 	}
 
 	/**
-	 * @param {string} fileName
+	 * @param {string} fileName The full name of the sound file without the path.
+	 * @param {function(number)} callback Function is called when `buffer` is ready. The duration of the sound (in
+	 *     seconds) is passed as an argument.
 	 */
-	function handleSoundCreate(fileName) {
-		soundsList.createSound(fileName);
+	function handleSoundCreate(fileName, callback) {
+		soundsList.createSound(fileName, callback);
 	}
 
 	/**

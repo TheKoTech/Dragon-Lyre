@@ -16,20 +16,20 @@ import { ddTypes, getNewId, soundDefaults } from './constants';
  * @param {Function} Scene.onSettings
  */
 function Editor({
-	onCreateSound,
-	onStartSound,
-	onPauseSound,
-	onDuplicateSound,
-	onDeleteSound,
-	onChangeSoundGain,
-	onChangeSoundInterval,
-	onCreateEffect,
-	onDeleteEffect,
-	onToggleEffect,
-	onReorderEffect,
-	onSceneSave,
-	onSettings
-}) {
+	                onCreateSound,
+	                onStartSound,
+	                onPauseSound,
+	                onDuplicateSound,
+	                onDeleteSound,
+	                onChangeSoundGain,
+	                onChangeSoundInterval,
+	                onCreateEffect,
+	                onDeleteEffect,
+	                onToggleEffect,
+	                onReorderEffect,
+	                onSceneSave,
+	                onSettings
+                }) {
 
 	// ========================================
 	// Types
@@ -87,7 +87,6 @@ function Editor({
 		})
 	}), [soundsList]);
 
-
 	function createSound(name, extension) {
 		const newSound = {
 			id: getNewId(soundsList),
@@ -99,9 +98,13 @@ function Editor({
 			effectsList: []
 		};
 
-		onCreateSound([name + '.' + extension]);
+		onCreateSound([name + '.' + extension], bufferReadyCallback);
 
 		setSoundsList(prevList => ([...prevList, newSound]));
+	}
+
+	function bufferReadyCallback(duration) {
+		console.log(`sound duration is ${ duration } seconds`);
 	}
 
 
@@ -265,7 +268,7 @@ function Editor({
 		onTabClick: (tab) => setSidebarTab(tab),
 		onToggleSidebar: () => setShowSidebar(ss => !ss),
 
-	}
+	};
 
 	/** An object to group all the sound effect handlers */
 	const effectHandlers = {
@@ -308,8 +311,8 @@ function Editor({
 	// ========================================
 
 	return (
-		<div className='editor'>
-			<SceneSidebar tab={ sidebarTab } width={ showSidebar ? sidebarWidth : 0 } />
+		<div className="editor">
+			<SceneSidebar tab={ sidebarTab } width={ showSidebar ? sidebarWidth : 0 }/>
 			<EditorTitlebar
 				{ ...titlebarHandlers }
 			/>
@@ -318,8 +321,8 @@ function Editor({
 				style={ { outline: isOver ? 'solid green 3px' : '' } } // placeholder
 			>
 				<input
-					className='editor-content__title'
-					type='text'
+					className="editor-content__title"
+					type="text"
 					value={ sceneName }
 					onChange={ (e) => handleSceneNameChange(e.target.value) }
 				/>
@@ -343,8 +346,8 @@ function Editor({
 						:
 						<>
 							<h2>Drag sounds here</h2>
-							<SoundLarge className='icon-sound-large' />
-							<ArrowDrag className='icon-arrow-dnd' />
+							<SoundLarge className="icon-sound-large"/>
+							<ArrowDrag className="icon-arrow-dnd"/>
 						</>
 					}
 				</div>

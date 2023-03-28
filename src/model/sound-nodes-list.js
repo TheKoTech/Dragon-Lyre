@@ -18,12 +18,17 @@ export class SoundNodesList {
 	/**
 	 * Creates a sound with all parameters and adds it to the {@link soundsList}.
 	 * @param {string} fileName The full name of the sound file without the path.
+	 * @param {function(number)} callback Function is called when `buffer` is ready. The duration of the sound (in
+	 *     seconds) is passed as an argument.
 	 */
-	createSound(fileName) {
+	createSound(fileName, callback = null) {
 		const newSound = new SoundNodes(getNewId(this.soundsList), fileName);
 
 		newSound.loadBuffer().then(() => {
 			this.soundsList.push(newSound);
+			if (typeof callback === 'function') {
+				callback(newSound.buffer.duration);
+			}
 			if (window.settings.find(setting => setting.name === 'autoplaySoundWhenAdded').value) {
 				this.startSound(newSound.id);
 			}
