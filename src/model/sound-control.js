@@ -1,0 +1,186 @@
+import LoopSound from './loop-sound';
+import OnetimeSound from './onetime-sound';
+
+import { getNewId } from '../components/editor/constants';
+
+export class SoundControl {
+
+	/** @type {LoopSound[]} */
+	#loopSounds = [];
+	/** @type {OnetimeSound} */
+	#onetimeSound = undefined;
+
+
+	// ========================================
+	// Sound Adding and Deleting
+	// ========================================
+
+
+	/**
+	 * Creates a sound with all parameters and adds it to the `loopSounds`.
+	 * @param {string} fileName The full name of the sound file without the path.
+	 * @param {function(number, number)} callback Function is called when `buffer` is ready. The sound ID and the
+	 *     duration of the sound (in seconds) are passed as arguments.
+	 */
+	createSound(fileName, callback = null) {
+		const newSound = new LoopSound(getNewId(this.#loopSounds), fileName);
+
+		newSound.loadBuffer().then(() => {
+			this.#loopSounds.push(newSound);
+			if (typeof callback === 'function') {
+				callback(newSound.getId(), newSound.getDuration());
+			}
+			if (window.settings.find(setting => setting.name === 'autoplaySoundWhenAdded').value) {
+				newSound.start();
+			}
+		});
+	}
+
+	duplicateSound(id) {
+		const sound = this.#getSoundById(id);
+		const newSound = sound.clone(getNewId(this.#loopSounds));
+
+		this.#loopSounds.push(newSound);
+	}
+
+	/**
+	 * Completely stops the sound, then removes it from the `loopSounds`.
+	 * @param {number} id Sound ID.
+	 */
+	deleteSound(id) {
+		this.stopSound(id);
+		const soundIndex = this.#loopSounds.findIndex(sound => sound.getId() === id);
+		this.#loopSounds.splice(soundIndex, 1);
+	}
+
+
+	// ========================================
+	// Sound Playback
+	// ========================================
+
+
+	/**
+	 * @param {number} id Sound ID.
+	 */
+	startSound(id) {
+		const sound = this.#getSoundById(id);
+		sound.start();
+	};
+
+	/**
+	 * @param {number} id Sound ID.
+	 */
+	pauseSound(id) {
+		const sound = this.#getSoundById(id);
+		sound.pause();
+	}
+
+	/**
+	 * @param {number} id Sound ID.
+	 */
+	stopSound(id) {
+		const sound = this.#getSoundById(id);
+		sound.stop();
+	};
+
+	/**
+	 * @param {number} id Sound ID.
+	 * @param {number} value New volume value (in the range from 0 to 1).
+	 */
+	changeSoundVolume(id, value) {
+		const sound = this.#getSoundById(id);
+		sound.changeVolume(value);
+	}
+
+	/**
+	 * @param {number} id Sound ID.
+	 * @param {number[]} value New minimum and maximum interval values (in seconds).
+	 */
+	changeSoundInterval(id, value) {
+		const sound = this.#getSoundById(id);
+		sound.changeInterval(value);
+	}
+
+	/**
+	 * @param {string} fileName
+	 */
+	startOnetimeSound(fileName) {
+		const onetimeSound = new OnetimeSound(fileName, this.#handleOnetimeSoundStop);
+
+		onetimeSound.loadBuffer().then(() => {
+			this.#onetimeSound = onetimeSound;
+			onetimeSound.start();
+		});
+	}
+
+	/**
+	 */
+	stopOnetimeSound() {
+		this.#onetimeSound.stop();
+	}
+
+	/**
+	 * Finds a sound by ID in the `loopSounds`.
+	 * @param {number} id Sound ID.
+	 * @returns {LoopSound}
+	 */
+	#getSoundById(id) {
+		return this.#loopSounds.find(sound => sound.getId() === id);
+	}
+
+	/**
+	 */
+	#handleOnetimeSoundStop() {
+		this.#onetimeSound = undefined;
+	}
+
+
+	// ========================================
+	// Effects
+	// ========================================
+
+	/**
+	 * @param {number} id Sound ID.
+	 * @param {string} effectName The name of the effect that is used when creating and displaying it.
+	 */
+	createEffectInSound(id, effectName) {
+		const sound = this.#getSoundById(id);
+		sound.addEffect(effectName);
+	}
+
+	/**
+	 * @param {number} id Sound ID.
+	 * @param {number} effectId Effect ID.
+	 */
+	deleteEffectInSound(id, effectId) {
+		const sound = this.#getSoundById(id);
+		sound.deleteEffect(effectId);
+	}
+
+	/**
+	 * @param {number} id Sound ID.
+	 * @param {number} effectId Effect ID.
+	 */
+	toggleEffectInSound(id, effectId) {
+		const sound = this.#getSoundById(id);
+		sound.toggleEffect(effectId);
+	}
+
+
+	// ========================================
+	// Sound Saving and Loading
+	// ========================================
+
+
+	/**
+	 * Converts scene data to json string.
+	 * @param {string} sceneName
+	 * @returns {string}
+	 */
+	getJsonFromSoundsList(sceneName) {
+		return JSON.stringify({
+			sceneName: sceneName,
+			sounds: this.#loopSounds.map(sound => sound.getData())
+		});
+	};
+}

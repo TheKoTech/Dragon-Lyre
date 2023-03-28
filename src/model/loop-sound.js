@@ -1,0 +1,409 @@
+import NodeEffect from './node-effect';
+import TimeoutTimer from './timeout-timer';
+
+import { filesPaths, soundDefaults, getNewId } from '../components/editor/constants';
+
+/**
+ * @class
+ * @public
+ * @constructor
+ */
+export default class LoopSound {
+
+	/** Sound ID. Must match the ID of the sound in {@link SoundCardParameters}.
+	 * @type {number} */
+	#id;
+
+	/** The full name of the sound file without the path.
+	 * @type {string} */
+	#fileName;
+
+	/** Sound volume (in the range from 0 to 1).
+	 * @type {number} */
+	#volume = soundDefaults.VOLUME;
+
+	/** A lower limit of interval range (in seconds).
+	 * @type {number} */
+	#minInterval = soundDefaults.MIN_INTERVAL;
+
+	/** An upper limit of interval range (in seconds).
+	 * @type {number} */
+	#maxInterval = soundDefaults.MAX_INTERVAL;
+
+	/** Indicates that the sound is in the playback stage.
+	 * @type {boolean} */
+	#isPlaying = false;
+
+	/** Indicates that the sound is in the playback pending stage.
+	 * @type {boolean} */
+	#isPending = false;
+
+	/** Indicates that the sound is paused stage (playback or playback pending).
+	 * @type {boolean} */
+	#isPaused = false;
+
+	/** The time of the {@link AudioContext} at which the sound started playing.
+	 * @type {number} */
+	#startTime = 0;
+
+	/** The time of the {@link AudioContext} at which the sound paused playing.
+	 * @type {number} */
+	#pauseTime = 0;
+
+	/** A short audio asset residing in memory, created from an audio file using the {@link AudioContext}.
+	 * @type {AudioBuffer|undefined} */
+	#buffer;
+
+	/** An audio source consisting of in-memory audio data, stored in an {@link AudioBuffer}. Connected to first effect
+	 * or `gain` if effects are undefined.
+	 * @type {AudioBufferSourceNode|undefined} */
+	#source;
+
+	/** The array of {@link NodeEffect}. Connected sequentially, the last is connected to the `gain`.
+	 * @type {NodeEffect[]} */
+	#effects = [];
+
+	/** An audio node that changes the volume. Connected to the {@link AudioContext}.
+	 * @type {GainNode|undefined} */
+	#gain;
+
+	/** A timer, which executes a function or specified piece of code once the timer expires.
+	 * @type {TimeoutTimer|undefined} */
+	#timeout;
+
+	/**
+	 * @param {number} id Sound ID. Must match the ID of the sound in {@link SoundCardParameters}.
+	 * @param {string} fileName The full name of the sound file without the path.
+	 */
+	constructor(id, fileName) {
+		this.#id = id;
+		this.#fileName = fileName;
+	}
+
+	/**
+	 * Creates a new object with a new ID, transfers parameters not related to playback state.
+	 * @param {number} id New sound ID.
+	 * @return {LoopSound}
+	 */
+	clone(id) {
+		const newSound = new LoopSound(id, this.#fileName);
+
+		newSound.#volume = this.#volume;
+		newSound.#minInterval = this.#minInterval;
+		newSound.#maxInterval = this.#maxInterval;
+		newSound.#effects = this.#effects.map((effect, i) => effect.clone(i));
+
+		return newSound;
+	}
+
+	/**
+	 * Asynchronously decode audio data contained in the sound file.
+	 * @return {Promise<void>}
+	 */
+	async loadBuffer() {
+		const response = await fetch(filesPaths.SOUNDS_FOLDER.substring(filesPaths.ROOT_FOLDER.length) + this.#fileName);
+		const arrayBuffer = await response.arrayBuffer();
+		this.#buffer = await window.audioContext.decodeAudioData(arrayBuffer);
+	}
+
+	/**
+	 * @return {number}
+	 */
+	getId() {
+		return this.#id;
+	}
+
+	/**
+	 * @return {number}
+	 */
+	getDuration() {
+		if (this.#buffer) {
+			return this.#buffer.duration;
+		}
+	}
+
+
+	// ========================================
+	// Playback
+	// ========================================
+
+
+	/**
+	 * Starts playback from the beginning if played for the first time.
+	 *
+	 * Continues playback if paused while playing.
+	 *
+	 * Starts playback from the beginning if finished playback pending.
+	 *
+	 * Continues pending playback if paused while pending playback.
+	 */
+	start() {
+		if (this.#isPending && this.#isPaused) {
+			this.#timeout.continue();
+		} else {
+			this.#createNewNodesAndConnectThem();
+			const offset = Math.max(this.#pauseTime - this.#startTime, 0);
+			this.#source.start(0, offset);
+			this.#isPlaying = true;
+			this.#isPending = false;
+			this.#startTime = window.audioContext.currentTime - offset;
+			this.#pauseTime = 0;
+		}
+
+		this.#isPaused = false;
+	};
+
+	/**
+	 * Pause playback or pending playback.
+	 */
+	pause() {
+		if (this.#isPlaying) {
+			this.#source.onended = null;
+			this.#gain.gain.value = 0;
+			this.#source.stop();
+			this.#pauseTime = window.audioContext.currentTime;
+		} else if (this.#isPending) {
+			this.#gain.gain.value = 0;
+			this.#timeout.pause();
+		}
+
+		this.#source?.disconnect();
+		this.#source = undefined;
+		this.#isPaused = true;
+	}
+
+	/**
+	 * Completely stops the sound. Removes all nodes and clears all parameters.
+	 */
+	stop() {
+		if (this.#isPlaying && !this.#isPaused) {
+			this.#source.onended = null;
+			this.#gain.gain.value = 0;
+			this.#source.stop();
+			this.#isPlaying = false;
+		}
+		if (this.#isPending) {
+			this.#timeout.stop();
+			this.#timeout = undefined;
+			this.#isPending = false;
+			this.#isPaused = false;
+		}
+
+		this.#source?.disconnect();
+		this.#source = undefined;
+		this.#effects.forEach(effect => {
+			effect.node?.disconnect();
+			effect.node = undefined;
+		});
+		this.#gain?.disconnect();
+		this.#gain = undefined;
+		this.#startTime = 0;
+		this.#pauseTime = 0;
+	};
+
+	/**
+	 * Changes volume parameter of the {@link GainNode}.
+	 * @param {number} value New volume value (in the range from 0 to 1).
+	 */
+	changeVolume(value) {
+		if (0 <= value <= 1) {
+			this.#volume = value;
+			if (this.#gain) {
+				this.#gain.gain.value = value;
+			}
+		}
+	}
+
+	/**
+	 * Changes the minimum and maximum interval parameters of the sound.
+	 * @param {number[]} value New minimum and maximum interval values (in seconds).
+	 */
+	changeInterval(value) {
+		this.#minInterval = value[0];
+		this.#maxInterval = value[1];
+	}
+
+	/**
+	 * Creates `source`, `gain` and nodes of `effects`.
+	 * Connects them to each other in this order: source -> effects -> gain -> destination.
+	 * Assigns them to the sound parameters.
+	 */
+	#createNewNodesAndConnectThem() {
+		if (!this.#gain) {
+			this.#gain = window.audioContext.createGain();
+			this.#gain.connect(window.audioContext.destination);
+		}
+		if (this.#effects.length !== 0) {
+			if (this.#effects.filter(effect => effect.node === undefined).length !== 0) {
+				this.#effects.forEach(effect => {
+					effect.node = NodeEffect.createEffectNode(effect.name, effect.options);
+				});
+
+				for (let i = 0; i < this.#effects.length - 1; i++) {
+					if (!this.#effects[i].isEnabled) continue;
+
+					const remainingEffects = this.#effects.slice(i + 1);
+					const nextEnabledEffect = remainingEffects.find(effect => effect.isEnabled);
+					if (nextEnabledEffect) {
+						this.#effects[i].node.connect(nextEnabledEffect.node);
+					}
+				}
+				const lastEnabledEffect = this.#effects.slice().reverse().find(effect => effect.isEnabled);
+				lastEnabledEffect.node.connect(this.#gain);
+			}
+		}
+
+		this.#gain.gain.value = this.#volume;
+		this.#source = window.audioContext.createBufferSource();
+		this.#source.buffer = this.#buffer;
+		this.#source.onended = () => {
+			this.#handleSoundEnd();
+		};
+		const firstEnabledEffect = this.#effects.find(effect => effect.isEnabled);
+		this.#source.connect(firstEnabledEffect?.node ?? this.#gain);
+	};
+
+	/**
+	 * Generates a random number in the given interval.
+	 * Starts a timer with this number, when the time expires, starts a sound.
+	 */
+	#handleSoundEnd() {
+		this.#isPlaying = false;
+		this.#isPending = true;
+		this.#startTime = 0;
+		this.#pauseTime = 0;
+
+		const randomInterval = Math.random() * (this.#maxInterval - this.#minInterval) + this.#minInterval;
+		this.#timeout = new TimeoutTimer(() => {
+			this.start(this.#id);
+			this.#timeout = undefined;
+		}, randomInterval * 1000);
+		this.#timeout.start();
+	}
+
+
+	// ========================================
+	// Effects
+	// ========================================
+
+
+	/**
+	 *
+	 * @param {string} name The name of the effect that is used when creating and displaying it.
+	 */
+	addEffect(name) {
+		this.#effects.push(new NodeEffect(getNewId(this.#effects), name));
+
+		if (this.#isPlaying || this.#isPending) {
+			const newEffect = this.#effects[this.#effects.length - 1];
+			const lastEffect = this.#effects[this.#effects.length - 2];
+			newEffect.node = NodeEffect.createEffectNode(newEffect.name);
+
+			if (lastEffect) {
+				lastEffect.node.disconnect();
+				lastEffect.node.connect(newEffect.node);
+			} else {
+				this.#source?.disconnect();
+				this.#source?.connect(newEffect.node);
+			}
+
+			newEffect.node.connect(this.#gain);
+		}
+	}
+
+	/**
+	 *
+	 * @param {number} id Effect ID.
+	 */
+	deleteEffect(id) {
+		const effectIndex = this.#effects.findIndex(effect => effect.id === id);
+
+		if (this.#isPlaying || this.#isPending) {
+			this.#cutEffectFromEffectsList(id);
+		}
+
+		this.#effects.splice(effectIndex, 1);
+	}
+
+	/**
+	 *
+	 * @param {number} id Effect ID.
+	 */
+	toggleEffect(id) {
+		const effect = this.#effects.find(effect => effect.id === id);
+
+		if (this.#isPlaying || this.#isPending) {
+			if (effect.isEnabled) {
+				this.#cutEffectFromEffectsList(id);
+			} else {
+				this.#insertEffectInEffectsList(id);
+			}
+		}
+
+		effect.isEnabled = !effect.isEnabled;
+	}
+
+	/**
+	 *
+	 * @param {number} id Effect ID.
+	 */
+	#cutEffectFromEffectsList(id) {
+		const nearbyNodes = this.#getNearbyNodes(id);
+
+		nearbyNodes.left?.disconnect();
+		nearbyNodes.center.disconnect();
+		nearbyNodes.left?.connect(nearbyNodes.right);
+	}
+
+	/**
+	 *
+	 * @param {number} id Effect ID.
+	 */
+	#insertEffectInEffectsList(id) {
+		const nearbyNodes = this.#getNearbyNodes(id);
+
+		nearbyNodes.left?.disconnect();
+		nearbyNodes.left?.connect(nearbyNodes.center);
+		nearbyNodes.center.connect(nearbyNodes.right);
+	}
+
+	/**
+	 *
+	 * @param {number} id Effect ID.
+	 * @return {{left: (AudioNode|AudioBufferSourceNode|undefined), center: (AudioNode), right: (AudioNode|GainNode)}}
+	 */
+	#getNearbyNodes(id) {
+		const effectIndex = this.#effects.findIndex(effect => effect.id === id);
+
+		const leftNode = this.#effects.slice(effectIndex - 1, effectIndex)[0]?.node ?? this.#source;
+		const effectNode = this.#effects.slice(effectIndex, effectIndex + 1)[0].node;
+		const rightNode = this.#effects.slice(effectIndex + 1, effectIndex + 2)[0]?.node ?? this.#gain;
+
+		return { left: leftNode, center: effectNode, right: rightNode };
+	}
+
+
+	// ========================================
+	// Saving
+	// ========================================
+
+
+	/**
+	 * Returns all sound parameters, effects and effect parameters.
+	 * @return {Object} File name, volume, interval, effects (id, name, state, options).
+	 */
+	getData() {
+		return {
+			fileName: this.#fileName,
+			volume: this.#volume,
+			minInterval: this.#minInterval,
+			maxInterval: this.#maxInterval,
+			effectsList: this.#effects.map(effect => ({
+				id: effect.id,
+				name: effect.name,
+				isEnabled: effect.isEnabled,
+				options: effect.options
+			}))
+		};
+	}
+}
