@@ -14,13 +14,16 @@ const windowConfig = {
 
 function createWindow() {
 	try {
-		const windowConfigJson = readFileSync('./public/data/window-config.json', { encoding: 'utf-8' });
+		const filePath = `${ app.getPath('appData') }\\Dragon Lyre\\window-config.json }`;
+		const windowConfigJson = readFileSync(filePath, { encoding: 'utf-8' });
 		Object.assign(windowConfig, JSON.parse(windowConfigJson));
 	} catch (error) {
 		if (error.code !== 'ENOENT') {
 			console.error(error);
 		}
 	}
+
+	console.log();
 
 	const win = new BrowserWindow({
 		minWidth: 600,
@@ -66,8 +69,13 @@ function createWindow() {
 }
 
 function rewriteWindowConfigFile() {
+	const fileFolder = `${ app.getPath('appData') }\\Dragon Lyre`;
+	if (!existsSync(fileFolder)) {
+		mkdirSync(fileFolder);
+	}
+	const filePath = `${ fileFolder }\\window-config.json`;
 	const configJson = JSON.stringify(windowConfig);
-	writeFileSync('./public/data/window-config.json', configJson, { encoding: 'utf-8' });
+	writeFileSync(filePath, configJson, { encoding: 'utf-8' });
 }
 
 function registerLocalShortcuts(win) {
