@@ -16,9 +16,7 @@ function App() {
 	// State
 	// ========================================
 
-	/** @type [SoundNodesList, Dispatch<SetStateAction<SoundNodesList>>] */
-	const soundsListState = useState(new SoundNodesList());
-	const [soundsList,] = soundsListState;
+	const [soundsList,] = useState(new SoundNodesList());
 	const settingsState = useState([]);
 	const [settings, setSettings] = settingsState;
 	const [settingsShown, setSettingsShown] = useState(false);
@@ -51,6 +49,20 @@ function App() {
 	// Handlers
 	// ========================================
 
+
+	/**
+	 * Triggered when the SettingsWindow queues a settings save.
+	 * @param {Object[]} newSettings New settings to save.
+	 */
+	function handleSettingsSave(newSettings) {
+		const newConfig = Object.fromEntries(newSettings.map(setting => [setting.name, setting.value]));
+		window.settings = newConfig;
+		setSettings(newSettings);
+
+		const configJson = JSON.stringify(newConfig);
+		// Add a checkmark animation in then block.
+		window['fileAPI'].writeFile(filesPaths.SETTINGS_FOLDER, 'settings.json', configJson).then();
+	}
 
 	/**
 	 * @param {string} fileName
@@ -144,28 +156,15 @@ function App() {
 	}
 
 	/**
-	 * Triggered when the SettingsWindow queues a settings save.
-	 * @param {Object[]} newSettings New settings to save.
-	 */
-	function handleSettingsSave(newSettings) {
-		window.settings = newSettings;
-		setSettings(newSettings);
-
-		const jsonString = JSON.stringify(newSettings);
-		// Add a checkmark animation in then block.
-		window['fileAPI'].writeFile(filesPaths.SETTINGS_FOLDER, 'settings.json', jsonString).then();
-	}
-
-	/**
-	 * Called on reorder of the EffectsList
-	 * @param {number} soundId the id of the sound to reorder the effects in
-	 * @param {object} reorderIndices new effects to render
-	 * @param {number} reorderIndices.source - the index of the item to move
-	 * @param {number} reorderIndices.destination - the index of where the item should be put
+	 * Called on a reorder of the {@link CardEffectParameters[]}.
+	 * @param {number} id Sound ID.
+	 * @param {object} reorderIndices
+	 * @param {number} reorderIndices.source The index of the item to move.
+	 * @param {number} reorderIndices.destination The index of where the item should be put.
 	 */
 	function handleReorder(id, reorderIndices) {
-		if (reorderIndices.source === reorderIndices.destination) return
-		console.log(`Sound #${ id } requested a reorder!`, reorderIndices)
+		if (reorderIndices.source === reorderIndices.destination) return;
+		console.log(`Sound #${ id } requested a reorder!`, reorderIndices);
 	}
 
 
@@ -176,7 +175,7 @@ function App() {
 
 	return (
 		<DndProvider backend={ HTML5Backend }>
-			<div className='App'>
+			<div className="App">
 				<Editor
 					onCreateSound={ handleSoundCreate }
 					onStartSound={ handleSoundStart }
@@ -205,7 +204,7 @@ function App() {
 					title={ `Settings` }>
 					<SettingsWindow
 						initialSettings={ settings }
-						onSaveQueued={ handleSettingsSave } />
+						onSaveQueued={ handleSettingsSave }/>
 				</ModalWindow>
 				: null
 			}
