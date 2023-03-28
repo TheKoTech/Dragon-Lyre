@@ -290,7 +290,7 @@ function Editor({
 			onToggleEffect(soundId, effectId);
 		},
 
-		
+
 		onReorder: onReorderEffect
 
 	};
@@ -314,14 +314,12 @@ function Editor({
 				style={ { outline: isOver ? 'solid green 3px' : '' } } // placeholder
 			>
 				<input
-					className='editor__content_title'
+					className='editor-content__title'
 					type='text'
 					value={ sceneName }
 					onChange={ (e) => handleSceneNameChange(e.target.value) }
 				/>
-				<div
-					className='editor__content_sounds-list'
-				>
+				<div className='editor-content__sounds-list'>
 					{ soundsList.map(sound =>
 						<Sound
 							key={ sound.id }
