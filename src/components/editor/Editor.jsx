@@ -103,8 +103,8 @@ function Editor({
 		setSoundsList(prevList => ([...prevList, newSound]));
 	}
 
-	function bufferReadyCallback(duration) {
-		console.log(`sound duration is ${ duration } seconds`);
+	function bufferReadyCallback(id, duration) {
+		console.log(`sound ${ id } duration is ${ duration } seconds`);
 	}
 
 
