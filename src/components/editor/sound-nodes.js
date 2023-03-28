@@ -83,16 +83,6 @@ export default class SoundNodes {
 	async loadBuffer() {
 		const response = await fetch(filesPaths.SOUNDS_FOLDER.substring(filesPaths.ROOT_FOLDER.length) + this.fileName);
 		const arrayBuffer = await response.arrayBuffer();
-
-		// const buffer = await window['fileAPI'].readFile(filesPaths.SOUNDS_FOLDER + this.fileName);
-		// const arrayBuffer2 = new ArrayBuffer(buffer.length * 2);
-		// const view = new Uint8Array(buffer);
-		// for (let i = 0, strLen = buffer.length; i < strLen; i++) {
-		// 	view[i] = buffer.charCodeAt(0);
-		// }
-		// const array = Uint8Array.from(buffer, x => x.charCodeAt(0));
-		// const arrayBuffer2 = array.buffer.slice(array.byteOffset, array.byteLength + array.byteOffset)
-
 		this.buffer = await window.audioContext.decodeAudioData(arrayBuffer);
 	}
 
