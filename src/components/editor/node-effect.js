@@ -1,3 +1,6 @@
+import { EchoNode } from '../effects/echo-node';
+import { DistortionNode } from '../effects/distortion-node';
+
 /**
  * @class
  * @public
@@ -47,4 +50,35 @@ export default class NodeEffect {
 
 		return newEffect;
 	}
+
+	/**
+	 * Creates an effect {@link AudioNode} with the given name.
+	 * @param {string} name The name of the effect that is used when creating and displaying it.
+	 * @param {Object} options Effect parameters.
+	 * @returns {AudioNode}
+	 */
+	static createEffectNode(name, options = {}) {
+		return window.audioContext[`create${ name }`](options);
+	};
+}
+
+
+AudioContext.prototype.createEcho = function () {
+	return EchoNodeFactory(this);
+};
+
+function EchoNodeFactory(audioContext) {
+	const gainNode = audioContext.createGain();
+	EchoNode.call(gainNode, audioContext);
+	return gainNode;
+}
+
+AudioContext.prototype.createDistortion = function () {
+	return DistortionNodeFactory(this);
+};
+
+function DistortionNodeFactory(audioContext) {
+	let waveShaperNode = audioContext.createWaveShaper();
+	DistortionNode.call(waveShaperNode, audioContext);
+	return waveShaperNode;
 }

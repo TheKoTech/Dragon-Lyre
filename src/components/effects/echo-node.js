@@ -28,13 +28,3 @@ export function EchoNode(audioContext, options) {
 		};
 	}
 }
-
-AudioContext.prototype.createEcho = function () {
-	return EchoNodeFactory(this);
-};
-
-function EchoNodeFactory(audioContext) {
-	const gainNode = audioContext.createGain();
-	EchoNode.call(gainNode, audioContext);
-	return gainNode;
-}

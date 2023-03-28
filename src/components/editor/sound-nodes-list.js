@@ -3,10 +3,6 @@ import NodeEffect from './node-effect';
 import TimeoutTimer from './timeout-timer';
 
 import { getNewId } from './constants';
-// eslint-disable-next-line no-unused-vars
-import { EchoNode } from '../effects/echo-node';
-// eslint-disable-next-line no-unused-vars
-import { DistortionNode } from '../effects/distortion-node';
 
 export class SoundNodesList {
 
@@ -192,7 +188,7 @@ export class SoundNodesList {
 		if (sound.effectsList.length !== 0) {
 			if (sound.effectsList.filter(effect => effect.node === undefined).length !== 0) {
 				sound.effectsList.forEach(effect => {
-					effect.node = this.#createEffectNode(effect.name, effect.options);
+					effect.node = NodeEffect.createEffectNode(effect.name, effect.options);
 				});
 
 				for (let i = 0; i < sound.effectsList.length - 1; i++) {
@@ -246,16 +242,6 @@ export class SoundNodesList {
 	// ========================================
 
 	/**
-	 * Creates an effect {@link AudioNode} with the given name.
-	 * @param {string} name The name of the effect that is used when creating and displaying it.
-	 * @param {Object} options Effect parameters.
-	 * @returns {AudioNode}
-	 */
-	#createEffectNode(name, options = {}) {
-		return window.audioContext[`create${ name }`](options);
-	};
-
-	/**
 	 *
 	 * @param {number} id Sound ID.
 	 * @param {string} effectName The name of the effect that is used when creating and displaying it.
@@ -268,7 +254,7 @@ export class SoundNodesList {
 		if (sound.isPlaying || sound.isPending) {
 			const newEffect = sound.effectsList[sound.effectsList.length - 1];
 			const lastEffect = sound.effectsList[sound.effectsList.length - 2];
-			newEffect.node = this.#createEffectNode(newEffect.name);
+			newEffect.node = NodeEffect.createEffectNode(newEffect.name);
 
 			if (lastEffect) {
 				lastEffect.node.disconnect();

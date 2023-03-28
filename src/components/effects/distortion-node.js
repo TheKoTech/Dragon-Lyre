@@ -34,13 +34,3 @@ export function DistortionNode(audioContext, options) {
 		};
 	};
 }
-
-AudioContext.prototype.createDistortion = function () {
-	return DistortionNodeFactory(this);
-};
-
-function DistortionNodeFactory(audioContext) {
-	let waveShaperNode = audioContext.createWaveShaper();
-	DistortionNode.call(waveShaperNode, audioContext);
-	return waveShaperNode;
-}
