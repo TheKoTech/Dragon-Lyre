@@ -15,19 +15,20 @@ import { ddTypes, getNewId, soundDefaults } from './constants';
  * @param {Function} Scene.onSettings
  */
 function Editor({
-	                onCreateSound,
-	                onStartSound,
-	                onPauseSound,
-	                onDuplicateSound,
-	                onDeleteSound,
-	                onChangeSoundGain,
-	                onChangeSoundInterval,
-	                onCreateEffect,
-	                onDeleteEffect,
-	                onToggleEffect,
-	                onSceneSave,
-	                onSettings
-                }) {
+	onCreateSound,
+	onStartSound,
+	onPauseSound,
+	onDuplicateSound,
+	onDeleteSound,
+	onChangeSoundGain,
+	onChangeSoundInterval,
+	onCreateEffect,
+	onDeleteEffect,
+	onToggleEffect,
+	onReorderEffect,
+	onSceneSave,
+	onSettings
+}) {
 
 	// ========================================
 	// Types
@@ -281,13 +282,17 @@ function Editor({
 		},
 
 		/**
-		 * Called on EffectsListItem's toggle event
+		 * Called on EffectsListItem's disable\enable event
 		 * @param {number} soundId the effect's sound ID.
 		 * @param {number} effectId
 		 */
 		onToggle: (soundId, effectId) => {
 			onToggleEffect(soundId, effectId);
-		}
+		},
+
+		
+		onReorder: onReorderEffect
+
 	};
 
 
@@ -298,7 +303,7 @@ function Editor({
 
 	return (
 		<div className='editor'>
-			<SceneSidebar/>
+			<SceneSidebar />
 			<EditorTitlebar
 				onSave={ handleSceneSaveButtonClick }
 				onSettings={ onSettings }

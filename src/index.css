@@ -38,7 +38,8 @@ body {
 	--clr-base-100: rgb(255 255 255);
 	--clr-text-normal: rgb(255 255 255);
 	--clr-red: rgb(255 69 69);
-	--clr-blue: rgb(21, 115, 255);
+	--clr-blue: rgb(21 115 255);
+	--clr-yellow: rgb(224 188 0);
 	--clr-border: rgb(255 255 255 / .1);
 	--clr-highlight: rgb(255 255 255 / .1);
 	--clr-highlight-2: rgb(255 255 255 / .2);

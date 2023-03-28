@@ -156,6 +156,17 @@ function App() {
 		window['fileAPI'].writeFile(filesPaths.SETTINGS_FOLDER, 'settings.json', jsonString).then();
 	}
 
+	/**
+	 * Called on reorder of the EffectsList
+	 * @param {number} soundId the id of the sound to reorder the effects in
+	 * @param {object} reorderIndices new effects to render
+	 * @param {number} reorderIndices.source - the index of the item to move
+	 * @param {number} reorderIndices.destination - the index of where the item should be put
+	 */
+	function handleReorder(id, reorderIndices) {
+		console.log(`Sound #${id} requested a reorder!`, reorderIndices)
+	}
+
 
 	// ========================================
 	// Render
@@ -177,6 +188,7 @@ function App() {
 					onCreateEffect={ handleEffectCreate }
 					onDeleteEffect={ handleEffectDelete }
 					onToggleEffect={ handleEffectToggle }
+					onReorderEffect={ handleReorder }
 					onSceneSave={ handleSceneSave }
 
 					onSettings={ () => setSettingsShown(true) }
@@ -192,7 +204,7 @@ function App() {
 					title={ `Settings` }>
 					<SettingsWindow
 						initialSettings={ settings }
-						onSaveQueued={ handleSettingsSave }/>
+						onSaveQueued={ handleSettingsSave } />
 				</ModalWindow>
 				: null
 			}

@@ -7,22 +7,22 @@ import './Slider.css'
  * @param {number} Slider.value
  * @param {function(number)} Slider.onInput
  */
-export default function Slider({ value, onInput, min = 0, max = 100, ...props }) {
+export default function Slider({ value, onInput, min = 0, max = 100, disabled = false, ...props }) {
 	return (
-		<div className='slider-container'>
+		<div className={ `slider${ disabled ? ` disabled` : `` }` }>
 			<span className='slider-track'>
 				<span className='slider-track-fill' style={ { right: `${ ((max - value) - min) / max * 100 }%` } }></span>
 			</span>
-				<input
-					className='slider'
-					type='range'
-					min={ min }
-					max={ max }
-					value={ value }
-					onChange={ (e) => onInput(+e.target.value) }
-					draggable={ false }
-					{ ...props }
-				/>
+			<input
+				type='range'
+				min={ min }
+				max={ max }
+				value={ value }
+				onChange={ (e) => onInput(+e.target.value) }
+				draggable={ false }
+				disabled={ disabled }
+				{ ...props }
+			/>
 			<div className='slider-handle-container'>
 				<span
 					className='slider-handle'
