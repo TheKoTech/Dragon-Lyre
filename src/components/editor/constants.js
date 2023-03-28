@@ -1,3 +1,5 @@
+import LoopSound from '../../model/loop-sound';
+
 export const soundDefaults = {
 	VOLUME: 1,
 	MIN_INTERVAL: 0,
@@ -27,10 +29,15 @@ export const filesPaths = {
 }
 
 /**
- *
- * @param {{id: number}[]} list
+ * @param {{id: number}[]|{getId: function}[]} list
  * @return {number}
  */
 export function getNewId(list) {
-	return Math.max(...list.map(element => element.id), -1) + 1;
+	if (list.length === 0) {
+		return 0;
+	}
+	if (list[0].constructor === LoopSound) {
+		return Math.max(...list.map(element => element.getId())) + 1;
+	}
+	return Math.max(...list.map(element => element.id)) + 1;
 }
