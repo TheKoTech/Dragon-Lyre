@@ -164,7 +164,8 @@ function App() {
 	 * @param {number} reorderIndices.destination - the index of where the item should be put
 	 */
 	function handleReorder(id, reorderIndices) {
-		console.log(`Sound #${id} requested a reorder!`, reorderIndices)
+		if (reorderIndices.source === reorderIndices.destination) return
+		console.log(`Sound #${ id } requested a reorder!`, reorderIndices)
 	}
 
 
