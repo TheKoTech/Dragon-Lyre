@@ -64,12 +64,14 @@
 
 .editor-content__sounds-list {
 	flex-grow: 1;
-	
+
 	display: flex;
 	flex-wrap: wrap;
 	align-content: flex-start;
-	
+	position: relative;
+
 	width: 100%;
+	max-width: 100%;
 	min-height: 100%;
 
 	gap: 12px 10px;
@@ -78,8 +80,36 @@
 	margin-bottom: 420px;
 }
 
-.editor-content__sounds-list:empty {
+.editor-content__sounds-list.empty {
 	background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='20' ry='20' stroke='%234A4A4A' stroke-width='8' stroke-dasharray='20%2c 10' stroke-dashoffset='10' stroke-linecap='butt'/%3e%3c/svg%3e");
 	border-radius: 20px;
 	margin-bottom: 120px;
+	align-content: center;
+	justify-content: center;
+	flex-direction: column;
+	gap: 14px
+}
+
+.editor-content__sounds-list.empty h2 {
+	width: auto;
+	text-align: center;
+	color: var(--clr-base-40);
+	font-weight: 600;
+	user-select: none;
+}
+
+.editor-content__sounds-list.empty .icon-sound-large {
+	align-self: center;
+}
+
+@media only screen and (max-width: 750px) {
+	.editor-content__sounds-list.empty .icon-arrow-dnd {
+		display: none;
+	}
+}
+
+.editor-content__sounds-list.empty .icon-arrow-dnd {
+	position: absolute;
+	left: 0;
+	transform: translateX(-50%);
 }

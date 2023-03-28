@@ -6,6 +6,7 @@ import Sound from './Sound';
 import SceneSidebar from './Sidebar';
 import EditorContent from './EditorContent';
 import EditorTitlebar from './EditorTitlebar';
+import { SoundLarge, ArrowDrag } from '../../assets/icons';
 
 import { ddTypes, getNewId, soundDefaults } from './constants';
 
@@ -319,22 +320,30 @@ function Editor({
 					value={ sceneName }
 					onChange={ (e) => handleSceneNameChange(e.target.value) }
 				/>
-				<div className='editor-content__sounds-list'>
-					{ soundsList.map(sound =>
-						<Sound
-							key={ sound.id }
-							{ ...sound }
-							onNameChange={ handleSoundNameChange }
-							onPlayButtonClick={ handlePlayButtonClick }
-							onVolumeChange={ handleSoundVolumeChange }
-							onIntervalChange={ handleSoundIntervalChange }
-							onDuplicateButtonClick={ handleDuplicateButtonClick }
-							onDeleteButtonClick={ handleDeleteButtonClick }
-							onEffectDrop={ handleEffectDrop }
-							onEditorSoundOver={ handleEditorSoundOver }
-							effectHandlers={ effectHandlers }
-						/>
-					) }
+				<div className={ `editor-content__sounds-list${ soundsList.length === 0 ? ` empty` : `` }` }>
+					{ soundsList.length !== 0
+						? soundsList.map(sound =>
+							<Sound
+								key={ sound.id }
+								{ ...sound }
+								onNameChange={ handleSoundNameChange }
+								onPlayButtonClick={ handlePlayButtonClick }
+								onVolumeChange={ handleSoundVolumeChange }
+								onIntervalChange={ handleSoundIntervalChange }
+								onDuplicateButtonClick={ handleDuplicateButtonClick }
+								onDeleteButtonClick={ handleDeleteButtonClick }
+								onEffectDrop={ handleEffectDrop }
+								onEditorSoundOver={ handleEditorSoundOver }
+								effectHandlers={ effectHandlers }
+							/>
+						)
+						:
+						<>
+							<h2>Drag sounds here</h2>
+							<SoundLarge className='icon-sound-large' />
+							<ArrowDrag className='icon-arrow-dnd' />
+						</>
+					}
 				</div>
 			</EditorContent>
 		</div>
