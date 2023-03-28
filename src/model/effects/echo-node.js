@@ -16,15 +16,4 @@ export function EchoNode(audioContext, options) {
 	this.connect(this.delayNode);
 	this.delayNode.connect(this.gainNode).connect(this.filterNode).connect(this.delayNode);
 	this.filterNode.connect(this);
-
-	this.getSaveData = () => {
-		return {
-			name: this.name,
-			options: {
-				delayTime: this.delayNode.delayTime.value,
-				gain: this.gainNode.gain.value,
-				frequency: this.filterNode.frequency.value
-			}
-		};
-	}
 }

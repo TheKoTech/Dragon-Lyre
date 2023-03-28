@@ -24,13 +24,4 @@ export function DistortionNode(audioContext, options) {
 	};
 
 	this.setDistortionCurve(options.k ?? effectDefaults.DISTORTION_K);
-
-	this.getSaveData = () => {
-		return {
-			name: this.name,
-			options: {
-				k: this.k
-			}
-		};
-	};
 }
