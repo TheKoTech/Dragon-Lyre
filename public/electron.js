@@ -14,7 +14,7 @@ const windowConfig = {
 
 function createWindow() {
 	try {
-		const filePath = `${ app.getPath('appData') }\\Dragon Lyre\\window-config.json }`;
+		const filePath = `${ app.getPath('appData') }\\Dragon Lyre\\window-config.json`;
 		const windowConfigJson = readFileSync(filePath, { encoding: 'utf-8' });
 		Object.assign(windowConfig, JSON.parse(windowConfigJson));
 	} catch (error) {
