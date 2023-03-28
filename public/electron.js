@@ -165,13 +165,11 @@ ipcMain.handle('app:maximize', () => {
 	const win = BrowserWindow.getFocusedWindow();
 	if (win.isMaximized()) {
 		win.unmaximize();
-		windowConfig.isMaximized = false;
-		rewriteWindowConfigFile();
 	} else {
 		win.maximize();
-		windowConfig.isMaximized = true;
-		rewriteWindowConfigFile();
 	}
+	windowConfig.isMaximized = win.isMaximized();
+	rewriteWindowConfigFile();
 });
 
 ipcMain.handle('app:close', () => {
