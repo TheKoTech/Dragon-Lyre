@@ -32,7 +32,8 @@ export default function EffectsList({ effects = [], show, onClose, onToggle, onD
 		}
 	});
 
-	/** Used to autofocus on component render */
+	/** Used to autofocus on component render
+	 * @type {{current: HTMLDivElement | null}} */
 	const focusRef = useRef();
 	useEffect(() => {
 		focusRef.current && focusRef.current.focus();
