@@ -1,5 +1,11 @@
 .icon-button {
+	cursor: pointer;
+}
+
+.icon-button__content {
 	display: flex;
+	height: 24px;
+	min-width: 24px;
 	padding: 4px;
 	gap: 7px;
 	border-radius: 5px;
@@ -8,16 +14,17 @@
 	align-items: center;
 	-webkit-app-region: no-drag;
 	cursor: pointer;
+	box-sizing: border-box;
 }
 
-.icon-button label {
+.icon-button__content label {
 	padding-top: 1px;
 }
 
-.icon-button:not(.active):hover {
+.icon-button:hover .icon-button__content {
 	background-color: var(--clr-highlight);
 }
 
-.icon-button.active {
+.icon-button.active .icon-button__content {
 	background-color: var(--clr-highlight);
 }

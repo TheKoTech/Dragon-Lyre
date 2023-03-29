@@ -40,33 +40,33 @@ export const Tooltip = (
 
 		if (tooltipDirection === `top`) {
 			return {
-				top: offset.top - shift,
-				left: offset.left + containerRect.width / 2
+				top: - shift,
+				left: containerRect.width / 2
 			}
 		}
 
 		if (tooltipDirection === `right`) {
 			return {
-				top: offset.top + containerRect.height / 2,
-				left: offset.left + containerRect.width + shift
+				top: containerRect.height / 2,
+				left: containerRect.width + shift
 			}
 		}
 
 		if (tooltipDirection === `bottom`) {
 			return {
-				top: offset.top + containerRect.height + shift,
-				left: offset.left + containerRect.width / 2,
+				top: containerRect.height + shift,
+				left: containerRect.width / 2,
 			}
 		}
 
 		if (tooltipDirection === `left`) {
 			return {
-				top: offset.top + containerRect.height / 2,
-				left: offset.left - shift
+				top: containerRect.height / 2,
+				left: - shift
 			}
 		}
 
-	// eslint-disable-next-line react-hooks/exhaustive-deps
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [tooltipDirection, containerRef.current])
 
 	return (
@@ -76,11 +76,17 @@ export const Tooltip = (
 			onMouseEnter={ () => setMouseOver(true) }
 			onMouseLeave={ () => setMouseOver(false) }
 		>
-			{ children }
 			{ (showTooltip && tooltip) || show
-				? <div ref={ tooltipRef } className={ `tooltip ${ tooltipDirection }` } style={ tooltipPosition }>{ tooltip }</div>
+				?
+				<div ref={ tooltipRef } className={ `tooltip ${ tooltipDirection }` }>
+					<div className={ `tooltip__content ${ tooltipDirection }` } style={ tooltipPosition } >
+						{ tooltip }
+					</div>
+				</div>
 				: null
 			}
+			{ children }
+
 		</div>
 	)
 }

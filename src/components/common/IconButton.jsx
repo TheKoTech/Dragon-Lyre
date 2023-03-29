@@ -23,8 +23,10 @@ function IconButton({ iconName, label, active, tooltip, tooltipDirection, onClic
 			onClick={ onClick }
 			className={ `icon-button${ active ? ` active` : `` }` }
 		>
-			{ <Icon /> }
-			{ label ? <label>{ label }</label> : '' }
+			<div className="icon-button__content">
+				{ <Icon /> }
+				{ label ? <label>{ label }</label> : '' }
+			</div>
 		</Tooltip>
 	);
 }
