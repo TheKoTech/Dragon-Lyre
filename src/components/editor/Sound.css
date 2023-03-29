@@ -44,20 +44,29 @@
 	display: grid;
 	grid-template-areas:
 		"play-button volume mute"
-		"play-button interval interval-toggle";
+		"play-button interval loop";
 	grid-template-columns: 60px 100px auto;
+	grid-template-rows: 1fr auto auto;
 	gap: 4px 10px;
 	align-items: center;
 	justify-content: space-between;
 	height: 100%;
 }
 
-.sound__params>.slider:first-of-type {
+.sound__params>.slider:nth-child(2) {
 	grid-area: volume;
 }
 
-.sound__params>:is(.double-slider, .slider:last-of-type) {
+.sound__params>:is(.double-slider, .slider:nth-child(3)) {
 	grid-area: interval;
+}
+
+.sound__params>.icon-button:nth-child(4) {
+	grid-area: mute;
+}
+
+.sound__params>.icon-button:last-of-type {
+	grid-area: loop;
 }
 
 .sound__params>.play-button {

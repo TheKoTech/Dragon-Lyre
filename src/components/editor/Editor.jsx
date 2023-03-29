@@ -306,7 +306,6 @@ function Editor({
 	// ========================================
 	// Render
 	// ========================================
-	console.log(showSidebar)
 
 	return (
 		<div className='editor'>

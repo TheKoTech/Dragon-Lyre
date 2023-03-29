@@ -1,17 +1,31 @@
 import React from 'react';
 import * as Icons from '../../assets/icons';
 import './IconButton.css';
+import { Tooltip } from './Tooltip';
 
-function IconButton({ iconName, label, active, onClick }) {
+/**
+ * 
+ * @param {object} IconButton
+ * @param {string} IconButton.iconName - name of the icon from the icons.js file
+ * @param {string} IconButton.label - visible label for the icon
+ * @param {string} IconButton.tooltip - the text of the tooltip
+ * @param {string} IconButton.tooltipDirection - one of: `top`, `right`, `bottom`, `left`
+ * @param {function():void} IconButton.onClick
+ * @param {bool} IconButton.active
+ * @returns 
+ */
+function IconButton({ iconName, label, active, tooltip, tooltipDirection, onClick }) {
 	const Icon = Icons[iconName];
 	return (
-		<button
-			onClick={ (e) => onClick(e) }
+		<Tooltip
+			tooltip={ tooltip }
+			tooltipDirection={ tooltipDirection }
+			onClick={ onClick }
 			className={ `icon-button${ active ? ` active` : `` }` }
 		>
 			{ <Icon /> }
 			{ label ? <label>{ label }</label> : '' }
-		</button>
+		</Tooltip>
 	);
 }
 

@@ -1,5 +1,6 @@
-import React from 'react'
+import React, { useState } from 'react'
 import './Slider.css'
+import { Tooltip } from './Tooltip'
 
 /**
  * A slider control
@@ -8,8 +9,15 @@ import './Slider.css'
  * @param {function(number)} Slider.onInput
  */
 export default function Slider({ value, onInput, min = 0, max = 100, disabled = false, ...props }) {
+
+	const [mouseOver, setMouseOver] = useState(false);
+
 	return (
-		<div className={ `slider${ disabled ? ` disabled` : `` }` }>
+		<div
+			className={ `slider${ disabled ? ` disabled` : `` }` }
+			onMouseEnter={ () => setMouseOver(true) }
+			onMouseLeave={ () => setMouseOver(false) }
+		>
 			<span className='slider-track'>
 				<span className='slider-track-fill' style={ { right: `${ ((max - value) - min) / max * 100 }%` } }></span>
 			</span>
@@ -24,7 +32,10 @@ export default function Slider({ value, onInput, min = 0, max = 100, disabled = 
 				{ ...props }
 			/>
 			<div className='slider-handle-container'>
-				<span
+				<Tooltip
+					tooltip={ `${ value }` }
+					tooltipDirection={ `top` }
+					show={ mouseOver }
 					className='slider-handle'
 					style={ { left: `${ (value - min) / max * 100 }%` } }
 				/>
