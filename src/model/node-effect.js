@@ -33,8 +33,8 @@ export default class NodeEffect {
 	 * @param {string} name The name of the effect that is used when creating and displaying it.
 	 */
 	constructor(id, name) {
-		this.id = id;
-		this.name = name;
+		Object.defineProperty(this, 'id', { value: id });
+		Object.defineProperty(this, 'name', { value: name });
 	}
 
 	/**
@@ -53,13 +53,35 @@ export default class NodeEffect {
 
 	/**
 	 * Creates an effect {@link AudioNode} with the given name.
-	 * @param {string} name The name of the effect that is used when creating and displaying it.
-	 * @param {Object} options Effect parameters.
 	 * @returns {AudioNode}
 	 */
-	static createEffectNode(name, options = {}) {
-		return window.audioContext[`create${ name }`](options);
+	createEffectNode() {
+		const node = window.audioContext[`create${ this.name }`](this.options);
+		Object.defineProperty(this, 'node', { value: node });
 	};
+
+	/**
+	 * Delete the effect {@link AudioNode}.
+	 */
+	deleteEffectNode() {
+		if (this.node) {
+			this.node.disconnect();
+			Object.defineProperty(this, 'node', { value: undefined });
+		}
+	}
+
+	/**
+	 * Returns all effect parameters.
+	 * @return {Object} ID, name, state, options.
+	 */
+	getData() {
+		return {
+			id: this.id,
+			name: this.name,
+			isEnabled: this.isEnabled,
+			options: this.options
+		}
+	}
 }
 
 
