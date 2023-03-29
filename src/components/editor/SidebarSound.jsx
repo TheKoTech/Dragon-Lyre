@@ -15,7 +15,13 @@ function Tag({ label, color }) {
 /**
  * This is the SceneSidebar's list item the user can drag onto the scene.
  */
-function SidebarSound({ name, extension, tags }) {
+function SidebarSound({
+	                      name,
+	                      extension,
+	                      tags,
+	                      onStartSound,
+	                      onStopSound
+                      }) {
 
 	const [isPlaying, setIsPlaying] = useState(false);
 
@@ -32,12 +38,12 @@ function SidebarSound({ name, extension, tags }) {
 
 	const handlePlay = () => {
 		if (isPlaying) {
-			console.log(`Pause`);
+			onStopSound();
 		} else {
-			console.log(`Play`);
+			onStartSound(`${name}.${extension}`);
 		}
 		setIsPlaying(ip => !ip);
-	}
+	};
 
 	return (
 		<div

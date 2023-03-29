@@ -15,17 +15,11 @@ export default class OnetimeSound {
 	 * @type {AudioBufferSourceNode|undefined} */
 	#source;
 
-	/** The event is raised when the sound stops.
-	 * @type {function} */
-	#onStop;
-
 	/**
 	 * @param {string} fileName The full name of the sound file without the path.
-	 * @param {function} onStop The event is raised when the sound stops
 	 */
-	constructor(fileName, onStop) {
+	constructor(fileName) {
 		this.#fileName = fileName;
-		this.#onStop = onStop;
 	}
 
 	/**
@@ -67,7 +61,6 @@ export default class OnetimeSound {
 			this.#source.disconnect();
 			this.#source = undefined;
 		}
-		this.#onStop();
 	}
 
 	/**
