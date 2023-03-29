@@ -40,13 +40,13 @@ export default function ModalWindow({ onClose, width, title, children }) {
 
 	return (
 		<div className="modal">
-			<div className="modal__overlay"/>
+			<div className="modal__overlay" />
 			<div
 				className="modal__content"
 				ref={ wrapperRef }
 				style={ { width: width ? width : 1400 } }
 			>
-				<IconButton onClick={ onClose } iconName="Cross"/>
+				<IconButton onClick={ onClose } iconName="Cross" />
 				<h1>{ title }</h1>
 				{ children }
 			</div>

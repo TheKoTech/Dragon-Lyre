@@ -1,0 +1,78 @@
+@keyframes tooltip-appear {
+	from {
+		transform:  var(--tooltip-transform) scale(50%);
+	}
+	to {
+		transform: var(--tooltip-transform) scale(100%) ;
+	}
+}
+
+.tooltip {
+	position: absolute;
+}
+
+.tooltip__content {
+	position: relative;
+	width: max-content;
+	max-width: 200px;
+
+	padding: 5px 8px;
+	background: var(--tooltip-background-clr);
+	border-radius: 4px;
+
+	transform-origin: center;
+	transform: var(--tooltip-transform);
+	animation: tooltip-appear 130ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+	
+	pointer-events: none;
+	user-select: none;
+	z-index: 20000;
+}
+
+.tooltip__content::before {
+	content: '';
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	height: 0;
+	width: 0;
+	transform: translateX(-50%) translateY(-50%) rotate(45deg);
+
+	border: solid var(--tooltip-background-clr);
+	
+	pointer-events: none;
+	border-width: var(--tooltip-arrow-size);
+	z-index: -1;
+}
+
+.tooltip__content.top {
+	--tooltip-transform: translateX(-50%) translateY(-100%);
+}
+
+.tooltip__content.top::before {
+	top: 100%;
+}
+
+.tooltip__content.right {
+	--tooltip-transform: translateY(-50%);
+}
+
+.tooltip__content.right::before {
+	left: 0;
+}
+
+.tooltip__content.bottom {
+	--tooltip-transform: translateX(-50%);
+}
+
+.tooltip__content.bottom::before {
+	top: 0;
+}
+
+.tooltip__content.left {
+	--tooltip-transform: translateY(-50%) translateX(-100%);
+}
+
+.tooltip__content.left::before {
+	left: 100%;
+}

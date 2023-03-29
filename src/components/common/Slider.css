@@ -111,6 +111,7 @@
 	height: var(--handle-diam);
 	background: var(--clr-base-60);
 	border-radius: 100px;
+	z-index: 1;
 }
 
 .range-slider.double-slider .range-slider__thumb {

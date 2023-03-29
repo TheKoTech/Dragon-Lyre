@@ -220,8 +220,16 @@ function Sound({
 						onInput={ handleIntervalChange }
 					/>
 					: null }
-				<IconButton iconName={ isMuted ? `VolumeDisabled` : `Volume` } onClick={ handleMute } />
-				<IconButton iconName={ intervalTypes[intervalType] !== `disabled` ? `Clock` : `ClockDisabled` } onClick={ handleIntervalType } />
+				<IconButton
+					iconName={ isMuted ? `VolumeDisabled` : `Volume` }
+					tooltip={ isMuted ? `Unmute` : `Mute` }
+					onClick={ handleMute }
+				/>
+				<IconButton
+					iconName={ intervalTypes[intervalType] !== `disabled` ? `Clock` : `ClockDisabled` }
+					tooltip={ `Change to ${intervalTypes.at(intervalType)}` }
+					onClick={ handleIntervalType }
+				/>
 			</div>
 			<EffectsList
 				show={ effectsShown }
