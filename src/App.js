@@ -170,15 +170,13 @@ function App() {
 	}
 
 	/**
-	 * Called on a reorder of the {@link CardEffectParameters[]}.
+	 * Called after the reordering of {@link CardEffectParameters[]} is complete.
 	 * @param {number} id Sound ID.
-	 * @param {object} reorderIndices
-	 * @param {number} reorderIndices.source The index of the item to move.
-	 * @param {number} reorderIndices.destination The index of where the item should be put.
+	 * @param {number} source The index of the effect to be moved.
+	 * @param {number} destination The index of where the effect should be put.
 	 */
-	function handleReorder(id, reorderIndices) {
-		if (reorderIndices.source === reorderIndices.destination) return;
-		console.log(`Sound #${ id } requested a reorder!`, reorderIndices);
+	function handleReorder(id, {source, destination}) {
+		sounds.moveEffectInSound(id, source, destination);
 	}
 
 
