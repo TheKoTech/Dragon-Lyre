@@ -43,6 +43,9 @@ function Editor({
 	 * @property {number} id Sound ID. Must match the ID of the sound in {@link LoopSound}.
 	 * @property {string} name Sound display name.
 	 * @property {number} volume Sound volume (in the range from 0 to 1).
+	 * @property {number} duration duration in ms
+	 * @property {number} unpauseTime last point of time when the time was unpaused
+	 * @property {number} unpauseProgress a fraction between 0 and 1 that indicates where the sound is rn
 	 * @property {number} minInterval Lower limit of interval range (in seconds).
 	 * @property {number} maxInterval Upper limit of interval range (in seconds).
 	 * @property {boolean} isPlaying Indicates that the sound is in the playback stage.
@@ -103,8 +106,15 @@ function Editor({
 		setSounds(prevList => ([...prevList, newSound]));
 	}
 
-	function bufferReadyCallback(id, duration) {
-		console.log(`sound ${ id } duration is ${ duration } seconds`);
+	function bufferReadyCallback(soundId, duration) {
+		console.log(`buffer`)
+		setSounds(s => {
+			const sound = s.find(sound => sound.id === soundId)
+			sound.duration = Math.round(duration * 1000)
+			sound.unpauseTime = Date.now()
+			sound.unpauseProgress = 0
+			return [...s]
+		})
 	}
 
 
@@ -135,10 +145,20 @@ function Editor({
 		sound.isPlaying ? onPauseSound(id) : onStartSound(id);
 
 		setSounds(prevList =>
-			prevList.map(sound =>
-				sound.id === id
-					? { ...sound, isPlaying: !sound.isPlaying }
+			prevList.map(sound => {
+				const r = sound.id === id
+					? {
+						...sound,
+						isPlaying: !sound.isPlaying,
+						unpauseProgress: sound.isPlaying
+							? (Date.now() - sound.unpauseTime) / sound.duration + sound.unpauseProgress
+							: sound.unpauseProgress,
+						unpauseTime: Date.now(),
+					}
 					: sound
+				console.log({ pause: r.unpauseTime, progress: r.unpauseProgress })
+				return r
+			}
 			)
 		);
 	}
