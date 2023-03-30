@@ -101,7 +101,8 @@ function Editor({
 			effectsList: []
 		};
 
-		onCreateSound(`${ name }.${ extension }`, bufferReadyCallback);
+		const soundEvents = { onSoundStart: handleSoundStart, onSoundEnd: handleSoundEnd };
+		onCreateSound(`${ name }.${ extension }`, soundEvents);
 
 		setSounds(prevList => ([...prevList, newSound]));
 	}
@@ -122,6 +123,22 @@ function Editor({
 	// Handlers
 	// ========================================
 
+
+	/**
+	 * @param {number} id Sound ID.
+	 * @param {number} duration Duration of the playback (in seconds).
+	 */
+	function handleSoundStart(id, duration) {
+		console.log(`sound ${ id } playback duration is ${ duration } seconds`);
+	}
+
+	/**
+	 * @param {number} id Sound ID.
+	 * @param {number} duration Duration of the pending (in seconds).
+	 */
+	function handleSoundEnd(id, duration) {
+		console.log(`sound ${ id } pending duration is ${ duration } seconds`);
+	}
 
 	/**
 	 * @param {number} id Sound ID.
@@ -287,6 +304,7 @@ function Editor({
 		onNewScene: () => console.log(`New scene button clicked!`),
 		onTabClick: (tab) => setSidebarTab(tab),
 		onToggleSidebar: () => setShowSidebar(ss => !ss),
+		onUndo: () => null,
 
 	};
 
@@ -321,18 +339,18 @@ function Editor({
 		/**
 		 * Requests reorder of sound effects
 		 * @param {number} id Sound ID.
-		 * @param {object} indices 
+		 * @param {object} indices
 		 * @param {number} item.source
 		 * @param {number} item.destination
 		 */
 		onReorder: (soundId, indices) => {
 			onReorderEffect(soundId, indices.source, indices.destination);
 			setSounds(s => {
-				const effects = s[soundId].effectsList
-				effects.splice(indices.destination, 0, ...effects.splice(indices.source, 1))
-				s[soundId].effectsList = effects
-				return s
-			})
+				const effects = s[soundId].effectsList;
+				effects.splice(indices.destination, 0, ...effects.splice(indices.source, 1));
+				s[soundId].effectsList = effects;
+				return s;
+			});
 		}
 
 	};

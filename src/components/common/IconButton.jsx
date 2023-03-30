@@ -11,7 +11,7 @@ import { Tooltip } from './Tooltip';
  * @param {string} IconButton.tooltip - the text of the tooltip
  * @param {string} IconButton.tooltipDirection - one of: `top`, `right`, `bottom`, `left`
  * @param {function():void} IconButton.onClick
- * @param {bool} IconButton.active
+ * @param {boolean} IconButton.active
  * @returns 
  */
 function IconButton({ iconName, label, active, tooltip, tooltipDirection, onClick }) {
