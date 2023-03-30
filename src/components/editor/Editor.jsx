@@ -16,22 +16,22 @@ import { ddTypes, getNewId, soundDefaults } from './constants';
  * @param {Function} Scene.onSettings
  */
 function Editor({
-	                onCreateSound,
-	                onStartSound,
-	                onPauseSound,
-	                onDuplicateSound,
-	                onDeleteSound,
-	                onChangeSoundVolume,
-	                onChangeSoundInterval,
-	                onStartOnetimeSound,
-	                onStopOnetimeSound,
-	                onCreateEffect,
-	                onDeleteEffect,
-	                onToggleEffect,
-	                onReorderEffect,
-	                onSceneSave,
-	                onSettings
-                }) {
+	onCreateSound,
+	onStartSound,
+	onPauseSound,
+	onDuplicateSound,
+	onDeleteSound,
+	onChangeSoundVolume,
+	onChangeSoundInterval,
+	onStartOnetimeSound,
+	onStopOnetimeSound,
+	onCreateEffect,
+	onDeleteEffect,
+	onToggleEffect,
+	onReorderEffect,
+	onSceneSave,
+	onSettings
+}) {
 
 	// ========================================
 	// Types
@@ -62,10 +62,8 @@ function Editor({
 	// State
 	// ========================================
 
-
 	/** @type [SoundCardParameters[], Dispatch<SetStateAction<SoundCardParameters[]>>] */
-	const soundsState = useState([]);
-	const [sounds, setSounds] = soundsState;
+	const [sounds, setSounds] = useState([]);
 	const [sceneName, setSceneName] = useState('New Scene');
 	const [sidebarWidth,] = useState(270);
 
@@ -100,7 +98,7 @@ function Editor({
 			effectsList: []
 		};
 
-		onCreateSound(`${name}.${extension}`, bufferReadyCallback);
+		onCreateSound(`${ name }.${ extension }`, bufferReadyCallback);
 
 		setSounds(prevList => ([...prevList, newSound]));
 	}
@@ -298,12 +296,24 @@ function Editor({
 		 * @param {number} soundId the effect's sound ID.
 		 * @param {number} effectId
 		 */
-		onToggle: (soundId, effectId) => {
-			onToggleEffect(soundId, effectId);
-		},
+		onToggle: (soundId, effectId) => onToggleEffect(soundId, effectId),
 
-
-		onReorder: onReorderEffect
+		/**
+		 * Requests reorder of sound effects
+		 * @param {number} id Sound ID.
+		 * @param {object} indices 
+		 * @param {number} item.source
+		 * @param {number} item.destination
+		 */
+		onReorder: (soundId, indices) => {
+			onReorderEffect(soundId, indices.source, indices.destination);
+			setSounds(s => {
+				const effects = s[soundId].effectsList
+				effects.splice(indices.destination, 0, ...effects.splice(indices.source, 1))
+				s[soundId].effectsList = effects
+				return s
+			})
+		}
 
 	};
 
@@ -317,8 +327,8 @@ function Editor({
 			<SceneSidebar
 				tab={ sidebarTab }
 				width={ showSidebar ? sidebarWidth : 0 }
-				onStartSound = {  onStartOnetimeSound }
-				onStopSound = {  onStopOnetimeSound }
+				onStartSound={ onStartOnetimeSound }
+				onStopSound={ onStopOnetimeSound }
 			/>
 			<EditorTitlebar
 				{ ...titlebarHandlers }
@@ -353,8 +363,8 @@ function Editor({
 						:
 						<>
 							<h2>Drag sounds here</h2>
-							<SoundLarge className="icon-sound-large"/>
-							<ArrowDrag className="icon-arrow-dnd"/>
+							<SoundLarge className="icon-sound-large" />
+							<ArrowDrag className="icon-arrow-dnd" />
 						</>
 					}
 				</div>

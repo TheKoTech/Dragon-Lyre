@@ -119,7 +119,6 @@ function Sound({
 		setIsMuted(false)
 		setUnmuteVolume(value)
 		onVolumeChange(id, value)
-		console.log(value)
 	}
 
 	const handleMute = () => {

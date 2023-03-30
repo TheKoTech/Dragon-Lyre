@@ -175,7 +175,7 @@ function App() {
 	 * @param {number} source The index of the effect to be moved.
 	 * @param {number} destination The index of where the effect should be put.
 	 */
-	function handleReorder(id, {source, destination}) {
+	function handleReorder(id, source, destination) {
 		sounds.moveEffectInSound(id, source, destination);
 	}
 
