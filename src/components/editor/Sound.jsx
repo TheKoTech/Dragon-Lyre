@@ -40,6 +40,9 @@ function Sound({
 	id,
 	name,
 	volume,
+	duration,
+	unpauseTime,
+	unpauseProgress,
 	minInterval,
 	maxInterval,
 	isPlaying,
@@ -162,7 +165,6 @@ function Sound({
 	// Render
 	// ========================================
 
-
 	return (
 		<div className="sound"
 			ref={ (el) => { dropSidebarRef(el); dropEditorRef(el); } }
@@ -192,10 +194,16 @@ function Sound({
 				/>
 			</PopupMenu>
 			<div className="sound__params">
-				<PlayButton isPlaying={ isPlaying } onClick={ () => onPlayButtonClick(id) } />
+				<PlayButton
+					isPlaying={ isPlaying }
+					onClick={ () => onPlayButtonClick(id) }
+					duration={ duration }
+					unpauseTime={ unpauseTime }
+					unpauseProgress={ unpauseProgress }
+				/>
 				<Slider
 					value={ isMuted ? 0 : volume }
-					tooltip={ `${Math.round(volume * 100)}` }
+					tooltip={ `${ Math.round(volume * 100) }` }
 					min={ 0.0 }
 					max={ 1.0 }
 					step={ 0.01 }
@@ -205,7 +213,7 @@ function Sound({
 					?
 					<Slider
 						value={ intervalTypes[intervalType] !== `disabled` ? cachedInterval[1] : 0 }
-						tooltip={ `${maxInterval}s`}
+						tooltip={ `${ maxInterval }s` }
 						min={ 0 }
 						max={ 60 }
 						step={ 1 }
@@ -229,7 +237,7 @@ function Sound({
 				/>
 				<IconButton
 					iconName={ intervalTypes[intervalType] !== `disabled` ? `Clock` : `ClockDisabled` }
-					tooltip={ `Change to ${intervalTypes.at(intervalType + 1)}` }
+					tooltip={ `Change to ${ intervalTypes.at(intervalType + 1) }` }
 					onClick={ handleIntervalType }
 				/>
 			</div>
@@ -245,19 +253,31 @@ function Sound({
 	);
 }
 
-function PlayButton({ isPlaying, onClick }) {
+function PlayButton({ duration, unpauseTime, unpauseProgress, isPlaying, onClick }) {
+
+	const animDuration = duration - duration * unpauseProgress
+
 	return (
 		<button
 			className={ `play-button${ isPlaying ? ` active` : `` }` }
 			onClick={ onClick }
 		>
 			{ isPlaying
-				? <Pause />
+				? <>
+					<Pause />
+					<svg
+						className='play-button__progress-bar'
+						viewBox='0 0 100 100'
+						style={ {
+							[`--progress`]: unpauseProgress,
+							[`--duration`]: `${ animDuration }ms`
+						} }
+					>
+						<circle r="55" cx="50" cy="50" fill="transparent" />
+					</svg>
+				</>
 				: <Play />
 			}
-			<svg className='play-button__progress-bar' viewBox='0 0 100 100' >
-				<circle r="55" cx="50" cy="50" fill="transparent" strokeDasharray="345.575" strokeDashoffset="0" />
-			</svg>
 		</button>
 	)
 }
