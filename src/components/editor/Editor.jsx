@@ -100,13 +100,10 @@ function Editor({
 			effectsList: []
 		};
 
-		onCreateSound(`${name}.${extension}`, bufferReadyCallback);
+		const soundEvents = { onSoundStart: handleSoundStart, onSoundEnd: handleSoundEnd };
+		onCreateSound(`${name}.${extension}`, soundEvents);
 
 		setSounds(prevList => ([...prevList, newSound]));
-	}
-
-	function bufferReadyCallback(id, duration) {
-		console.log(`sound ${ id } duration is ${ duration } seconds`);
 	}
 
 
@@ -114,6 +111,22 @@ function Editor({
 	// Handlers
 	// ========================================
 
+
+	/**
+	 * @param {number} id Sound ID.
+	 * @param {number} duration Duration of the playback (in seconds).
+	 */
+	function handleSoundStart(id, duration) {
+		console.log(`sound ${ id } playback duration is ${ duration } seconds`);
+	}
+
+	/**
+	 * @param {number} id Sound ID.
+	 * @param {number} duration Duration of the pending (in seconds).
+	 */
+	function handleSoundEnd(id, duration) {
+		console.log(`sound ${ id } pending duration is ${ duration } seconds`);
+	}
 
 	/**
 	 * @param {number} id Sound ID.
@@ -269,6 +282,7 @@ function Editor({
 		onNewScene: () => console.log(`New scene button clicked!`),
 		onTabClick: (tab) => setSidebarTab(tab),
 		onToggleSidebar: () => setShowSidebar(ss => !ss),
+		onUndo: () => null,
 
 	};
 

@@ -19,17 +19,14 @@ export class SoundControl {
 	/**
 	 * Creates a sound with all parameters and adds it to the `loopSounds`.
 	 * @param {string} fileName The full name of the sound file without the path.
-	 * @param {function(number, number)} callback Function is called when `buffer` is ready. The sound ID and the
-	 *     duration of the sound (in seconds) are passed as arguments.
+	 * @param {{onSoundStart: function(number, number), onSoundEnd: function(number, number)}} soundEvents
 	 */
-	createSound(fileName, callback = null) {
-		const newSound = new LoopSound(getNewId(this.#loopSounds), fileName);
+	createSound(fileName, soundEvents) {
+		const newId = getNewId(this.#loopSounds);
+		const newSound = new LoopSound(newId, fileName, soundEvents);
 
 		newSound.loadBuffer().then(() => {
 			this.#loopSounds.push(newSound);
-			if (typeof callback === 'function') {
-				callback(newSound.id, newSound.duration);
-			}
 			if (window.settings.find(setting => setting.name === 'autoplaySoundWhenAdded').value) {
 				newSound.start();
 			}
@@ -38,7 +35,8 @@ export class SoundControl {
 
 	duplicateSound(id) {
 		const sound = this.#getSoundById(id);
-		const newSound = sound.clone(getNewId(this.#loopSounds));
+		const newId = getNewId(this.#loopSounds);
+		const newSound = sound.clone(newId);
 
 		this.#loopSounds.push(newSound);
 	}

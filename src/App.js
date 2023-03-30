@@ -29,6 +29,8 @@ function App() {
 
 	useEffect(() => {
 		window.audioContext = new AudioContext();
+
+		return () => window.audioContext.close().then();
 	}, []);
 
 	useEffect(() => {
@@ -65,11 +67,10 @@ function App() {
 
 	/**
 	 * @param {string} fileName The full name of the sound file without the path.
-	 * @param {function(number)} callback Function is called when `buffer` is ready. The duration of the sound (in
-	 *     seconds) is passed as an argument.
+	 * @param {{onSoundStart: function(number, number), onSoundEnd: function(number, number)}} soundEvents
 	 */
-	function handleSoundCreate(fileName, callback) {
-		sounds.createSound(fileName, callback);
+	function handleSoundCreate(fileName, soundEvents) {
+		sounds.createSound(fileName, soundEvents);
 	}
 
 	/**
@@ -175,7 +176,7 @@ function App() {
 	 * @param {number} source The index of the effect to be moved.
 	 * @param {number} destination The index of where the effect should be put.
 	 */
-	function handleReorder(id, {source, destination}) {
+	function handleReorder(id, { source, destination }) {
 		sounds.moveEffectInSound(id, source, destination);
 	}
 
@@ -197,8 +198,8 @@ function App() {
 					onDeleteSound={ handleSoundDelete }
 					onChangeSoundVolume={ handleSoundVolumeChange }
 					onChangeSoundInterval={ handleSoundIntervalChange }
-					onStartOnetimeSound = { handleOnetimeSoundStart }
-					onStopOnetimeSound = { handleOnetimeSoundStop }
+					onStartOnetimeSound={ handleOnetimeSoundStart }
+					onStopOnetimeSound={ handleOnetimeSoundStop }
 					onCreateEffect={ handleEffectCreate }
 					onDeleteEffect={ handleEffectDelete }
 					onToggleEffect={ handleEffectToggle }
