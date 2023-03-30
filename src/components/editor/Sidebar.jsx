@@ -8,7 +8,12 @@ import SidebarEffect from './SidebarEffect';
 import FuzzySearch from '../../model/fuzzy-search';
 import { filesPaths } from './constants';
 
-function SceneSidebar({ width, tab }) {
+function SceneSidebar({
+	                      width,
+	                      tab,
+	                      onStartSound,
+	                      onStopSound
+                      }) {
 
 	// ========================================
 	// State
@@ -147,8 +152,9 @@ function SceneSidebar({ width, tab }) {
 									label: 'Tag',
 									color: 'gray',
 								}
-							]
-							}
+							] }
+							onStartSound={ onStartSound }
+							onStopSound={ onStopSound }
 						/>
 					)
 				) : null }
@@ -157,7 +163,7 @@ function SceneSidebar({ width, tab }) {
 						<SidebarEffect
 							key={ i }
 							{ ...prop }
-							effect={ prop } />
+							effect={ prop }/>
 					)
 				) : null }
 				{ tab === 'templates' ? (

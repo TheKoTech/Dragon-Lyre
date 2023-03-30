@@ -12,7 +12,7 @@ export default class LoopSound {
 
 	/** Sound ID. Must match the ID of the sound in {@link SoundCardParameters}.
 	 * @type {number} */
-	#id;
+	id;
 
 	/** The full name of the sound file without the path.
 	 * @type {string} */
@@ -50,6 +50,10 @@ export default class LoopSound {
 	 * @type {number} */
 	#pauseTime = 0;
 
+	/** Duration of the sound ({@link AudioBuffer}) in seconds.
+	 * @type {number} */
+	duration = 0;
+
 	/** A short audio asset residing in memory, created from an audio file using the {@link AudioContext}.
 	 * @type {AudioBuffer|undefined} */
 	#buffer;
@@ -76,7 +80,7 @@ export default class LoopSound {
 	 * @param {string} fileName The full name of the sound file without the path.
 	 */
 	constructor(id, fileName) {
-		this.#id = id;
+		Object.defineProperty(this, 'id', { value: id });
 		this.#fileName = fileName;
 	}
 
@@ -104,22 +108,8 @@ export default class LoopSound {
 		const response = await fetch(filesPaths.SOUNDS_FOLDER.substring(filesPaths.ROOT_FOLDER.length) + this.#fileName);
 		const arrayBuffer = await response.arrayBuffer();
 		this.#buffer = await window.audioContext.decodeAudioData(arrayBuffer);
-	}
 
-	/**
-	 * @return {number}
-	 */
-	getId() {
-		return this.#id;
-	}
-
-	/**
-	 * @return {number}
-	 */
-	getDuration() {
-		if (this.#buffer) {
-			return this.#buffer.duration;
-		}
+		Object.defineProperty(this, 'duration', { value: this.#buffer.duration });
 	}
 
 
@@ -191,10 +181,7 @@ export default class LoopSound {
 
 		this.#source?.disconnect();
 		this.#source = undefined;
-		this.#effects.forEach(effect => {
-			effect.node?.disconnect();
-			effect.node = undefined;
-		});
+		this.#effects.forEach(effect => effect.deleteEffectNode());
 		this.#gain?.disconnect();
 		this.#gain = undefined;
 		this.#startTime = 0;
@@ -236,7 +223,7 @@ export default class LoopSound {
 		if (this.#effects.length !== 0) {
 			if (this.#effects.filter(effect => effect.node === undefined).length !== 0) {
 				this.#effects.forEach(effect => {
-					effect.node = NodeEffect.createEffectNode(effect.name, effect.options);
+					effect.createEffectNode();
 				});
 
 				for (let i = 0; i < this.#effects.length - 1; i++) {
@@ -275,7 +262,7 @@ export default class LoopSound {
 
 		const randomInterval = Math.random() * (this.#maxInterval - this.#minInterval) + this.#minInterval;
 		this.#timeout = new TimeoutTimer(() => {
-			this.start(this.#id);
+			this.start(this.id);
 			this.#timeout = undefined;
 		}, randomInterval * 1000);
 		this.#timeout.start();
@@ -297,7 +284,7 @@ export default class LoopSound {
 		if (this.#isPlaying || this.#isPending) {
 			const newEffect = this.#effects[this.#effects.length - 1];
 			const lastEffect = this.#effects[this.#effects.length - 2];
-			newEffect.node = NodeEffect.createEffectNode(newEffect.name);
+			newEffect.createEffectNode();
 
 			if (lastEffect) {
 				lastEffect.node.disconnect();
@@ -343,6 +330,11 @@ export default class LoopSound {
 		effect.isEnabled = !effect.isEnabled;
 	}
 
+	moveEffect(index, destinationIndex) {
+		const effect = this.#effects.splice(index, 1)[0];
+		this.#effects.splice(destinationIndex, 0, effect);
+	}
+
 	/**
 	 *
 	 * @param {number} id Effect ID.
@@ -350,9 +342,9 @@ export default class LoopSound {
 	#cutEffectFromEffectsList(id) {
 		const nearbyNodes = this.#getNearbyNodes(id);
 
-		nearbyNodes.left?.disconnect();
+		nearbyNodes.left.disconnect();
 		nearbyNodes.center.disconnect();
-		nearbyNodes.left?.connect(nearbyNodes.right);
+		nearbyNodes.left.connect(nearbyNodes.right);
 	}
 
 	/**
@@ -362,8 +354,8 @@ export default class LoopSound {
 	#insertEffectInEffectsList(id) {
 		const nearbyNodes = this.#getNearbyNodes(id);
 
-		nearbyNodes.left?.disconnect();
-		nearbyNodes.left?.connect(nearbyNodes.center);
+		nearbyNodes.left.disconnect();
+		nearbyNodes.left.connect(nearbyNodes.center);
 		nearbyNodes.center.connect(nearbyNodes.right);
 	}
 
@@ -375,9 +367,9 @@ export default class LoopSound {
 	#getNearbyNodes(id) {
 		const effectIndex = this.#effects.findIndex(effect => effect.id === id);
 
-		const leftNode = this.#effects.slice(effectIndex - 1, effectIndex)[0]?.node ?? this.#source;
-		const effectNode = this.#effects.slice(effectIndex, effectIndex + 1)[0].node;
-		const rightNode = this.#effects.slice(effectIndex + 1, effectIndex + 2)[0]?.node ?? this.#gain;
+		const leftNode = this.#effects[effectIndex - 1]?.node ?? this.#source;
+		const effectNode = this.#effects[effectIndex].node;
+		const rightNode = this.#effects[effectIndex + 1]?.node ?? this.#gain;
 
 		return { left: leftNode, center: effectNode, right: rightNode };
 	}
@@ -398,12 +390,7 @@ export default class LoopSound {
 			volume: this.#volume,
 			minInterval: this.#minInterval,
 			maxInterval: this.#maxInterval,
-			effectsList: this.#effects.map(effect => ({
-				id: effect.id,
-				name: effect.name,
-				isEnabled: effect.isEnabled,
-				options: effect.options
-			}))
+			effectsList: this.#effects.map(effect => effect.getData())
 		};
 	}
 }

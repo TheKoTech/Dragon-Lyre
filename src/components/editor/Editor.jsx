@@ -23,6 +23,8 @@ function Editor({
 	                onDeleteSound,
 	                onChangeSoundVolume,
 	                onChangeSoundInterval,
+	                onStartOnetimeSound,
+	                onStopOnetimeSound,
 	                onCreateEffect,
 	                onDeleteEffect,
 	                onToggleEffect,
@@ -98,7 +100,7 @@ function Editor({
 			effectsList: []
 		};
 
-		onCreateSound([name + '.' + extension], bufferReadyCallback);
+		onCreateSound(`${name}.${extension}`, bufferReadyCallback);
 
 		setSounds(prevList => ([...prevList, newSound]));
 	}
@@ -312,7 +314,12 @@ function Editor({
 
 	return (
 		<div className="editor">
-			<SceneSidebar tab={ sidebarTab } width={ showSidebar ? sidebarWidth : 0 }/>
+			<SceneSidebar
+				tab={ sidebarTab }
+				width={ showSidebar ? sidebarWidth : 0 }
+				onStartSound = {  onStartOnetimeSound }
+				onStopSound = {  onStopOnetimeSound }
+			/>
 			<EditorTitlebar
 				{ ...titlebarHandlers }
 			/>

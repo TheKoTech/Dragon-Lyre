@@ -28,7 +28,7 @@ export class SoundControl {
 		newSound.loadBuffer().then(() => {
 			this.#loopSounds.push(newSound);
 			if (typeof callback === 'function') {
-				callback(newSound.getId(), newSound.getDuration());
+				callback(newSound.id, newSound.duration);
 			}
 			if (window.settings.find(setting => setting.name === 'autoplaySoundWhenAdded').value) {
 				newSound.start();
@@ -49,7 +49,7 @@ export class SoundControl {
 	 */
 	deleteSound(id) {
 		this.stopSound(id);
-		const soundIndex = this.#loopSounds.findIndex(sound => sound.getId() === id);
+		const soundIndex = this.#loopSounds.findIndex(sound => sound.id === id);
 		this.#loopSounds.splice(soundIndex, 1);
 	}
 
@@ -105,8 +105,9 @@ export class SoundControl {
 	 * @param {string} fileName
 	 */
 	startOnetimeSound(fileName) {
-		const onetimeSound = new OnetimeSound(fileName, this.#handleOnetimeSoundStop);
+		const onetimeSound = new OnetimeSound(fileName);
 
+		this.stopOnetimeSound();
 		onetimeSound.loadBuffer().then(() => {
 			this.#onetimeSound = onetimeSound;
 			onetimeSound.start();
@@ -116,7 +117,7 @@ export class SoundControl {
 	/**
 	 */
 	stopOnetimeSound() {
-		this.#onetimeSound.stop();
+		this.#onetimeSound?.stop();
 	}
 
 	/**
@@ -125,13 +126,7 @@ export class SoundControl {
 	 * @returns {LoopSound}
 	 */
 	#getSoundById(id) {
-		return this.#loopSounds.find(sound => sound.getId() === id);
-	}
-
-	/**
-	 */
-	#handleOnetimeSoundStop() {
-		this.#onetimeSound = undefined;
+		return this.#loopSounds.find(sound => sound.id === id);
 	}
 
 
@@ -164,6 +159,11 @@ export class SoundControl {
 	toggleEffectInSound(id, effectId) {
 		const sound = this.#getSoundById(id);
 		sound.toggleEffect(effectId);
+	}
+
+	moveEffectInSound(id, effectIndex, destinationIndex) {
+		const sound = this.#getSoundById(id);
+		sound.moveEffect(effectIndex, destinationIndex);
 	}
 
 
