@@ -45,7 +45,7 @@
 	grid-template-areas:
 		"play-button volume mute"
 		"play-button interval loop";
-	grid-template-columns: 60px 100px auto;
+	grid-template-columns: 60px 1fr auto;
 	grid-template-rows: 1fr auto auto;
 	gap: 4px 10px;
 	align-items: center;

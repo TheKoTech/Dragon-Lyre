@@ -195,6 +195,7 @@ function Sound({
 				<PlayButton isPlaying={ isPlaying } onClick={ () => onPlayButtonClick(id) } />
 				<Slider
 					value={ isMuted ? 0 : volume }
+					tooltip={ `${Math.round(volume * 100)}` }
 					min={ 0.0 }
 					max={ 1.0 }
 					step={ 0.01 }
@@ -204,6 +205,7 @@ function Sound({
 					?
 					<Slider
 						value={ intervalTypes[intervalType] !== `disabled` ? cachedInterval[1] : 0 }
+						tooltip={ `${maxInterval}s`}
 						min={ 0 }
 						max={ 60 }
 						step={ 1 }
@@ -227,7 +229,7 @@ function Sound({
 				/>
 				<IconButton
 					iconName={ intervalTypes[intervalType] !== `disabled` ? `Clock` : `ClockDisabled` }
-					tooltip={ `Change to ${intervalTypes.at(intervalType)}` }
+					tooltip={ `Change to ${intervalTypes.at(intervalType + 1)}` }
 					onClick={ handleIntervalType }
 				/>
 			</div>

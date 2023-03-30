@@ -8,7 +8,7 @@ import { Tooltip } from './Tooltip'
  * @param {number} Slider.value
  * @param {function(number)} Slider.onInput
  */
-export default function Slider({ value, onInput, min = 0, max = 100, disabled = false, ...props }) {
+export default function Slider({ value, onInput, min = 0, max = 100, disabled = false, tooltip, tooltipDirection, ...props }) {
 
 	const [mouseOver, setMouseOver] = useState(false);
 
@@ -33,8 +33,8 @@ export default function Slider({ value, onInput, min = 0, max = 100, disabled = 
 			/>
 			<div className='slider-handle-container'>
 				<Tooltip
-					tooltip={ `${ value }` }
-					tooltipDirection={ `top` }
+					tooltip={ `${ tooltip ?? value }` }
+					tooltipDirection={ tooltipDirection }
 					show={ mouseOver }
 					className='slider-handle'
 					style={ { left: `${ (value - min) / max * 100 }%` } }
