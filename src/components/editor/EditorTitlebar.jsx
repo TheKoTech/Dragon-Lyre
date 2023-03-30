@@ -8,8 +8,8 @@ function EditorTitlebar({
 	                        showSidebar,
 	                        onTabClick,
 	                        onToggleSidebar,
-	                        onBack,
-	                        onForward,
+	                        onUndo,
+	                        onRedo,
 	                        onSave,
 	                        onSettings,
 	                        onNewScene
@@ -49,13 +49,13 @@ function EditorTitlebar({
 			<div className='editor-titlebar__tools'>
 				<IconButton
 					iconName='Arrow'
-					onClick={ onBack }
+					onClick={ onUndo }
 					tooltip={ `Undo` }
 					tooltipDirection={ `bottom` }
 				/>
 				<IconButton
 					iconName='Arrow'
-					onClick={ onForward }
+					onClick={ onRedo }
 					tooltip={ `Redo` }
 					tooltipDirection={ `bottom` }
 				/>
