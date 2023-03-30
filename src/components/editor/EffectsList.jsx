@@ -8,11 +8,7 @@ import EffectsListItem from './EffectsListItem';
 /**
  * The window containing all the effects of a Sound.
  * @param {Object} EffectsList
- * @param {CardEffectParameters[] | undefined} EffectsList.effects effects to render
- * @param {function()} EffectsList.onClose
- * @param {function(number)} EffectsList.onToggle
- * @param {function(number)} EffectsList.onDelete
- * @param {function({source: number, destination: number})} EffectsList.onReorder
+ * @param {CardEffectParameters[]} EffectsList.effects effects to render
  */
 export default function EffectsList({ effects = [], show, onClose, onToggle, onDelete, onReorder }) {
 
@@ -22,7 +18,7 @@ export default function EffectsList({ effects = [], show, onClose, onToggle, onD
 		setRenderedEffects(effects);
 	}, [effects]);
 
-	/** Only call onReorder on drop */
+	/** Only call onMove on a drop */
 	const [, dropRef] = useDrop({
 		accept: ddTypes.SOUND_EFFECT,
 		drop: (item) => {

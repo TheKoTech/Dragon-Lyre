@@ -11,26 +11,10 @@ import { SoundLarge, ArrowDrag } from '../../assets/icons';
 import { ddTypes, getNewId, soundDefaults } from './constants';
 
 
-/**
- * @param {Object} Scene
- * @param {Function} Scene.onSettings
- */
 function Editor({
-	                onCreateSound,
-	                onStartSound,
-	                onPauseSound,
-	                onDuplicateSound,
-	                onDeleteSound,
-	                onChangeSoundVolume,
-	                onChangeSoundInterval,
-	                onStartOnetimeSound,
-	                onStopOnetimeSound,
-	                onCreateEffect,
-	                onDeleteEffect,
-	                onToggleEffect,
-	                onReorderEffect,
-	                onSceneSave,
-	                onSettings
+	                titlebarHandlers,
+	                editorHandlers,
+	                sidebarSoundHandlers,
                 }) {
 
 	// ========================================
@@ -46,7 +30,7 @@ function Editor({
 	 * @property {number} minInterval Lower limit of interval range (in seconds).
 	 * @property {number} maxInterval Upper limit of interval range (in seconds).
 	 * @property {boolean} isPlaying Indicates that the sound is in the playback stage.
-	 * @property {CardEffectParameters[]} effectsList The array of {@link CardEffectParameters}.
+	 * @property {CardEffectParameters[]} effects The array of {@link CardEffectParameters}.
 	 */
 
 	/**
@@ -62,13 +46,16 @@ function Editor({
 	// State
 	// ========================================
 
+
 	/** @type [SoundCardParameters[], Dispatch<SetStateAction<SoundCardParameters[]>>] */
-	const [sounds, setSounds] = useState([]);
+	const soundState = useState([]);
+	const [sounds, setSounds] = soundState;
 	const [sceneName, setSceneName] = useState('New Scene');
 	const [sidebarWidth,] = useState(270);
 
 	const [sidebarTab, setSidebarTab] = useState('sounds');
 	const [showSidebar, setShowSidebar] = useState(true);
+
 
 	// ========================================
 	// Hooks
@@ -79,7 +66,7 @@ function Editor({
 		accept: [ddTypes.SIDEBAR_SOUND, ddTypes.EDITOR_SOUND],
 		drop: (item, monitor) => {
 			if (monitor.getItemType() === ddTypes.SIDEBAR_SOUND) {
-				createSound(item.name, item.extension);
+				handleCreateSound(item.name, item.extension);
 			}
 		},
 		collect: monitor => ({
@@ -87,7 +74,22 @@ function Editor({
 		})
 	}), [sounds]);
 
-	function createSound(name, extension) {
+
+	// ========================================
+	// Handlers
+	// ========================================
+
+	function handleNewSceneCreate() {
+		editorHandlers.onNewSceneCreate();
+
+		setSceneName('New Scene');
+	}
+
+	function handleSceneNameChange(name) {
+		setSceneName(name);
+	}
+
+	function handleCreateSound(name, extension) {
 		const newSound = {
 			id: getNewId(sounds),
 			name: name,
@@ -95,57 +97,30 @@ function Editor({
 			minInterval: soundDefaults.MIN_INTERVAL,
 			maxInterval: soundDefaults.MAX_INTERVAL,
 			isPlaying: window.settings.find(setting => setting.name === 'autoplaySoundWhenAdded').value,
-			effectsList: []
+			effects: []
 		};
 
-		const soundEvents = { onSoundStart: handleSoundStart, onSoundEnd: handleSoundEnd };
-		onCreateSound(`${ name }.${ extension }`, soundEvents);
+		const soundEvents = { onSoundStartPlayback: handleSoundStartPlayback, onSoundStartPending: handleSoundStartPending };
+		editorHandlers.onSoundCreate(`${ name }.${ extension }`, soundEvents);
 
 		setSounds(prevList => ([...prevList, newSound]));
 	}
 
-
-	// ========================================
-	// Handlers
-	// ========================================
-
-
-	/**
-	 * @param {number} id Sound ID.
-	 * @param {number} duration Duration of the playback (in seconds).
-	 */
-	function handleSoundStart(id, duration) {
-		console.log(`sound ${ id } playback duration is ${ duration } seconds`);
+	function handleSoundStartPlayback(id, playbackDuration) {
+		// console.log(`sound ${ id } playback playbackDuration is ${ playbackDuration } seconds`);
 	}
 
-	/**
-	 * @param {number} id Sound ID.
-	 * @param {number} duration Duration of the pending (in seconds).
-	 */
-	function handleSoundEnd(id, duration) {
-		console.log(`sound ${ id } pending duration is ${ duration } seconds`);
+	function handleSoundStartPending(id, pendingDuration) {
+		// console.log(`sound ${ id } pending duration is ${ duration } seconds`);
 	}
 
-	/**
-	 * @param {number} id Sound ID.
-	 * @param {string} value New sound name.
-	 */
-	function handleSoundNameChange(id, value) {
-		setSounds(prevList =>
-			prevList.map(sound =>
-				sound.id === id
-					? { ...sound, name: value }
-					: sound
-			)
-		);
-	}
-
-	/**
-	 * @param {number} id Sound ID.
-	 */
-	function handlePlayButtonClick(id) {
+	function handleSoundPlay(id) {
 		const sound = sounds.find(sound => sound.id === id);
-		sound.isPlaying ? onPauseSound(id) : onStartSound(id);
+		if (sound.isPlaying) {
+			editorHandlers.onSoundPause(id);
+		} else {
+			editorHandlers.onSoundStart(id);
+		}
 
 		setSounds(prevList =>
 			prevList.map(sound =>
@@ -156,42 +131,7 @@ function Editor({
 		);
 	}
 
-	/**
-	 * @param {number} id Sound ID.
-	 * @param {number} value New volume.
-	 */
-	function handleSoundVolumeChange(id, value) {
-		onChangeSoundVolume(id, value);
-
-		setSounds(prevList =>
-			prevList.map(sound =>
-				sound.id === id
-					? { ...sound, volume: value }
-					: sound
-			)
-		);
-	}
-
-	/**
-	 * @param {number} id Sound ID.
-	 * @param {number[]} value New interval array.
-	 */
-	function handleSoundIntervalChange(id, value) {
-		onChangeSoundInterval(id, value);
-
-		setSounds(prevList =>
-			prevList.map(sound =>
-				sound.id === id
-					? { ...sound, minInterval: value[0], maxInterval: value[1] }
-					: sound
-			)
-		);
-	}
-
-	/**
-	 * @param {number} id Sound ID.
-	 */
-	function handleDuplicateButtonClick(id) {
+	function handleSoundDuplicate(id) {
 		const sound = sounds.find(sound => sound.id === id);
 		const newSound = {
 			id: getNewId(sounds),
@@ -200,19 +140,16 @@ function Editor({
 			minInterval: sound.minInterval,
 			maxInterval: sound.maxInterval,
 			isPlaying: false,
-			effectsList: sound.effectsList
+			effects: sound.effects
 		};
 
-		onDuplicateSound(id);
+		editorHandlers.duplicateSound(id);
 
 		setSounds(prevList => ([...prevList, newSound]));
 	}
 
-	/**
-	 * @param {number} id Sound ID.
-	 */
-	function handleDeleteButtonClick(id) {
-		onDeleteSound(id);
+	function handleSoundDelete(id) {
+		editorHandlers.onSoundDelete(id);
 
 		setSounds(prevList =>
 			prevList.filter(sound =>
@@ -221,47 +158,40 @@ function Editor({
 		);
 	}
 
-
-	/**
-	 * @param {string} value New scene name value.
-	 */
-	function handleSceneNameChange(value) {
-		setSceneName(value);
-	}
-
-	/**
-	 * @param {number} id Sound ID.
-	 * @param {string} effectName The name of the effect that is used when creating and displaying it.
-	 */
-	function handleEffectDrop(id, effectName) {
-		const sound = sounds.find(sound => sound.id === id);
-		const newEffectId = getNewId(sound.effectsList);
-		const newEffectsList = [
-			...sound.effectsList,
-			{
-				id: newEffectId,
-				name: effectName,
-				isEnabled: true,
-				options: {}
-			}
-		];
-
-		onCreateEffect(id, effectName);
-
+	function handleSoundNameChange(id, name) {
 		setSounds(prevList =>
 			prevList.map(sound =>
 				sound.id === id
-					? { ...sound, effectsList: newEffectsList }
+					? { ...sound, name: name }
 					: sound
 			)
 		);
 	}
 
-	/**
-	 *
-	 * @param {number} sourceId
-	 * @param {number} destinationId
-	 */
+	function handleSoundVolumeChange(id, volume) {
+		editorHandlers.onSoundVolumeChange(id, volume);
+
+		setSounds(prevList =>
+			prevList.map(sound =>
+				sound.id === id
+					? { ...sound, volume: volume }
+					: sound
+			)
+		);
+	}
+
+	function handleSoundIntervalChange(id, [minInterval, maxInterval]) {
+		editorHandlers.onSoundIntervalChange(id, minInterval, maxInterval);
+
+		setSounds(prevList =>
+			prevList.map(sound =>
+				sound.id === id
+					? { ...sound, minInterval: minInterval, maxInterval: maxInterval }
+					: sound
+			)
+		);
+	}
+
 	function handleEditorSoundOver(sourceId, destinationId) {
 		if (sourceId === destinationId) return;
 		setSounds(sl => {
@@ -273,62 +203,81 @@ function Editor({
 		});
 	}
 
-	const titlebarHandlers = {
+	function handleEffectCreate(id, effectName) {
+		const sound = sounds.find(sound => sound.id === id);
+		const newEffectId = getNewId(sound.effects);
+		const newEffects = [
+			...sound.effects,
+			{
+				id: newEffectId,
+				name: effectName,
+				isEnabled: true,
+				options: {}
+			}
+		];
 
-		onSettings: onSettings,
-		handleSceneSaveButtonClick: () => onSceneSave(sceneName),
-		onNewScene: () => console.log(`New scene button clicked!`),
-		onTabClick: (tab) => setSidebarTab(tab),
-		onToggleSidebar: () => setShowSidebar(ss => !ss),
-		onUndo: () => null,
+		editorHandlers.onEffectCreate(id, effectName);
 
-	};
+		setSounds(prevList =>
+			prevList.map(sound =>
+				sound.id === id
+					? { ...sound, effects: newEffects }
+					: sound
+			)
+		);
+	}
 
-	/** An object to group all the sound effect handlers */
-	const effectHandlers = {
-		/**
-		 * @param {number} id Sound ID.
-		 * @param {number} effectId Effect ID.
-		 */
-		onDelete: (id, effectId) => {
-			const sound = sounds.find(sound => sound.id === id);
-			const newEffectsList = sound.effectsList.filter(effect => effect.id !== effectId);
+	function handleEffectDelete(soundId, effectId) {
+		const sound = sounds.find(sound => sound.id === soundId);
+		const newEffects = sound.effects.filter(effect => effect.id !== effectId);
 
-			onDeleteEffect(id, effectId);
+		editorHandlers.onEffectDelete(soundId, effectId);
 
-			setSounds(prevList =>
-				prevList.map(sound =>
-					sound.id === id
-						? { ...sound, effectsList: newEffectsList }
-						: sound
-				)
-			);
-		},
+		setSounds(prevList =>
+			prevList.map(sound =>
+				sound.id === soundId
+					? { ...sound, effects: newEffects }
+					: sound
+			)
+		);
+	}
 
-		/**
-		 * Called on EffectsListItem's disable\enable event
-		 * @param {number} soundId the effect's sound ID.
-		 * @param {number} effectId
-		 */
-		onToggle: (soundId, effectId) => onToggleEffect(soundId, effectId),
+	function handleEffectToggle(soundId, effectId) {
+		editorHandlers.onEffectToggle(soundId, effectId);
+	}
 
-		/**
-		 * Requests reorder of sound effects
-		 * @param {number} id Sound ID.
-		 * @param {object} indices
-		 * @param {number} item.source
-		 * @param {number} item.destination
-		 */
-		onReorder: (soundId, indices) => {
-			onReorderEffect(soundId, indices.source, indices.destination);
-			setSounds(s => {
-				const effects = s[soundId].effectsList;
-				effects.splice(indices.destination, 0, ...effects.splice(indices.source, 1));
-				s[soundId].effectsList = effects;
-				return s;
-			});
-		}
+	function handleEffectMove(soundId, indices) {
+		const sound = sounds.find(sound => sound.id === soundId);
+		const newEffects = sound.effects;
+		const effect = newEffects.splice(indices.source, 1)[0];
+		newEffects.splice(indices.destination, 0, effect);
 
+		editorHandlers.onEffectMove(soundId, indices.source, indices.destination);
+
+		setSounds(prevList =>
+			prevList.map(sound =>
+				sound.id === soundId
+					? { ...sound, effects: newEffects }
+					: sound
+			)
+		);
+	}
+
+	titlebarHandlers.onNewSceneCreate = handleNewSceneCreate;
+	titlebarHandlers.onTabClick = (tab) => setSidebarTab(tab);
+	titlebarHandlers.onSidebarToggle = () => setShowSidebar(ss => !ss);
+
+	const soundHandlers = {
+		onSoundPlay: handleSoundPlay,
+		onSoundDuplicate: handleSoundDuplicate,
+		onSoundDelete: handleSoundDelete,
+		onSoundNameChange: handleSoundNameChange,
+		onSoundVolumeChange: handleSoundVolumeChange,
+		onSoundIntervalChange: handleSoundIntervalChange,
+		onEffectCreate: handleEffectCreate,
+		onEffectDelete: handleEffectDelete,
+		onEffectToggle: handleEffectToggle,
+		onEffectMove: handleEffectMove,
 	};
 
 
@@ -341,8 +290,7 @@ function Editor({
 			<SceneSidebar
 				tab={ sidebarTab }
 				width={ showSidebar ? sidebarWidth : 0 }
-				onStartSound={ onStartOnetimeSound }
-				onStopSound={ onStopOnetimeSound }
+				sidebarSoundHandlers={ sidebarSoundHandlers }
 			/>
 			<EditorTitlebar
 				{ ...titlebarHandlers }
@@ -363,15 +311,9 @@ function Editor({
 							<Sound
 								key={ sound.id }
 								{ ...sound }
-								onNameChange={ handleSoundNameChange }
-								onPlayButtonClick={ handlePlayButtonClick }
-								onVolumeChange={ handleSoundVolumeChange }
-								onIntervalChange={ handleSoundIntervalChange }
-								onDuplicateButtonClick={ handleDuplicateButtonClick }
-								onDeleteButtonClick={ handleDeleteButtonClick }
-								onEffectDrop={ handleEffectDrop }
+
 								onEditorSoundOver={ handleEditorSoundOver }
-								effectHandlers={ effectHandlers }
+								soundHandlers={ soundHandlers }
 							/>
 						)
 						:

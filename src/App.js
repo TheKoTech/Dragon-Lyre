@@ -65,120 +65,105 @@ function App() {
 		window['fileAPI'].writeFile(filesPaths.SETTINGS_FOLDER, 'settings.json', configJson).then();
 	}
 
+	function handleSceneSave(name) {
+		const sceneJson = sounds.getJsonFromSounds(name);
+		// Add a checkmark animation in then block.
+		window['fileAPI'].writeFile(filesPaths.SAVES_FOLDER, name + '.json', sceneJson).then();
+	}
+
+	function handleSettingsShow() {
+		setSettingsShown(true);
+	}
+
+	function handleSceneCreate(name) {
+
+	}
+
 	/**
 	 * @param {string} fileName The full name of the sound file without the path.
-	 * @param {{onSoundStart: function(number, number), onSoundEnd: function(number, number)}} soundEvents
+	 * @param {{onSoundStartPlayback: function(number, number), onSoundStartPending: function(number, number)}} soundEvents
 	 */
 	function handleSoundCreate(fileName, soundEvents) {
 		sounds.createSound(fileName, soundEvents);
 	}
 
-	/**
-	 * @param {number} id Sound ID.
-	 */
 	function handleSoundStart(id) {
 		sounds.startSound(id);
 	}
 
-	/**
-	 * @param {number} id Sound ID.
-	 */
 	function handleSoundPause(id) {
 		sounds.pauseSound(id);
 	}
 
-	/**
-	 * @param {number} id Sound ID.
-	 */
 	function handleSoundStop(id) {
 		sounds.stopSound(id);
 	}
 
-	/**
-	 * @param {number} id Sound ID.
-	 */
 	function handleSoundDuplicate(id) {
 		sounds.duplicateSound(id);
 	}
 
-	/**
-	 * @param {number} id Sound ID.
-	 */
 	function handleSoundDelete(id) {
 		sounds.deleteSound(id);
 	}
 
-	/**
-	 * @param {number} id Sound ID.
-	 * @param {number} value New volume.
-	 */
-	function handleSoundVolumeChange(id, value) {
-		sounds.changeSoundVolume(id, value);
+	function handleSoundVolumeChange(id, volume) {
+		sounds.changeSoundVolume(id, volume);
 	}
 
-	/**
-	 * @param {number} id Sound ID.
-	 * @param {number[]} value New interval array.
-	 */
-	function handleSoundIntervalChange(id, value) {
-		sounds.changeSoundInterval(id, value);
+	function handleSoundIntervalChange(id, minInterval, maxInterval) {
+		sounds.changeSoundInterval(id, minInterval, maxInterval);
 	}
 
-	/**
-	 * @param {string} fileName The full name of the sound file without the path.
-	 */
+	function handleEffectCreate(soundId, effectName) {
+		sounds.createEffectInSound(soundId, effectName);
+	}
+
+	function handleEffectDelete(soundId, effectId) {
+		sounds.deleteEffectInSound(soundId, effectId);
+	}
+
+	function handleEffectToggle(soundId, effectId) {
+		sounds.toggleEffectInSound(soundId, effectId);
+	}
+
+	function handleEffectMove(soundId, effectIndex, destinationIndex) {
+		sounds.moveEffectInSound(soundId, effectIndex, destinationIndex);
+	}
+
 	function handleOnetimeSoundStart(fileName) {
 		sounds.startOnetimeSound(fileName);
 	}
 
-	/**
-	 */
 	function handleOnetimeSoundStop() {
 		sounds.stopOnetimeSound();
 	}
 
-	/**
-	 * @param {number} id Sound ID.
-	 * @param {string} effectName The name of the effect that is used when creating and displaying it.
-	 */
-	function handleEffectCreate(id, effectName) {
-		sounds.createEffectInSound(id, effectName);
+	const titlebarHandlers = {
+		onSceneSave: handleSceneSave,
+		onSettingsShow: handleSettingsShow
 	}
 
-	/**
-	 * @param {number} id Sound ID.
-	 * @param {number} effectId Effect ID.
-	 */
-	function handleEffectDelete(id, effectId) {
-		sounds.deleteEffectInSound(id, effectId);
-	}
+	const editorHandlers = {
+		onSceneCreate: handleSceneCreate,
+		onSoundCreate: handleSoundCreate,
+		onSoundStart: handleSoundStart,
+		onSoundPause: handleSoundPause,
+		onSoundStop: handleSoundStop,
+		onSoundDuplicate: handleSoundDuplicate,
+		onSoundDelete: handleSoundDelete,
+		onSoundVolumeChange: handleSoundVolumeChange,
+		onSoundIntervalChange: handleSoundIntervalChange,
+		onEffectCreate: handleEffectCreate,
+		onEffectDelete: handleEffectDelete,
+		onEffectToggle: handleEffectToggle,
+		onEffectMove: handleEffectMove
+	};
 
-	/**
-	 * @param {number} id Sound ID.
-	 * @param {number} effectId Effect ID.
-	 */
-	function handleEffectToggle(id, effectId) {
-		sounds.toggleEffectInSound(id, effectId);
-	}
-
-	/**
-	 * @param name Scene name.
-	 */
-	function handleSceneSave(name) {
-		const sceneJson = sounds.getJsonFromSoundsList(name);
-		// Add a checkmark animation in then block.
-		window['fileAPI'].writeFile(filesPaths.SAVES_FOLDER, name + '.json', sceneJson).then();
-	}
-
-	/**
-	 * Called after the reordering of {@link CardEffectParameters[]} is complete.
-	 * @param {number} id Sound ID.
-	 * @param {number} source The index of the effect to be moved.
-	 * @param {number} destination The index of where the effect should be put.
-	 */
-	function handleReorder(id, source, destination) {
-		sounds.moveEffectInSound(id, source, destination);
-	}
+	const sidebarSoundHandlers = {
+		onOnetimeSoundStart: handleOnetimeSoundStart,
+		onOnetimeSoundStop: handleOnetimeSoundStop
+	};
 
 
 	// ========================================
@@ -190,23 +175,9 @@ function App() {
 		<DndProvider backend={ HTML5Backend }>
 			<div className="App">
 				<Editor
-					onCreateSound={ handleSoundCreate }
-					onStartSound={ handleSoundStart }
-					onPauseSound={ handleSoundPause }
-					onStopSound={ handleSoundStop }
-					onDuplicateSound={ handleSoundDuplicate }
-					onDeleteSound={ handleSoundDelete }
-					onChangeSoundVolume={ handleSoundVolumeChange }
-					onChangeSoundInterval={ handleSoundIntervalChange }
-					onStartOnetimeSound={ handleOnetimeSoundStart }
-					onStopOnetimeSound={ handleOnetimeSoundStop }
-					onCreateEffect={ handleEffectCreate }
-					onDeleteEffect={ handleEffectDelete }
-					onToggleEffect={ handleEffectToggle }
-					onReorderEffect={ handleReorder }
-					onSceneSave={ handleSceneSave }
-
-					onSettings={ () => setSettingsShown(true) }
+					titlebarHandlers = { titlebarHandlers }
+					editorHandlers = { editorHandlers }
+					sidebarSoundHandlers={ sidebarSoundHandlers }
 				/>
 			</div>
 

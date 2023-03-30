@@ -71,23 +71,28 @@ export default class LoopSound {
 	 * @type {TimeoutTimer|undefined} */
 	#timeout;
 
-	#onSoundStart;
-	#onSoundEnd;
+	/** Function is called when sound starts playing.
+	 * @type {function(number, number)} */
+	#onSoundStartPlayback;
+
+	/** Function is called when sound starts pending.
+	 * @type {function(number, number)} */
+	#onSoundStartPending;
 
 	/**
 	 * @param {number} id Sound ID. Must match the ID of the sound in {@link SoundCardParameters}.
 	 * @param {string} fileName The full name of the sound file without the path.
-	 * @param {function(number, number)} onSoundStart Function is called when sound starts playing.
+	 * @param {function(number, number)} onSoundStartPlayback Function is called when sound starts playing.
 	 * The sound ID and the duration of the playback (in seconds) are passed as arguments.
-	 * @param {function(number, number)} onSoundEnd Function is called when sound starts pending.
+	 * @param {function(number, number)} onSoundStartPending Function is called when sound starts pending.
 	 * The sound ID and the duration of the pending (in seconds) are passed as arguments.
 	 */
-	constructor(id, fileName, { onSoundStart, onSoundEnd }) {
+	constructor(id, fileName, { onSoundStartPlayback, onSoundStartPending }) {
 		Object.defineProperty(this, 'id', { value: id });
 		Object.defineProperty(this, 'fileName', { value: fileName });
 
-		this.#onSoundStart = onSoundStart;
-		this.#onSoundEnd = onSoundEnd;
+		this.#onSoundStartPlayback = onSoundStartPlayback;
+		this.#onSoundStartPending = onSoundStartPending;
 	}
 
 	/**
@@ -96,7 +101,7 @@ export default class LoopSound {
 	 * @return {LoopSound}
 	 */
 	clone(id) {
-		const soundEvents = { onSoundStart: this.#onSoundStart, onSoundEnd: this.#onSoundEnd };
+		const soundEvents = { onSoundStartPlayback: this.#onSoundStartPlayback, onSoundStartPending: this.#onSoundStartPending };
 		const newSound = new LoopSound(id, this.fileName, soundEvents);
 
 		newSound.#volume = this.#volume;
@@ -146,7 +151,7 @@ export default class LoopSound {
 		}
 		this.#isPaused = false;
 
-		this.#onSoundStart(this.id, this.#buffer.duration);
+		this.#onSoundStartPlayback(this.id, this.#buffer.duration);
 	};
 
 	/**
@@ -209,11 +214,12 @@ export default class LoopSound {
 
 	/**
 	 * Changes the minimum and maximum interval parameters of the sound.
-	 * @param {number[]} value New minimum and maximum interval values (in seconds).
+	 * @param {number} minInterval New minimum interval value (in seconds).
+	 * @param {number} maxInterval New maximum interval value (in seconds).
 	 */
-	changeInterval(value) {
-		this.#minInterval = value[0];
-		this.#maxInterval = value[1];
+	changeInterval(minInterval, maxInterval) {
+		this.#minInterval = minInterval;
+		this.#maxInterval = maxInterval;
 	}
 
 	/**
@@ -273,7 +279,7 @@ export default class LoopSound {
 		}, randomInterval * 1000);
 		this.#timeout.start();
 
-		this.#onSoundEnd(this.id, randomInterval);
+		this.#onSoundStartPending(this.id, randomInterval);
 	}
 
 
@@ -351,9 +357,9 @@ export default class LoopSound {
 	#cutEffectFromEffectsList(id) {
 		const nearbyNodes = this.#getNearbyNodes(id);
 
-		nearbyNodes.left.disconnect();
+		nearbyNodes.left?.disconnect();
 		nearbyNodes.center.disconnect();
-		nearbyNodes.left.connect(nearbyNodes.right);
+		nearbyNodes.left?.connect(nearbyNodes.right);
 	}
 
 	/**
@@ -363,8 +369,8 @@ export default class LoopSound {
 	#insertEffectInEffectsList(id) {
 		const nearbyNodes = this.#getNearbyNodes(id);
 
-		nearbyNodes.left.disconnect();
-		nearbyNodes.left.connect(nearbyNodes.center);
+		nearbyNodes.left?.disconnect();
+		nearbyNodes.left?.connect(nearbyNodes.center);
 		nearbyNodes.center.connect(nearbyNodes.right);
 	}
 

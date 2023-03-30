@@ -10,7 +10,6 @@ import { Tooltip } from './Tooltip';
  * @param {string} IconButton.label - visible label for the icon
  * @param {string} IconButton.tooltip - the text of the tooltip
  * @param {string} IconButton.tooltipDirection - one of: `top`, `right`, `bottom`, `left`
- * @param {function():void} IconButton.onClick
  * @param {boolean} IconButton.active
  * @returns 
  */

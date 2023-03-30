@@ -19,8 +19,7 @@ function SidebarSound({
 	                      name,
 	                      extension,
 	                      tags,
-	                      onStartSound,
-	                      onStopSound
+	                      sidebarSoundHandlers
                       }) {
 
 	const [isPlaying, setIsPlaying] = useState(false);
@@ -38,9 +37,9 @@ function SidebarSound({
 
 	const handlePlay = () => {
 		if (isPlaying) {
-			onStopSound();
+			sidebarSoundHandlers.onOnetimeSoundStop();
 		} else {
-			onStartSound(`${name}.${extension}`);
+			sidebarSoundHandlers.onOnetimeSoundStart(`${name}.${extension}`);
 		}
 		setIsPlaying(ip => !ip);
 	};

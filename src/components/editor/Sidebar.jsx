@@ -11,8 +11,7 @@ import { filesPaths } from './constants';
 function SceneSidebar({
 	                      width,
 	                      tab,
-	                      onStartSound,
-	                      onStopSound
+	                      sidebarSoundHandlers
                       }) {
 
 	// ========================================
@@ -153,8 +152,7 @@ function SceneSidebar({
 									color: 'gray',
 								}
 							] }
-							onStartSound={ onStartSound }
-							onStopSound={ onStopSound }
+							sidebarSoundHandlers={ sidebarSoundHandlers }
 						/>
 					)
 				) : null }

@@ -19,7 +19,7 @@ export class SoundControl {
 	/**
 	 * Creates a sound with all parameters and adds it to the `loopSounds`.
 	 * @param {string} fileName The full name of the sound file without the path.
-	 * @param {{onSoundStart: function(number, number), onSoundEnd: function(number, number)}} soundEvents
+	 * @param {{onSoundStartPlayback: function(number, number), onSoundStartPending: function(number, number)}} soundEvents
 	 */
 	createSound(fileName, soundEvents) {
 		const newId = getNewId(this.#loopSounds);
@@ -92,11 +92,12 @@ export class SoundControl {
 
 	/**
 	 * @param {number} id Sound ID.
-	 * @param {number[]} value New minimum and maximum interval values (in seconds).
+	 * @param {number} minInterval New minimum interval value (in seconds).
+	 * @param {number} maxInterval New maximum interval value (in seconds).
 	 */
-	changeSoundInterval(id, value) {
+	changeSoundInterval(id, minInterval, maxInterval) {
 		const sound = this.#getSoundById(id);
-		sound.changeInterval(value);
+		sound.changeInterval(minInterval, maxInterval);
 	}
 
 	/**
@@ -175,7 +176,7 @@ export class SoundControl {
 	 * @param {string} sceneName
 	 * @returns {string}
 	 */
-	getJsonFromSoundsList(sceneName) {
+	getJsonFromSounds(sceneName) {
 		return JSON.stringify({
 			sceneName: sceneName,
 			sounds: this.#loopSounds.map(sound => sound.getData())
