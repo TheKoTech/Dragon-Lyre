@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useDrop } from 'react-dnd';
 import './Editor.css';
 
@@ -6,7 +6,7 @@ import Sound from './Sound';
 import SceneSidebar from './Sidebar';
 import EditorContent from './EditorContent';
 import EditorTitlebar from './EditorTitlebar';
-import { SoundLarge, ArrowDrag } from '../../assets/icons';
+import { ArrowDrag, SoundLarge } from '../../assets/icons';
 
 import { ddTypes, getNewId, soundDefaults } from './constants';
 
@@ -50,11 +50,14 @@ function Editor({
 	/** @type [SoundCardParameters[], Dispatch<SetStateAction<SoundCardParameters[]>>] */
 	const soundState = useState([]);
 	const [sounds, setSounds] = soundState;
-	const [sceneName, setSceneName] = useState('New Scene');
+	const [sceneName, setSceneName] = useState('');
 	const [sidebarWidth,] = useState(270);
 
 	const [sidebarTab, setSidebarTab] = useState('sounds');
-	const [showSidebar, setShowSidebar] = useState(true);
+	const [sidebarShown, setSidebarShown] = useState(true);
+
+	/** @type {{current: number}} */
+	const saveTimeoutId = useRef();
 
 
 	// ========================================
@@ -74,6 +77,17 @@ function Editor({
 		})
 	}), [sounds]);
 
+	useEffect(() => {
+		clearTimeout(saveTimeoutId.current);
+		saveTimeoutId.current = setTimeout(() => {
+			if (!window.settings?.find(setting => setting.name === 'autosaveSceneWhenChanged').value) return;
+			if (sceneName === '') return;
+			if (sounds.length === 0) return;
+
+			titlebarHandlers.onSceneSave(sceneName);
+		}, 1000);
+	}, [sounds]);
+
 
 	// ========================================
 	// Handlers
@@ -82,10 +96,12 @@ function Editor({
 	function handleNewSceneCreate() {
 		editorHandlers.onNewSceneCreate();
 
-		setSceneName('New Scene');
+		setSceneName('');
 	}
 
 	function handleSceneNameChange(name) {
+		editorHandlers.onSceneNameChange(name);
+
 		setSceneName(name);
 	}
 
@@ -100,7 +116,10 @@ function Editor({
 			effects: []
 		};
 
-		const soundEvents = { onSoundStartPlayback: handleSoundStartPlayback, onSoundStartPending: handleSoundStartPending };
+		const soundEvents = {
+			onSoundStartPlayback: handleSoundStartPlayback,
+			onSoundStartPending: handleSoundStartPending
+		};
 		editorHandlers.onSoundCreate(`${ name }.${ extension }`, soundEvents);
 
 		setSounds(prevList => ([...prevList, newSound]));
@@ -264,8 +283,8 @@ function Editor({
 	}
 
 	titlebarHandlers.onNewSceneCreate = handleNewSceneCreate;
-	titlebarHandlers.onTabClick = (tab) => setSidebarTab(tab);
-	titlebarHandlers.onSidebarToggle = () => setShowSidebar(ss => !ss);
+	titlebarHandlers.onTabChoose = (tab) => setSidebarTab(tab);
+	titlebarHandlers.onSidebarToggle = () => setSidebarShown(ss => !ss);
 
 	const soundHandlers = {
 		onSoundPlay: handleSoundPlay,
@@ -289,11 +308,13 @@ function Editor({
 		<div className="editor">
 			<SceneSidebar
 				tab={ sidebarTab }
-				width={ showSidebar ? sidebarWidth : 0 }
+				width={ sidebarShown ? sidebarWidth : 0 }
 				sidebarSoundHandlers={ sidebarSoundHandlers }
 			/>
 			<EditorTitlebar
-				{ ...titlebarHandlers }
+				sidebarTab={ sidebarTab }
+				sidebarShown={ sidebarShown }
+				titlebarHandlers={ titlebarHandlers }
 			/>
 			<EditorContent
 				dropRef={ dropRef }

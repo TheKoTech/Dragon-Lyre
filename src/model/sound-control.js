@@ -5,11 +5,22 @@ import { getNewId } from '../components/editor/constants';
 
 export class SoundControl {
 
+	#sceneName = '';
 	/** @type {LoopSound[]} */
 	#loopSounds = [];
 	/** @type {OnetimeSound} */
 	#onetimeSound = undefined;
 
+
+	clearScene() {
+		this.#loopSounds.forEach(sound => sound.stop());
+		this.#loopSounds.splice(0, this.#loopSounds.length);
+		this.#sceneName = '';
+	}
+
+	changeSceneName(name) {
+		this.#sceneName = name;
+	}
 
 	// ========================================
 	// Sound Adding and Deleting
@@ -19,7 +30,8 @@ export class SoundControl {
 	/**
 	 * Creates a sound with all parameters and adds it to the `loopSounds`.
 	 * @param {string} fileName The full name of the sound file without the path.
-	 * @param {{onSoundStartPlayback: function(number, number), onSoundStartPending: function(number, number)}} soundEvents
+	 * @param {{onSoundStartPlayback: function(number, number), onSoundStartPending: function(number, number)}}
+	 *     soundEvents
 	 */
 	createSound(fileName, soundEvents) {
 		const newId = getNewId(this.#loopSounds);

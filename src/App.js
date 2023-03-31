@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 import './App.css';
@@ -8,7 +8,6 @@ import ModalWindow from './components/common/ModalWindow';
 import SettingsWindow from './components/common/SettingsWindow';
 
 import { SoundControl } from './model/sound-control';
-import { filesPaths } from './components/editor/constants';
 
 function App() {
 
@@ -34,7 +33,7 @@ function App() {
 	}, []);
 
 	useEffect(() => {
-		const settingsJson = window['fileAPI'].readFile(filesPaths.SETTINGS_FOLDER + 'settings.json');
+		const settingsJson = window['fileAPI'].readSettingsFile();
 
 		settingsJson.then(resolve => {
 			if (resolve === null) return;
@@ -62,26 +61,31 @@ function App() {
 
 		const configJson = JSON.stringify(newConfig);
 		// Add a checkmark animation in then block.
-		window['fileAPI'].writeFile(filesPaths.SETTINGS_FOLDER, 'settings.json', configJson).then();
-	}
-
-	function handleSceneSave(name) {
-		const sceneJson = sounds.getJsonFromSounds(name);
-		// Add a checkmark animation in then block.
-		window['fileAPI'].writeFile(filesPaths.SAVES_FOLDER, name + '.json', sceneJson).then();
+		window['fileAPI'].writeSettingsFile(configJson).then();
 	}
 
 	function handleSettingsShow() {
 		setSettingsShown(true);
 	}
 
-	function handleSceneCreate(name) {
+	function handleNewSceneCreate() {
+		sounds.clearScene();
+	}
 
+	function handleSceneNameChange(name) {
+		sounds.changeSceneName(name);
+	}
+
+	function handleSceneSave(name) {
+		const sceneJson = sounds.getJsonFromSounds(name);
+		// Add a checkmark animation in then block.
+		window['fileAPI'].writeFile('scenes', name + '.json', sceneJson).then();
 	}
 
 	/**
 	 * @param {string} fileName The full name of the sound file without the path.
-	 * @param {{onSoundStartPlayback: function(number, number), onSoundStartPending: function(number, number)}} soundEvents
+	 * @param {{onSoundStartPlayback: function(number, number),
+	 *          onSoundStartPending: function(number, number)}} soundEvents
 	 */
 	function handleSoundCreate(fileName, soundEvents) {
 		sounds.createSound(fileName, soundEvents);
@@ -142,10 +146,11 @@ function App() {
 	const titlebarHandlers = {
 		onSceneSave: handleSceneSave,
 		onSettingsShow: handleSettingsShow
-	}
+	};
 
 	const editorHandlers = {
-		onSceneCreate: handleSceneCreate,
+		onSceneCreate: handleNewSceneCreate,
+		onSceneNameChange: handleSceneNameChange,
 		onSoundCreate: handleSoundCreate,
 		onSoundStart: handleSoundStart,
 		onSoundPause: handleSoundPause,
@@ -175,8 +180,8 @@ function App() {
 		<DndProvider backend={ HTML5Backend }>
 			<div className="App">
 				<Editor
-					titlebarHandlers = { titlebarHandlers }
-					editorHandlers = { editorHandlers }
+					titlebarHandlers={ titlebarHandlers }
+					editorHandlers={ editorHandlers }
 					sidebarSoundHandlers={ sidebarSoundHandlers }
 				/>
 			</div>
