@@ -24,7 +24,7 @@ function createWindow() {
 	}
 
 	const win = new BrowserWindow({
-		minWidth: 600,
+		minWidth: 800,
 		minHeight: 600,
 		width: windowConfig.width,
 		height: windowConfig.height,

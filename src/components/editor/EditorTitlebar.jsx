@@ -4,76 +4,75 @@ import IconButton from '../common/IconButton';
 import WindowControls from '../common/WindowControls';
 
 function EditorTitlebar({
-	                        tab,
-	                        showSidebar,
-	                        onTabClick,
-	                        onToggleSidebar,
-	                        onUndo,
-	                        onRedo,
-	                        onSave,
-	                        onSettings,
-	                        onNewScene
+	                        sidebarTab,
+	                        sidebarShown,
+	                        titlebarHandlers
                         }) {
 	return (
 		<div className="editor-titlebar">
 			<div className="editor-titlebar__tabs">
 				<IconButton
 					iconName="HideSidebar"
-					onClick={ onToggleSidebar }
-					tooltip={ showSidebar ? `Collapse` : `Show` }
+					onClick={ titlebarHandlers.onSidebarToggle }
+					tooltip={ sidebarShown ? `Collapse` : `Show` }
 					tooltipDirection={ `right` }
-					active={ !showSidebar }
 				/>
 				<IconButton
 					iconName="Sound"
-					onClick={ () => { onTabClick('sounds'); } }
+					onClick={ () => {
+						titlebarHandlers.onTabChoose('sounds');
+					} }
 					tooltip={ `Sounds` }
 					tooltipDirection={ `bottom` }
-					active={ tab === `sounds` }
+					active={ sidebarTab === `sounds` }
 				/>
 				<IconButton
 					iconName="EffectsFrameless"
-					onClick={ () => { onTabClick('effects'); } }
+					onClick={ () => {
+						titlebarHandlers.onTabChoose('effects');
+					} }
 					tooltip={ `Effects` }
 					tooltipDirection={ `bottom` }
-					active={ tab === `effects` }
+					active={ sidebarTab === `effects` }
 				/>
 				<IconButton
 					iconName="Template"
-					onClick={ () => { onTabClick('templates'); } }
+					onClick={ () => {
+						titlebarHandlers.onTabChoose('templates');
+					} }
 					tooltip={ `Templates` }
 					tooltipDirection={ `bottom` }
-					active={ tab === `templates` }
+					active={ sidebarTab === `templates` }
 				/>
 			</div>
-			<div className='editor-titlebar__tools'>
+			<div className="editor-titlebar__tools">
 				<IconButton
-					iconName='Arrow'
-					onClick={ onUndo }
+					iconName="Arrow"
+					onClick={ null }
 					tooltip={ `Undo` }
 					tooltipDirection={ `bottom` }
 				/>
 				<IconButton
-					iconName='Arrow'
-					onClick={ onRedo }
+					iconName="Arrow"
+					onClick={ null }
 					tooltip={ `Redo` }
 					tooltipDirection={ `bottom` }
 				/>
 				<IconButton
-					iconName='Save'
-					onClick={ onSave }
+					iconName="Save"
+					onClick={ titlebarHandlers.onSceneSave }
 					tooltip={ `Save` }
 					tooltipDirection={ `bottom` }
 				/>
 				<IconButton
-					iconName='Settings'
-					onClick={ onSettings }
+					iconName="Settings"
+					onClick={ titlebarHandlers.onSettingsShow }
 					tooltip={ `Settings` }
 					tooltipDirection={ `bottom` }
 				/>
 				<IconButton
-					iconName='Temp'
-					onClick={ onNewScene }
+					iconName="Temp"
+					onClick={ titlebarHandlers.onNewSceneCreate }
 					tooltip={ `New scene` }
 					tooltipDirection={ `bottom` }
 					label={ `New scene` }

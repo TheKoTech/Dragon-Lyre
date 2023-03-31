@@ -214,7 +214,7 @@ function Sound({
 				/>
 				<IconButton
 					iconName={ intervalTypes[intervalType] !== `disabled` ? `Clock` : `ClockDisabled` }
-					tooltip={ `Change to ${ intervalTypes.at(intervalType + 1) }` }
+					tooltip={ `Change to ${ intervalTypes[(intervalType + 1) % 3] }` }
 					onClick={ handleIntervalType }
 				/>
 			</div>
