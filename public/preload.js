@@ -10,28 +10,42 @@ process.once('loaded', () => {
 	contextBridge.exposeInMainWorld('fileAPI', {
 		/**
 		 * Returns all files contained in a folder.
-		 * @param {string} folderName
+		 * @param {'sounds'|'scenes'} folder
 		 * @returns {Promise<string[]>}
 		 */
-		getFilesFromFolder: (folderName) => {
-			return ipcRenderer.invoke('save:get-files-from-folder', folderName);
+		getFileNames: (folder) => {
+			if (folder === 'sounds' || folder === 'scenes') {
+				return ipcRenderer.invoke('save:get-files-from-folder', folder);
+			} else {
+				return null;
+			}
 		},
 		/**
-		 * Reads text from a file.
-		 * @param {string} fileName
+		 * Reads settings from a file.
 		 * @returns {Promise<string>}
 		 */
-		readFile: (fileName) => {
-			return ipcRenderer.invoke('save:read-file', fileName);
+		readSettingsFile: () => {
+			return ipcRenderer.invoke('save:read-file', '', 'settings.json');
 		},
 		/**
-		 * Overwrites the file with the given text. If the file does not exist, it creates a new one.
-		 * @param {string} folderName
+		 * Overwrites the file with the given text.
+		 * @param {'sounds'|'scenes'} folder
 		 * @param {string} fileName
 		 * @param {string} data
 		 */
-		writeFile: (folderName, fileName, data) => {
-			return ipcRenderer.invoke('save:write-file', folderName, fileName, data);
+		writeFile: (folder, fileName, data) => {
+			if (folder === 'sounds' || folder === 'scenes') {
+				return ipcRenderer.invoke('save:write-file', folder, fileName, data);
+			} else {
+				return null;
+			}
+		},
+		/**
+		 * Overwrites the setting file.
+		 * @param {string} data
+		 */
+		writeSettingsFile: (data) => {
+			return ipcRenderer.invoke('save:write-file', '', 'settings', data);
 		},
 		/**
 		 * Renames a file.

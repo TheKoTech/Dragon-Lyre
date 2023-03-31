@@ -6,7 +6,6 @@ import SidebarSound from './SidebarSound';
 import SidebarEffect from './SidebarEffect';
 
 import FuzzySearch from '../../model/fuzzy-search';
-import { filesPaths } from './constants';
 
 function SceneSidebar({
 	                      width,
@@ -51,7 +50,7 @@ function SceneSidebar({
 
 
 	useEffect(() => {
-		const soundFiles = window['fileAPI'].getFilesFromFolder(filesPaths.SOUNDS_FOLDER);
+		const soundFiles = window['fileAPI'].getFileNames('sounds');
 		soundFiles.then(resolve => {
 			if (resolve === null) return;
 
@@ -66,7 +65,7 @@ function SceneSidebar({
 	}, []);
 
 	useEffect(() => {
-		const sceneFiles = window['fileAPI'].getFilesFromFolder(filesPaths.SAVES_FOLDER);
+		const sceneFiles = window['fileAPI'].getFileNames('scenes');
 		sceneFiles.then(resolve => {
 			if (resolve === null) return;
 
