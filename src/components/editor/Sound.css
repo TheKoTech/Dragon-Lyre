@@ -111,6 +111,10 @@
 	overflow: visible;
 }
 
+.sound__params .play-button__progress-bar.yellow circle {
+	stroke: var(--clr-yellow)
+}
+
 .sound__params .play-button__progress-bar circle {
 	stroke-width: 20px;
 	stroke: var(--clr-blue);
@@ -118,7 +122,12 @@
 	stroke-dasharray: 345.575;
 	stroke-dashoffset: calc(345.575 - 345.575 * var(--progress, 1));
 
-	animation: progress-bar var(--duration) linear forwards;
+	/* animation: progress-bar var(--duration) linear forwards; */
+	/* animation-name: progress-bar; */
+	animation-duration: var(--duration);
+	animation-fill-mode: forwards;
+	animation-play-state: running;
+	animation-timing-function: linear;
 
 	transform: rotateZ(-90deg) translateX(-100%);
 }
@@ -126,6 +135,12 @@
 @keyframes progress-bar {
 	to {
 		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes progress-bar-backwards {
+	to {
+		stroke-dashoffset: 345.575;
 	}
 }
 

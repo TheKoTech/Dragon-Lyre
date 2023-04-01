@@ -44,6 +44,7 @@ function Editor({
 	 * @property {string} name Sound display name.
 	 * @property {number} volume Sound volume (in the range from 0 to 1).
 	 * @property {number} duration duration in ms
+	 * @property {number} pauseDuration duration of the pause in ms
 	 * @property {number} unpauseTime last point of time when the time was unpaused
 	 * @property {number} unpauseProgress a fraction between 0 and 1 that indicates where the sound is rn
 	 * @property {number} minInterval Lower limit of interval range (in seconds).
@@ -107,16 +108,6 @@ function Editor({
 		setSounds(prevList => ([...prevList, newSound]));
 	}
 
-	function bufferReadyCallback(soundId, duration) {
-		console.log(`buffer`)
-		setSounds(s => {
-			const sound = s.find(sound => sound.id === soundId)
-			sound.duration = Math.round(duration * 1000)
-			sound.unpauseTime = Date.now()
-			sound.unpauseProgress = 0
-			return [...s]
-		})
-	}
 
 
 	// ========================================
@@ -125,19 +116,36 @@ function Editor({
 
 
 	/**
-	 * @param {number} id Sound ID.
-	 * @param {number} duration Duration of the playback (in seconds).
+	 * @param {number} soundId Sound ID.
+	 * @param {number} duration Duration of the playback in seconds.
 	 */
-	function handleSoundStart(id, duration) {
-		console.log(`sound ${ id } playback duration is ${ duration } seconds`);
+	function handleSoundStart(soundId, duration) {
+		console.log(`start`)
+		setSounds(s => {
+			const sound = s.find(sound => sound.id === soundId)
+			sound.duration = Math.round(duration * 1000)
+			sound.unpauseTime = Date.now()
+			sound.pauseDuration = undefined
+			sound.unpauseProgress = sound.unpauseProgress ?? 0
+			sound.isFinished = false
+			return [...s]
+		})
 	}
 
 	/**
-	 * @param {number} id Sound ID.
-	 * @param {number} duration Duration of the pending (in seconds).
+	 * @param {number} soundId Sound ID.
+	 * @param {number} pauseDuration Duration of the pause in seconds.
 	 */
-	function handleSoundEnd(id, duration) {
-		console.log(`sound ${ id } pending duration is ${ duration } seconds`);
+	function handleSoundEnd(soundId, pauseDuration) {
+		console.log(`end`)
+		setSounds(s => {
+			const sound = s.find(sound => sound.id === soundId)
+			sound.unpauseTime = Date.now()
+			sound.duration = Math.round(pauseDuration * 1000)
+			sound.unpauseProgress = 0
+			sound.isFinished = true
+			return [...s]
+		})
 	}
 
 	/**
@@ -160,6 +168,7 @@ function Editor({
 	function handlePlayButtonClick(id) {
 		const sound = sounds.find(sound => sound.id === id);
 		sound.isPlaying ? onPauseSound(id) : onStartSound(id);
+		console.log(`button`)
 
 		setSounds(prevList =>
 			prevList.map(sound => {
@@ -175,8 +184,7 @@ function Editor({
 					: sound
 				console.log({ pause: r.unpauseTime, progress: r.unpauseProgress })
 				return r
-			}
-			)
+			})
 		);
 	}
 

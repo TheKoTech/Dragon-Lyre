@@ -43,6 +43,7 @@ function Sound({
 	duration,
 	unpauseTime,
 	unpauseProgress,
+	isFinished,
 	minInterval,
 	maxInterval,
 	isPlaying,
@@ -200,6 +201,7 @@ function Sound({
 					duration={ duration }
 					unpauseTime={ unpauseTime }
 					unpauseProgress={ unpauseProgress }
+					isFinished={ isFinished }
 				/>
 				<Slider
 					value={ isMuted ? 0 : volume }
@@ -253,9 +255,11 @@ function Sound({
 	);
 }
 
-function PlayButton({ duration, unpauseTime, unpauseProgress, isPlaying, onClick }) {
+function PlayButton({ duration, isFinished, unpauseProgress, isPlaying, onClick }) {
 
-	const animDuration = duration - duration * unpauseProgress
+	const animDuration = Math.floor(duration - duration * unpauseProgress)
+
+	console.log(animDuration, unpauseProgress)
 
 	return (
 		<button
@@ -266,11 +270,12 @@ function PlayButton({ duration, unpauseTime, unpauseProgress, isPlaying, onClick
 				? <>
 					<Pause />
 					<svg
-						className='play-button__progress-bar'
+						className={ `play-button__progress-bar${ isFinished ? ` yellow` : `` }` }
 						viewBox='0 0 100 100'
 						style={ {
 							[`--progress`]: unpauseProgress,
-							[`--duration`]: `${ animDuration }ms`
+							[`--duration`]: `${ animDuration }ms`,
+							animationName: !isFinished ? `progress-bar` : `progress-bar-backwards`
 						} }
 					>
 						<circle r="55" cx="50" cy="50" fill="transparent" />
