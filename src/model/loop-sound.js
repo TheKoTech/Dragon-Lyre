@@ -1,7 +1,7 @@
 import NodeEffect from './node-effect';
 import TimeoutTimer from './timeout-timer';
 
-import { filesPaths, soundDefaults, getNewId } from '../components/editor/constants';
+import { soundDefaults, getNewId } from '../components/editor/constants';
 
 /**
  * @class
@@ -117,7 +117,7 @@ export default class LoopSound {
 	 * @return {Promise<void>}
 	 */
 	async loadBuffer() {
-		const response = await fetch(filesPaths.SOUNDS_FOLDER.substring(filesPaths.ROOT_FOLDER.length) + this.fileName);
+		const response = await fetch(`sounds/${this.fileName}`);
 		const arrayBuffer = await response.arrayBuffer();
 		this.#buffer = await window.audioContext.decodeAudioData(arrayBuffer);
 	}

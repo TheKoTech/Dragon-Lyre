@@ -50,7 +50,7 @@ function SceneSidebar({
 
 
 	useEffect(() => {
-		const soundFiles = window['fileAPI'].getFileNames('sounds');
+		const soundFiles = window['fileAPI'].getSoundNames();
 		soundFiles.then(resolve => {
 			if (resolve === null) return;
 
