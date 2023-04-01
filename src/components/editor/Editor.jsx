@@ -100,6 +100,8 @@ function Editor({
 	}
 
 	function handleSceneNameChange(name) {
+		if (name !== '' && !Boolean(name.match(/^(?!^(PRN|AUX|NUL|CON|COM\d|LPT\d|\..*)(\..+)?$)[^\\?*:"|/]+$/))) return;
+
 		editorHandlers.onSceneNameChange(name);
 
 		setSceneName(name);
@@ -305,7 +307,7 @@ function Editor({
 	// ========================================
 
 	return (
-		<div className="editor">
+		<div className='editor'>
 			<SceneSidebar
 				tab={ sidebarTab }
 				width={ sidebarShown ? sidebarWidth : 0 }
@@ -321,9 +323,10 @@ function Editor({
 				style={ { outline: isOver ? 'solid green 3px' : '' } } // placeholder
 			>
 				<input
-					className="editor-content__title"
-					type="text"
+					className='editor-content__title'
+					type='text'
 					value={ sceneName }
+					placeholder={ 'Type name of scene here' }
 					onChange={ (e) => handleSceneNameChange(e.target.value) }
 				/>
 				<div className={ `editor-content__sounds-list${ sounds.length === 0 ? ` empty` : `` }` }>
@@ -340,8 +343,8 @@ function Editor({
 						:
 						<>
 							<h2>Drag sounds here</h2>
-							<SoundLarge className="icon-sound-large"/>
-							<ArrowDrag className="icon-arrow-dnd"/>
+							<SoundLarge className='icon-sound-large'/>
+							<ArrowDrag className='icon-arrow-dnd'/>
 						</>
 					}
 				</div>
