@@ -138,11 +138,15 @@ app.on('window-all-closed', () => {
 // ========================================
 
 
-ipcMain.handle('save:get-files-from-folder', (event, folderName) => {
+ipcMain.handle('file:get-file-names', (event, folderName) => {
 	return readdir(`${ rootFolder }\\${ folderName }`);
 });
 
-ipcMain.handle('save:read-file', (event, folderName, fileName) => {
+ipcMain.handle('file:get-sound-names', () => {
+	return readdir(`./public/sounds`);
+});
+
+ipcMain.handle('file:read-file', (event, folderName, fileName) => {
 	return readFile(`${ rootFolder }${ folderName ? '\\' : '' }${ folderName }\\${ fileName }`, { encoding: 'utf-8' })
 	.catch(error => {
 		if (error.code === 'ENOENT') {
@@ -152,7 +156,7 @@ ipcMain.handle('save:read-file', (event, folderName, fileName) => {
 	});
 });
 
-ipcMain.handle('save:write-file', (event, folderName, fileName, data) => {
+ipcMain.handle('file:write-file', (event, folderName, fileName, data) => {
 	return writeFile(`${ rootFolder }${ folderName
 		? '\\'
 		: '' }${ folderName }\\${ fileName }`, data, { encoding: 'utf-8' })
@@ -161,7 +165,7 @@ ipcMain.handle('save:write-file', (event, folderName, fileName, data) => {
 	});
 });
 
-ipcMain.handle('save:rename-file', (event, oldName, newName) => {
+ipcMain.handle('file:rename-file', (event, oldName, newName) => {
 	return rename(oldName, newName).catch(error => {
 		if (error.code === 'ENOENT') {
 			return null;

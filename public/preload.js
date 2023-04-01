@@ -8,52 +8,56 @@ process.once('loaded', () => {
 	});
 
 	contextBridge.exposeInMainWorld('fileAPI', {
-		/**
-		 * Returns all files contained in a folder.
-		 * @param {'sounds'|'scenes'} folder
-		 * @returns {Promise<string[]>}
-		 */
+
+		/** @param {'scenes'} folder
+		 *  @returns {Promise<string[]>} */
 		getFileNames: (folder) => {
-			if (folder === 'sounds' || folder === 'scenes') {
-				return ipcRenderer.invoke('save:get-files-from-folder', folder);
+			if (folder === 'scenes') {
+				return ipcRenderer.invoke('file:get-file-names', folder);
 			} else {
-				return null;
+				return new Promise.resolve(null);
 			}
 		},
-		/**
-		 * Reads settings from a file.
-		 * @returns {Promise<string>}
-		 */
-		readSettingsFile: () => {
-			return ipcRenderer.invoke('save:read-file', '', 'settings.json');
+
+		/** @returns {Promise<string[]>} */
+		getSoundNames: () => {
+			return ipcRenderer.invoke('file:get-sound-names');
 		},
-		/**
-		 * Overwrites the file with the given text.
-		 * @param {'sounds'|'scenes'} folder
-		 * @param {string} fileName
-		 * @param {string} data
-		 */
+
+		/** @param {'scenes'} folder
+		 *  @param {string} fileName
+		 *  @returns {Promise<string[]>} */
+		readFile: (folder, fileName) => {
+			if (folder === 'scenes') {
+				return ipcRenderer.invoke('file:read-file', folder, fileName);
+			} else {
+				return new Promise.resolve(null);
+			}
+		},
+
+		/** @returns {Promise<string>} */
+		readSettingsFile: () => {
+			return ipcRenderer.invoke('file:read-file', '', 'settings.json');
+		},
+
+		/** @param {'sounds'|'scenes'} folder
+		 *  @param {string} fileName
+		 *  @param {string} data */
 		writeFile: (folder, fileName, data) => {
 			if (folder === 'sounds' || folder === 'scenes') {
-				return ipcRenderer.invoke('save:write-file', folder, fileName, data);
-			} else {
-				return null;
+				return ipcRenderer.invoke('file:write-file', folder, fileName, data);
 			}
 		},
-		/**
-		 * Overwrites the setting file.
-		 * @param {string} data
-		 */
+
+		/** @param {string} data */
 		writeSettingsFile: (data) => {
-			return ipcRenderer.invoke('save:write-file', '', 'settings', data);
+			return ipcRenderer.invoke('file:write-file', '', 'settings', data);
 		},
-		/**
-		 * Renames a file.
-		 * @param {string} oldName
-		 * @param {string} newName
-		 */
+
+		/** @param {string} oldName
+		 *  @param {string} newName */
 		renameFile: (oldName, newName) => {
-			return ipcRenderer.invoke('save:rename-file', oldName, newName);
+			return ipcRenderer.invoke('file:rename-file', oldName, newName);
 		},
 	});
 });

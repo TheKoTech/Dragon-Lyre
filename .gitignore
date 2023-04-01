@@ -27,5 +27,4 @@ yarn.lock
 
 /.idea
 /.fleet
-/public/data/sounds
-/public/data/saves
+/public/sounds/
