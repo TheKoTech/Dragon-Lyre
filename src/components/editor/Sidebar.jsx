@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import './Sidebar.css';
 
 import SearchBar from '../common/SearchBar';
+import SidebarScene from './SidebarScene';
 import SidebarSound from './SidebarSound';
 import SidebarEffect from './SidebarEffect';
 
@@ -165,7 +166,7 @@ function SceneSidebar({
 				) : null }
 				{ tab === 'templates' ? (
 					searchedScenesList.map((prop, i) =>
-						<SidebarEffect
+						<SidebarScene
 							key={ i }
 							{ ...prop } />
 					)

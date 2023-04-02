@@ -16,7 +16,8 @@ export const ddTypes = {
 	SIDEBAR_SOUND: 'sidebar_sound',
 	EDITOR_SOUND: 'editor_sound',
 	SIDEBAR_EFFECT: 'sidebar_effect',
-	SOUND_EFFECT: `sound_effect`,
+	EDITOR_EFFECT: `editor_effect`,
+	SIDEBAR_SCENE: 'sidebar_scene'
 }
 
 export const filesPaths = {

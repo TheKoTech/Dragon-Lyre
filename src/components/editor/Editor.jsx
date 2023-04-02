@@ -66,10 +66,13 @@ function Editor({
 
 
 	const [{ isOver }, dropRef] = useDrop(() => ({
-		accept: [ddTypes.SIDEBAR_SOUND, ddTypes.EDITOR_SOUND],
+		accept: [ddTypes.SIDEBAR_SOUND, ddTypes.EDITOR_SOUND, ddTypes.SIDEBAR_SCENE],
 		drop: (item, monitor) => {
 			if (monitor.getItemType() === ddTypes.SIDEBAR_SOUND) {
-				handleCreateSound(item.name, item.extension);
+				handleCreateSounds([`${ item.name }.${ item.extension }`]);
+			}
+			if (monitor.getItemType() === ddTypes.SIDEBAR_SCENE) {
+				handleSceneLoad(item.name);
 			}
 		},
 		collect: monitor => ({
@@ -99,6 +102,28 @@ function Editor({
 		setSceneName('');
 	}
 
+	function handleSceneLoad(name) {
+		const sceneJson = window['fileAPI'].readFile('scenes', `${ name }.json`);
+
+		sceneJson.then(resolve => {
+			if (resolve === null) return;
+
+			const sceneObject = JSON.parse(resolve);
+			const fileNames = sceneObject.sounds.map(sound => sound.fileName);
+			const options = sceneObject.sounds.map(sound => ({
+				volume: sound.volume,
+				minInterval: sound.minInterval,
+				maxInterval: sound.maxInterval,
+				effects: sound.effects,
+				onSoundStartPlayback: soundEvents.onSoundStartPlayback,
+				onSoundStartPending: soundEvents.onSoundStartPending
+			}));
+			handleNewSceneCreate();
+			handleSceneNameChange(sceneObject.sceneName);
+			handleCreateSounds(fileNames, options);
+		});
+	}
+
 	function handleSceneNameChange(name) {
 		if (name !== '' && !Boolean(name.match(/^(?!^(PRN|AUX|NUL|CON|COM\d|LPT\d|\..*)(\..+)?$)[^\\?*:"|/]+$/))) return;
 
@@ -107,24 +132,31 @@ function Editor({
 		setSceneName(name);
 	}
 
-	function handleCreateSound(name, extension) {
-		const newSound = {
-			id: getNewId(sounds),
-			name: name,
-			volume: soundDefaults.VOLUME,
-			minInterval: soundDefaults.MIN_INTERVAL,
-			maxInterval: soundDefaults.MAX_INTERVAL,
-			isPlaying: window.settings.find(setting => setting.name === 'autoplaySoundWhenAdded').value,
-			effects: []
-		};
+	function handleCreateSounds(fileNames, options = null) {
+		const isAutoplay = window.settings.find(setting => setting.name === 'autoplaySoundWhenAdded').value;
 
-		const soundEvents = {
-			onSoundStartPlayback: handleSoundStartPlayback,
-			onSoundStartPending: handleSoundStartPending
-		};
-		editorHandlers.onSoundCreate(`${ name }.${ extension }`, soundEvents);
+		let newId = getNewId(sounds);
+		const newSounds = fileNames.map((fileName, i) => {
+			const name = fileName.substring(0, fileName.lastIndexOf('.'));
+			const volume = options ? options[i].volume : soundDefaults.VOLUME;
+			const minInterval = options ? options[i].minInterval : soundDefaults.MIN_INTERVAL;
+			const maxInterval = options ? options[i].maxInterval : soundDefaults.MAX_INTERVAL;
+			const effects = options ? options[i].effects : [];
 
-		setSounds(prevList => ([...prevList, newSound]));
+			return {
+				id: newId++,
+				name: name,
+				volume: volume,
+				minInterval: minInterval,
+				maxInterval: maxInterval,
+				isPlaying: isAutoplay,
+				effects: effects
+			};
+		});
+
+		editorHandlers.onSoundsCreate(fileNames, options ?? [{ ...soundEvents }]);
+
+		setSounds(prevList => ([...prevList, ...newSounds]));
 	}
 
 	function handleSoundStartPlayback(id, playbackDuration) {
@@ -201,7 +233,7 @@ function Editor({
 		);
 	}
 
-	function handleSoundIntervalChange(id, [minInterval, maxInterval]) {
+	function handleSoundIntervalChange(id, minInterval, maxInterval) {
 		editorHandlers.onSoundIntervalChange(id, minInterval, maxInterval);
 
 		setSounds(prevList =>
@@ -301,13 +333,18 @@ function Editor({
 		onEffectMove: handleEffectMove,
 	};
 
+	const soundEvents = {
+		onSoundStartPlayback: handleSoundStartPlayback,
+		onSoundStartPending: handleSoundStartPending
+	};
+
 
 	// ========================================
 	// Render
 	// ========================================
 
 	return (
-		<div className='editor'>
+		<div className="editor">
 			<SceneSidebar
 				tab={ sidebarTab }
 				width={ sidebarShown ? sidebarWidth : 0 }
@@ -323,8 +360,8 @@ function Editor({
 				style={ { outline: isOver ? 'solid green 3px' : '' } } // placeholder
 			>
 				<input
-					className='editor-content__title'
-					type='text'
+					className="editor-content__title"
+					type="text"
 					value={ sceneName }
 					placeholder={ 'Type name of scene here' }
 					onChange={ (e) => handleSceneNameChange(e.target.value) }
@@ -343,8 +380,8 @@ function Editor({
 						:
 						<>
 							<h2>Drag sounds here</h2>
-							<SoundLarge className='icon-sound-large'/>
-							<ArrowDrag className='icon-arrow-dnd'/>
+							<SoundLarge className="icon-sound-large"/>
+							<ArrowDrag className="icon-arrow-dnd"/>
 						</>
 					}
 				</div>
