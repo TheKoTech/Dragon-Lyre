@@ -31,7 +31,7 @@ kanban-plugin: basic
 
 ## ### <div style='color: #297bff'>Задачи Вовы</div>
 
-- [ ] <h5 style="margin-bottom: 0"> Режим воспроизведения </h5><br><br>[`win.setAlwaysOnTop`](https://www.electronjs.org/docs/latest/api/browser-window#winsetalwaysontopflag-level-relativelevel)<br><br>[`win.resizable`](https://www.electronjs.org/docs/latest/api/browser-window#winresizable)<br><br>@{2023-04-01}
+- [ ] <h5 style="margin-bottom: 0"> Режим воспроизведения </h5><br><br>[`win.setAlwaysOnTop`](https://www.electronjs.org/docs/latest/api/browser-window#winsetalwaysontopflag-level-relativelevel)<br><br>[`win.resizable`](https://www.electronjs.org/docs/latest/api/browser-window#winresizable)<br><br>[`win.close()`](https://www.electronjs.org/docs/latest/api/browser-window#winclose)<br><br>[win.hide()](https://www.electronjs.org/docs/latest/api/browser-window#winhide)<br><br>@{2023-04-01}
 
 
 ## ### <div style='color: #f29500'>Задачи Димы</div>
