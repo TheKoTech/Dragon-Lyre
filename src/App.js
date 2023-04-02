@@ -83,12 +83,11 @@ function App() {
 	}
 
 	/**
-	 * @param {string} fileName The full name of the sound file without the path.
-	 * @param {{onSoundStartPlayback: function(number, number),
-	 *          onSoundStartPending: function(number, number)}} soundEvents
+	 * @param {string[]} fileNames The array of full names of the sound files without the path.
+	 * @param {Object} options
 	 */
-	function handleSoundCreate(fileName, soundEvents) {
-		sounds.createSound(fileName, soundEvents);
+	function handleSoundsCreate(fileNames, options) {
+		sounds.createSounds(fileNames, options);
 	}
 
 	function handleSoundStart(id) {
@@ -149,9 +148,9 @@ function App() {
 	};
 
 	const editorHandlers = {
-		onSceneCreate: handleNewSceneCreate,
+		onNewSceneCreate: handleNewSceneCreate,
 		onSceneNameChange: handleSceneNameChange,
-		onSoundCreate: handleSoundCreate,
+		onSoundsCreate: handleSoundsCreate,
 		onSoundStart: handleSoundStart,
 		onSoundPause: handleSoundPause,
 		onSoundStop: handleSoundStop,

@@ -29,20 +29,22 @@ export class SoundControl {
 
 	/**
 	 * Creates a sound with all parameters and adds it to the `loopSounds`.
-	 * @param {string} fileName The full name of the sound file without the path.
-	 * @param {{onSoundStartPlayback: function(number, number),
-	 *          onSoundStartPending: function(number, number)}} soundEvents
+	 * @param {string[]} fileNames The full names of the sound files without the path.
+	 * @param options
 	 */
-	createSound(fileName, soundEvents) {
-		const newId = getNewId(this.#loopSounds);
-		const newSound = new LoopSound(newId, fileName, soundEvents);
+	createSounds(fileNames, options) {
+		const isAutoplay = window.settings.find(setting => setting.name === 'autoplaySoundWhenAdded').value;
 
-		newSound.loadBuffer().then(() => {
+		let newId = getNewId(this.#loopSounds);
+		const newSounds = fileNames.map((fileName, i) => (new LoopSound(newId++, fileName, options[i])));
+		const soundPromises = newSounds.map(async sound => sound.loadBuffer());
+
+		Promise.all(soundPromises).then(() => newSounds.forEach(newSound => {
 			this.#loopSounds.push(newSound);
-			if (window.settings.find(setting => setting.name === 'autoplaySoundWhenAdded').value) {
+			if (isAutoplay) {
 				newSound.start();
 			}
-		});
+		}));
 	}
 
 	duplicateSound(id) {

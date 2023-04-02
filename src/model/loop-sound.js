@@ -82,17 +82,22 @@ export default class LoopSound {
 	/**
 	 * @param {number} id Sound ID. Must match the ID of the sound in {@link SoundCardParameters}.
 	 * @param {string} fileName The full name of the sound file without the path.
-	 * @param {function(number, number)} onSoundStartPlayback Function is called when sound starts playing.
-	 * The sound ID and the duration of the playback (in seconds) are passed as arguments.
-	 * @param {function(number, number)} onSoundStartPending Function is called when sound starts pending.
-	 * The sound ID and the duration of the pending (in seconds) are passed as arguments.
+	 * @param {Object} options
 	 */
-	constructor(id, fileName, { onSoundStartPlayback, onSoundStartPending }) {
+	constructor(id, fileName, options) {
 		Object.defineProperty(this, 'id', { value: id });
 		Object.defineProperty(this, 'fileName', { value: fileName });
 
-		this.#onSoundStartPlayback = onSoundStartPlayback;
-		this.#onSoundStartPending = onSoundStartPending;
+		if (options) {
+			this.#volume = options.volume ?? soundDefaults.VOLUME;
+			this.#minInterval = options.minInterval ?? soundDefaults.MIN_INTERVAL;
+			this.#maxInterval = options.maxInterval ?? soundDefaults.MAX_INTERVAL;
+			this.#effects = options.effects ?? [];
+
+			this.#onSoundStartPlayback = options.onSoundStartPlayback;
+			this.#onSoundStartPending = options.onSoundStartPending;
+		}
+
 	}
 
 	/**
@@ -101,7 +106,10 @@ export default class LoopSound {
 	 * @return {LoopSound}
 	 */
 	clone(id) {
-		const soundEvents = { onSoundStartPlayback: this.#onSoundStartPlayback, onSoundStartPending: this.#onSoundStartPending };
+		const soundEvents = {
+			onSoundStartPlayback: this.#onSoundStartPlayback,
+			onSoundStartPending: this.#onSoundStartPending
+		};
 		const newSound = new LoopSound(id, this.fileName, soundEvents);
 
 		newSound.#volume = this.#volume;
@@ -117,7 +125,7 @@ export default class LoopSound {
 	 * @return {Promise<void>}
 	 */
 	async loadBuffer() {
-		const response = await fetch(`sounds/${this.fileName}`);
+		const response = await fetch(`sounds/${ this.fileName }`);
 		const arrayBuffer = await response.arrayBuffer();
 		this.#buffer = await window.audioContext.decodeAudioData(arrayBuffer);
 	}
@@ -405,7 +413,7 @@ export default class LoopSound {
 			volume: this.#volume,
 			minInterval: this.#minInterval,
 			maxInterval: this.#maxInterval,
-			effectsList: this.#effects.map(effect => effect.getData())
+			effects: this.#effects.map(effect => effect.getData())
 		};
 	}
 }
