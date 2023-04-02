@@ -68,9 +68,6 @@ function createDataFolders() {
 	if (!existsSync(rootFolder)) {
 		mkdirSync(rootFolder);
 	}
-	if (!existsSync(`${ rootFolder }\\sounds`)) {
-		mkdirSync(`${ rootFolder }\\sounds`);
-	}
 	if (!existsSync(`${ rootFolder }\\scenes`)) {
 		mkdirSync(`${ rootFolder }\\scenes`);
 	}
