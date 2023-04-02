@@ -1,7 +1,8 @@
 .sidebar-effect {
-	padding: 5px;
 	border: 1px solid var(--clr-highlight);
 	border-radius: 7px;
 	background: var(--clr-base-20);
 	padding: 5px 10px;
+
+	cursor: grab;
 }
