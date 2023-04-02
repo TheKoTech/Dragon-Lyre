@@ -1,6 +1,6 @@
 import React from 'react';
 import { useDrag } from 'react-dnd';
-import './SidebarEffect.css';
+import './SidebarScene.css';
 
 import { ddTypes } from './constants.js';
 
