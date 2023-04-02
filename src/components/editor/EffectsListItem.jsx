@@ -23,7 +23,7 @@ export default function EffectsListItem({ index, name, onReorder, onToggle, onDe
 	}
 
 	const [, dropRef] = useDrop({
-		accept: ddTypes.SOUND_EFFECT,
+		accept: ddTypes.EDITOR_EFFECT,
 		hover: (item, monitor) => {
 
 			if (!ref.current) return;
@@ -62,7 +62,7 @@ export default function EffectsListItem({ index, name, onReorder, onToggle, onDe
 	});
 
 	const [{ isDragging }, dragRef] = useDrag({
-		type: ddTypes.SOUND_EFFECT,
+		type: ddTypes.EDITOR_EFFECT,
 		item: () => ({ currentIndex: index, initialIndex: index }),
 		collect: monitor => ({ isDragging: monitor.isDragging() })
 	});

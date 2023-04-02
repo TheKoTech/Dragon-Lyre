@@ -20,7 +20,7 @@ export default function EffectsList({ effects = [], show, onClose, onToggle, onD
 
 	/** Only call onMove on a drop */
 	const [, dropRef] = useDrop({
-		accept: ddTypes.SOUND_EFFECT,
+		accept: ddTypes.EDITOR_EFFECT,
 		drop: (item) => {
 			if (item.initialIndex !== item.currentIndex) {
 				onReorder({ source: item.initialIndex, destination: item.currentIndex });
