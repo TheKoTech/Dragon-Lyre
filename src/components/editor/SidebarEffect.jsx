@@ -1,6 +1,6 @@
-import React from 'react'
+import React from 'react';
 import { useDrag } from 'react-dnd';
-import './SidebarEffect.css'
+import './SidebarEffect.css';
 
 import { ddTypes } from './constants.js';
 
@@ -12,15 +12,15 @@ export default function SidebarEffect({ name, effect }) {
 		collect: monitor => ({
 			isDragging: monitor.isDragging()
 		})
-	}))
+	}));
 
 	return (
 		<div
-			className='sidebar-effect'
-			style={{opacity: isDragging ? .4 : 1}}
+			className="sidebar-effect"
+			style={ { opacity: isDragging ? .4 : 1 } }
 			ref={ dragRef }
 		>
 			{ name }
 		</div>
-	)
+	);
 }
