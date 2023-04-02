@@ -36,7 +36,8 @@ function Sound({
 	               soundHandlers
                }) {
 
-	const intervalTypes = [`single`, `double`, `disabled`];
+	const intervalTypes = [`double`, `single`, `disabled`];
+	const initialIntervalType = minInterval !== maxInterval ? 0 : maxInterval !== 0 ? 1 : 2;
 
 
 	// ========================================
@@ -50,7 +51,7 @@ function Sound({
 	const [soundsReorderData, setSoundsReorderData] = useState({ isOver: false, id: undefined });
 	const [isMuted, setIsMuted] = useState(false);
 	const [unmuteVolume, setUnmuteVolume] = useState(volume);
-	const [intervalType, setIntervalType] = useState(0);
+	const [intervalType, setIntervalType] = useState(initialIntervalType);
 	const [interval, setInterval] = useState([minInterval, maxInterval]);
 
 
@@ -108,23 +109,23 @@ function Sound({
 
 	const handleIntervalType = () => {
 		setIntervalType(it => (it + 1) % intervalTypes.length);
-		const type = intervalTypes.at(intervalType + 1);
+		const type = intervalTypes[(intervalType + 1) % intervalTypes.length];
 
 		if (type === `single`) {
-			soundHandlers.onSoundIntervalChange(id, [interval[1], interval[1]]);
+			soundHandlers.onSoundIntervalChange(id, interval[1], interval[1]);
 		}
 		if (type === `double`) {
-			soundHandlers.onSoundIntervalChange(id, interval);
+			soundHandlers.onSoundIntervalChange(id, interval[0], interval[1]);
 		}
 		if (type === `disabled`) {
-			soundHandlers.onSoundIntervalChange(id, [0, 0]);
+			soundHandlers.onSoundIntervalChange(id, 0, 0);
 		}
 	};
 
 	const handleIntervalChange = (value) => {
 		if (intervalTypes[intervalType] === `double`) {
 			setInterval(value);
-			soundHandlers.onSoundIntervalChange(id, value);
+			soundHandlers.onSoundIntervalChange(id, value[0], value[1]);
 		}
 		if (intervalTypes[intervalType] === `single`) {
 			setIntervalType(0);
@@ -132,7 +133,7 @@ function Sound({
 				prevInterval[0] < value ? prevInterval[0] : value,
 				value
 			]);
-			soundHandlers.onSoundIntervalChange(id, [value, value]);
+			soundHandlers.onSoundIntervalChange(id, value, value);
 		}
 	};
 
@@ -214,7 +215,7 @@ function Sound({
 				/>
 				<IconButton
 					iconName={ intervalTypes[intervalType] !== `disabled` ? `Clock` : `ClockDisabled` }
-					tooltip={ `Change to ${ intervalTypes[(intervalType + 1) % 3] }` }
+					tooltip={ `Change to ${ intervalTypes[(intervalType + 1) % intervalTypes.length] }` }
 					onClick={ handleIntervalType }
 				/>
 			</div>
