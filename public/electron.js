@@ -49,7 +49,7 @@ function createBrowserWindow() {
 			preload: path.join(__dirname, 'preload.js'),
 			nodeIntegration: true,
 			spellcheck: false,
-			devTools: true // Must be disabled before build the project.
+			devTools: false // Must be disabled before build the project.
 		}
 	});
 	if (windowConfig.isMaximized) {
@@ -71,6 +71,9 @@ function createDataFolders() {
 	if (!existsSync(`${ rootFolder }\\scenes`)) {
 		mkdirSync(`${ rootFolder }\\scenes`);
 	}
+	if (!existsSync('sounds')) {
+		mkdirSync('sounds');
+	}
 }
 
 function createEventListeners(browserWindow) {
@@ -83,6 +86,16 @@ function createEventListeners(browserWindow) {
 	browserWindow.on('moved', () => {
 		windowConfig.x = browserWindow.getPosition()[0];
 		windowConfig.y = browserWindow.getPosition()[1];
+		rewriteWindowConfigFile();
+	});
+
+	browserWindow.on('maximize', () => {
+		windowConfig.isMaximized = true;
+		rewriteWindowConfigFile();
+	});
+
+	browserWindow.on('unmaximize', () => {
+		windowConfig.isMaximized = false;
 		rewriteWindowConfigFile();
 	});
 }
@@ -140,7 +153,7 @@ ipcMain.handle('file:get-file-names', (event, folderName) => {
 });
 
 ipcMain.handle('file:get-sound-names', () => {
-	return readdir(`./public/sounds`);
+	return readdir(`sounds`);
 });
 
 ipcMain.handle('file:read-file', (event, folderName, fileName) => {
@@ -182,8 +195,6 @@ ipcMain.handle('app:maximize', () => {
 	} else {
 		win.maximize();
 	}
-	windowConfig.isMaximized = win.isMaximized();
-	rewriteWindowConfigFile();
 });
 
 ipcMain.handle('app:close', () => {
