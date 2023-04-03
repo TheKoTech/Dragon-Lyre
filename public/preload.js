@@ -40,11 +40,11 @@ process.once('loaded', () => {
 			return ipcRenderer.invoke('file:read-file', '', 'settings.json');
 		},
 
-		/** @param {'sounds'|'scenes'} folder
+		/** @param {'scenes'} folder
 		 *  @param {string} fileName
 		 *  @param {string} data */
 		writeFile: (folder, fileName, data) => {
-			if (folder === 'sounds' || folder === 'scenes') {
+			if (folder === 'scenes') {
 				return ipcRenderer.invoke('file:write-file', folder, fileName, data);
 			}
 		},
