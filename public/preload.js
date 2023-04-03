@@ -14,9 +14,8 @@ process.once('loaded', () => {
 		getFileNames: (folder) => {
 			if (folder === 'scenes') {
 				return ipcRenderer.invoke('file:get-file-names', folder);
-			} else {
-				return new Promise.resolve(null);
 			}
+			return new Promise.resolve(null);
 		},
 
 		/** @returns {Promise<string[]>} */
@@ -24,15 +23,20 @@ process.once('loaded', () => {
 			return ipcRenderer.invoke('file:get-sound-names');
 		},
 
-		/** @param {'scenes'} folder
+		/** @param {'scenes'|'sounds'} folder
 		 *  @param {string} fileName
 		 *  @returns {Promise<string[]>} */
 		readFile: (folder, fileName) => {
 			if (folder === 'scenes') {
 				return ipcRenderer.invoke('file:read-file', folder, fileName);
-			} else {
-				return new Promise.resolve(null);
 			}
+			return new Promise.resolve(null);
+		},
+
+		/** @param {string} fileName
+		 *  @returns {Promise<string>} */
+		readSound: (fileName) => {
+			return ipcRenderer.invoke('file:read-sound', fileName);
 		},
 
 		/** @returns {Promise<string>} */

@@ -49,7 +49,7 @@ function createBrowserWindow() {
 			preload: path.join(__dirname, 'preload.js'),
 			nodeIntegration: true,
 			spellcheck: false,
-			devTools: false // Must be disabled before build the project.
+			devTools: true // Must be disabled before build the project.
 		}
 	});
 	if (windowConfig.isMaximized) {
@@ -163,6 +163,16 @@ ipcMain.handle('file:read-file', (event, folderName, fileName) => {
 			return null;
 		}
 		console.error(error);
+	});
+});
+
+ipcMain.handle('file:read-sound', (event, fileName) => {
+	return readFile(`sounds/${ fileName }`, { encoding: 'base64' })
+	.catch(error => {
+		if (error.code === 'ENOENT') {
+			return null;
+		}
+		console.log(error);
 	});
 });
 
