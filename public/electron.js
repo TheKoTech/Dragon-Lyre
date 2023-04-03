@@ -16,7 +16,7 @@ const windowConfig = {
 function setupWindow() {
 	loadWindowConfig();
 
-	const browserWindow = createBrowserWindow();
+	const browserWindow = createMainWindow();
 	createDataFolders();
 	createEventListeners(browserWindow);
 	registerLocalShortcuts(browserWindow);
@@ -34,7 +34,7 @@ function loadWindowConfig() {
 	}
 }
 
-function createBrowserWindow() {
+function createMainWindow() {
 	const browserWindow = new BrowserWindow({
 		minWidth: 800,
 		minHeight: 600,
@@ -58,10 +58,22 @@ function createBrowserWindow() {
 	if (app.isPackaged) {
 		browserWindow.loadFile(path.resolve(__dirname, 'index.html')).then();
 	} else {
-		browserWindow.loadURL('http://localhost:3000').then();
+		browserWindow.loadURL('http://localhost:3000/app').then();
 		browserWindow.webContents.openDevTools();
 	}
 	return browserWindow;
+}
+
+function createGameModeWindow() {
+	const gameModeWindow = new BrowserWindow({
+		minWidth: 300,
+		minHeight: 150,
+		maxWidth: 500,
+		maxHeight:300,
+	})
+
+	gameModeWindow.loadURL('http://localhost:3000/gm')
+	return gameModeWindow
 }
 
 function createDataFolders() {
@@ -189,3 +201,7 @@ ipcMain.handle('app:maximize', () => {
 ipcMain.handle('app:close', () => {
 	BrowserWindow.getFocusedWindow().close();
 });
+
+ipcMain.handle(`app:enterGameMode`, () => {
+	const window = createGameModeWindow();
+})

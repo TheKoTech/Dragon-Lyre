@@ -18,12 +18,9 @@ export default function WindowControls() {
 
 	return (
 		<div className='window-controls'>
-			<WindowControlsButton iconName='Minimize'
-			                      onClick={ handleMinimizeBtn }/>
-			<WindowControlsButton iconName='Maximize'
-			                      onClick={ handleMaximizeBtn }/>
-			<WindowControlsButton iconName='Close'
-			                      onClick={ handleCloseBtn }/>
+			<WindowControlsButton iconName='Minimize' onClick={ handleMinimizeBtn } />
+			<WindowControlsButton iconName='Maximize' onClick={ handleMaximizeBtn } />
+			<WindowControlsButton iconName='Close' onClick={ handleCloseBtn } />
 		</div>
 	);
 }

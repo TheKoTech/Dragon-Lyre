@@ -3,11 +3,7 @@ import React from 'react';
 import IconButton from '../common/IconButton';
 import WindowControls from '../common/WindowControls';
 
-function EditorTitlebar({
-	                        sidebarTab,
-	                        sidebarShown,
-	                        titlebarHandlers
-                        }) {
+function EditorTitlebar({ sidebarTab, sidebarShown, titlebarHandlers }) {
 	return (
 		<div className="editor-titlebar">
 			<div className="editor-titlebar__tabs">
@@ -77,8 +73,15 @@ function EditorTitlebar({
 					tooltipDirection={ `bottom` }
 					label={ `New scene` }
 				/>
+				<IconButton
+					iconName="Temp"
+					onClick={ titlebarHandlers.handleEnterGameMode }
+					tooltip={ `Enter the game mode` }
+					tooltipDirection={ `bottom` }
+					label={ `Game mode` }
+				/>
 			</div>
-			<WindowControls/>
+			<WindowControls />
 		</div>
 	);
 }

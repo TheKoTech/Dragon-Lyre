@@ -144,7 +144,11 @@ function App() {
 
 	const titlebarHandlers = {
 		onSceneSave: handleSceneSave,
-		onSettingsShow: handleSettingsShow
+		onSettingsShow: handleSettingsShow,
+		handleEnterGameMode: () => { 
+			console.log(`window`)
+			window['electronAPI'].enterGameMode(); 
+		}
 	};
 
 	const editorHandlers = {
@@ -194,7 +198,7 @@ function App() {
 					title={ `Settings` }>
 					<SettingsWindow
 						initialSettings={ settings }
-						onSaveQueued={ handleSettingsSave }/>
+						onSaveQueued={ handleSettingsSave } />
 				</ModalWindow>
 				: null
 			}

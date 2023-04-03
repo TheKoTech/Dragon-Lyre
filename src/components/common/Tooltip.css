@@ -17,14 +17,16 @@
 	position: relative;
 	width: max-content;
 	max-width: 200px;
-
+	
 	padding: 5px 8px;
 	background: var(--tooltip-background-clr);
 	border-radius: 4px;
-
+	
 	transform-origin: center;
 	transform: var(--tooltip-transform);
 	animation: tooltip-appear 130ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+	font-size: .85em;
 	
 	pointer-events: none;
 	user-select: none;
