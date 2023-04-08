@@ -20,6 +20,11 @@ export const ddTypes = {
 	SIDEBAR_SCENE: 'sidebar_scene'
 };
 
+export const effectList = [
+	'Echo',
+	'Distortion'
+];
+
 /**
  * @param {{id: number}[]} list
  * @return {number}

@@ -7,6 +7,7 @@ import SidebarSound from './SidebarSound';
 import SidebarEffect from './SidebarEffect';
 
 import FuzzySearch from '../../model/fuzzy-search';
+import { effectList } from './constants';
 
 function SceneSidebar({
 	                      width,
@@ -27,10 +28,7 @@ function SceneSidebar({
 	const [searchedSoundsList, setSearchedSoundsList] = searchedSoundsListState;
 
 	/** @type [{name: string}[], Dispatch<SetStateAction<{name: string}[]>>]*/
-	const effectsListState = useState([
-		{ name: 'Echo' },
-		{ name: 'Distortion' }
-	]);
+	const effectsListState = useState(effectList.map(effect => ({ name: effect })));
 	const [effectsList,] = effectsListState;
 	/** @type [{name: string}[], Dispatch<SetStateAction<{name: string}[]>>] */
 	const searchedEffectsListState = useState([]);
@@ -51,7 +49,7 @@ function SceneSidebar({
 
 
 	useEffect(() => {
-		const soundFiles = window['fileAPI'].getSoundNames();
+		const soundFiles = window['fileAPI'].getFileNames('sounds');
 		soundFiles.then(resolve => {
 			if (resolve === null) return;
 
