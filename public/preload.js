@@ -9,34 +9,24 @@ process.once('loaded', () => {
 
 	contextBridge.exposeInMainWorld('fileAPI', {
 
-		/** @param {'scenes'} folder
+		/** @param {'scenes'|'sounds'} folder
 		 *  @returns {Promise<string[]>} */
 		getFileNames: (folder) => {
-			if (folder === 'scenes') {
+			if (['sounds', 'scenes'].includes(folder)) {
 				return ipcRenderer.invoke('file:get-file-names', folder);
 			}
 			return new Promise.resolve(null);
-		},
-
-		/** @returns {Promise<string[]>} */
-		getSoundNames: () => {
-			return ipcRenderer.invoke('file:get-sound-names');
 		},
 
 		/** @param {'scenes'|'sounds'} folder
 		 *  @param {string} fileName
 		 *  @returns {Promise<string[]>} */
 		readFile: (folder, fileName) => {
-			if (folder === 'scenes') {
+			if (['sounds', 'scenes'].includes(folder)) {
+				console.log(fileName);
 				return ipcRenderer.invoke('file:read-file', folder, fileName);
 			}
 			return new Promise.resolve(null);
-		},
-
-		/** @param {string} fileName
-		 *  @returns {Promise<string>} */
-		readSound: (fileName) => {
-			return ipcRenderer.invoke('file:read-sound', fileName);
 		},
 
 		/** @returns {Promise<string>} */

@@ -4,7 +4,8 @@ const localShortcut = require('electron-localshortcut');
 const { readdir, readFile, writeFile, rename } = require('node:fs/promises');
 const { existsSync, mkdirSync, readFileSync, writeFileSync } = require('fs');
 
-const rootFolder = `${ app.getPath('appData') }\\Dragon Lyre`;
+const appDataFolder = `${ app.getPath('appData') }\\Dragon Lyre`;
+const projectFolder = `${ app.getAppPath() }\\`;
 const windowConfig = {
 	width: undefined,
 	height: undefined,
@@ -24,7 +25,7 @@ function setupWindow() {
 
 function loadWindowConfig() {
 	try {
-		const filePath = `${ rootFolder }\\window-config.json`;
+		const filePath = `${ appDataFolder }\\window-config.json`;
 		const windowConfigJson = readFileSync(filePath, { encoding: 'utf-8' });
 		Object.assign(windowConfig, JSON.parse(windowConfigJson));
 	} catch (error) {
@@ -65,14 +66,14 @@ function createBrowserWindow() {
 }
 
 function createDataFolders() {
-	if (!existsSync(rootFolder)) {
-		mkdirSync(rootFolder);
+	if (!existsSync(appDataFolder)) {
+		mkdirSync(appDataFolder);
 	}
-	if (!existsSync(`${ rootFolder }\\scenes`)) {
-		mkdirSync(`${ rootFolder }\\scenes`);
+	if (!existsSync(`${ projectFolder }\\sounds`)) {
+		mkdirSync(`${ projectFolder }\\sounds`);
 	}
-	if (!existsSync('sounds')) {
-		mkdirSync('sounds');
+	if (!existsSync(`${ appDataFolder }\\scenes`)) {
+		mkdirSync(`${ appDataFolder }\\scenes`);
 	}
 }
 
@@ -101,7 +102,7 @@ function createEventListeners(browserWindow) {
 }
 
 function rewriteWindowConfigFile() {
-	const filePath = `${ rootFolder }\\window-config.json`;
+	const filePath = `${ appDataFolder }\\window-config.json`;
 	const configJson = JSON.stringify(windowConfig);
 	writeFileSync(filePath, configJson, { encoding: 'utf-8' });
 }
@@ -144,55 +145,9 @@ app.on('window-all-closed', () => {
 
 
 // ========================================
-// Handlers
+// Handlers: App
 // ========================================
 
-
-ipcMain.handle('file:get-file-names', (event, folderName) => {
-	return readdir(`${ rootFolder }\\${ folderName }`);
-});
-
-ipcMain.handle('file:get-sound-names', () => {
-	return readdir(`sounds`);
-});
-
-ipcMain.handle('file:read-file', (event, folderName, fileName) => {
-	return readFile(`${ rootFolder }${ folderName ? '\\' : '' }${ folderName }\\${ fileName }`, { encoding: 'utf-8' })
-	.catch(error => {
-		if (error.code === 'ENOENT') {
-			return null;
-		}
-		console.error(error);
-	});
-});
-
-ipcMain.handle('file:read-sound', (event, fileName) => {
-	return readFile(`sounds/${ fileName }`, { encoding: 'base64' })
-	.catch(error => {
-		if (error.code === 'ENOENT') {
-			return null;
-		}
-		console.log(error);
-	});
-});
-
-ipcMain.handle('file:write-file', (event, folderName, fileName, data) => {
-	return writeFile(`${ rootFolder }${ folderName
-		? '\\'
-		: '' }${ folderName }\\${ fileName }`, data, { encoding: 'utf-8' })
-	.catch(error => {
-		console.error(error);
-	});
-});
-
-ipcMain.handle('file:rename-file', (event, oldName, newName) => {
-	return rename(oldName, newName).catch(error => {
-		if (error.code === 'ENOENT') {
-			return null;
-		}
-		console.error(error);
-	});
-});
 
 ipcMain.handle('app:minimize', () => {
 	BrowserWindow.getFocusedWindow().minimize();
@@ -209,4 +164,46 @@ ipcMain.handle('app:maximize', () => {
 
 ipcMain.handle('app:close', () => {
 	BrowserWindow.getFocusedWindow().close();
+});
+
+
+// ========================================
+// Handlers: File
+// ========================================
+
+
+ipcMain.handle('file:get-file-names', (event, folderName) => {
+	const filePath = `${ folderName === 'sounds' ? projectFolder : appDataFolder }\\${ folderName }`;
+
+	return readdir(filePath);
+});
+
+ipcMain.handle('file:read-file', (event, folderName, fileName) => {
+	const encoding = folderName === 'sounds' ? 'base64' : 'utf8';
+	const filePath = `${ folderName === 'sounds' ? projectFolder : appDataFolder }${ folderName }\\${ fileName }`;
+
+	return readFile(filePath, { encoding: encoding })
+	.catch(error => {
+		if (error.code === 'ENOENT') {
+			return null;
+		}
+		console.error(error);
+	});
+});
+
+ipcMain.handle('file:write-file', (event, folderName, fileName, data) => {
+	const filePath = `${ appDataFolder }${ folderName ? '\\' : '' }${ folderName }\\${ fileName }`;
+	return writeFile(filePath, data, { encoding: 'utf-8' })
+	.catch(error => {
+		console.error(error);
+	});
+});
+
+ipcMain.handle('file:rename-file', (event, oldName, newName) => {
+	return rename(oldName, newName).catch(error => {
+		if (error.code === 'ENOENT') {
+			return null;
+		}
+		console.error(error);
+	});
 });
