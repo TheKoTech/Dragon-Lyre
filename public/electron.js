@@ -14,6 +14,9 @@ const windowConfig = {
 	isMaximized: false
 };
 
+/** @type BrowserWindow | undefined */
+let compactWindow;
+
 function setupWindow() {
 	loadWindowConfig();
 
@@ -57,7 +60,7 @@ function createMainWindow() {
 		browserWindow.maximize();
 	}
 	if (app.isPackaged) {
-		browserWindow.loadFile(path.resolve(__dirname, 'index.html')).then();
+		browserWindow.loadFile(path.resolve(__dirname, 'index.html/app')).then();
 	} else {
 		browserWindow.loadURL('http://localhost:3000/app').then();
 		browserWindow.webContents.openDevTools();
@@ -65,16 +68,27 @@ function createMainWindow() {
 	return browserWindow;
 }
 
-function createGameModeWindow() {
-	const gameModeWindow = new BrowserWindow({
+function createCompactWindow() {
+	const win = new BrowserWindow({
 		minWidth: 300,
+		width: 300,
+		height: 150,
 		minHeight: 150,
 		maxWidth: 500,
-		maxHeight:300,
+		maxHeight: 300,
 	})
 
-	gameModeWindow.loadURL('http://localhost:3000/gm')
-	return gameModeWindow
+	win.loadURL(`http://localhost:3000/gm`)
+
+	if (app.isPackaged) {
+		win.loadFile(path.resolve(__dirname, 'index.html/compact')).then();
+	} else {
+		win.loadURL('http://localhost:3000/compact').then();
+	}
+
+	win.on(`closed`, () => compactWindow = undefined);
+
+	return win;
 }
 
 function createDataFolders() {
@@ -195,20 +209,20 @@ ipcMain.handle('file:read-file', (event, folderName, fileName) => {
 	const filePath = `${ folderName === 'sounds' ? projectFolder : appDataFolder }${ folderName }\\${ fileName }`;
 
 	return readFile(filePath, { encoding: encoding })
-	.catch(error => {
-		if (error.code === 'ENOENT') {
-			return null;
-		}
-		console.error(error);
-	});
+		.catch(error => {
+			if (error.code === 'ENOENT') {
+				return null;
+			}
+			console.error(error);
+		});
 });
 
 ipcMain.handle('file:write-file', (event, folderName, fileName, data) => {
 	const filePath = `${ appDataFolder }${ folderName ? '\\' : '' }${ folderName }\\${ fileName }`;
 	return writeFile(filePath, data, { encoding: 'utf-8' })
-	.catch(error => {
-		console.error(error);
-	});
+		.catch(error => {
+			console.error(error);
+		});
 });
 
 ipcMain.handle('file:rename-file', (event, oldName, newName) => {
@@ -220,6 +234,17 @@ ipcMain.handle('file:rename-file', (event, oldName, newName) => {
 	});
 });
 
-ipcMain.handle(`app:enterGameMode`, () => {
-	const window = createGameModeWindow();
+
+// ========================================
+// Handlers: compactMode
+// ========================================
+
+
+
+ipcMain.handle(`app:openCompactWindow`, () => {
+	if (!compactWindow) {
+		compactWindow = createCompactWindow();
+	} else {
+		compactWindow.focus()
+	}
 })

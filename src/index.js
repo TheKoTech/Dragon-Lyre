@@ -15,7 +15,7 @@ const router = createBrowserRouter([
 				element: <App />
 			},
 			{
-				path: `gm`,
+				path: `compact`,
 				element: <h1>G A M E M O D E</h1>
 			},
 		],
