@@ -4,6 +4,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import './index.css';
 
 import App from './App';
+import CompactWindow from './components/compactWindow/CompactWindow.tsx';
 
 const router = createBrowserRouter([
 	{
@@ -16,7 +17,7 @@ const router = createBrowserRouter([
 			},
 			{
 				path: `compact`,
-				element: <h1>G A M E M O D E</h1>
+				element: <CompactWindow />
 			},
 		],
 		errorElement: <div style={ { textAlign: `center`, marginTop: `calc(50vh - 25px)` } }>

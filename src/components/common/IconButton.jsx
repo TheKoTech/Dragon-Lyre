@@ -7,10 +7,11 @@ import { Tooltip } from './Tooltip';
  * 
  * @param {object} IconButton
  * @param {string} IconButton.iconName - name of the icon from the icons.js file
- * @param {string} IconButton.label - visible label for the icon
- * @param {string} IconButton.tooltip - the text of the tooltip
- * @param {string} IconButton.tooltipDirection - one of: `top`, `right`, `bottom`, `left`
- * @param {boolean} IconButton.active
+ * @param {string} [IconButton.label] - visible label for the icon
+ * @param {string} [IconButton.tooltip] - the text of the tooltip
+ * @param {string} [IconButton.tooltipDirection] - one of: `top`, `right`, `bottom`, `left`
+ * @param {boolean} [IconButton.active]
+ * @param {React.MouseEventHandler} [IconButton.onClick]
  * @returns 
  */
 function IconButton({ iconName, label, active, tooltip, tooltipDirection, onClick }) {

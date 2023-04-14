@@ -102,8 +102,8 @@
 	font-style: italic;
 }
 
-:where(html, body, #root, .App) {
-	overflow: hidden;
+html, body, #root, .App {
+	overflow: visible;
 	position: relative;
 	width: 100%;
 	height: 100%;
@@ -116,9 +116,7 @@ body {
 	margin: 0;
 	font-family: Nunito, sans-serif;
 	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
 	color: var(--clr-text-normal);
-	background: var(--clr-base-00);
 
 	--clr-base-00: rgb(29 29 29);
 	--clr-base-10: rgb(37 37 37);

@@ -70,15 +70,23 @@ function createMainWindow() {
 
 function createCompactWindow() {
 	const win = new BrowserWindow({
-		minWidth: 300,
-		width: 300,
-		height: 150,
-		minHeight: 150,
-		maxWidth: 500,
-		maxHeight: 300,
-	})
+		minWidth: 170,
+		width: 250,
+		height: 112,
+		minHeight: 112,
+		maxWidth: 300,
+		maxHeight: 112,
+		alwaysOnTop: true,
+		frame: false,
+		transparent: true,
+		webPreferences: {
+			preload: path.join(__dirname, 'preload.js'),
+			nodeIntegration: true,
+			spellcheck: false,
+		}
+	});
 
-	win.loadURL(`http://localhost:3000/gm`)
+	win.loadURL(`http://localhost:3000/gm`);
 
 	if (app.isPackaged) {
 		win.loadFile(path.resolve(__dirname, 'index.html/compact')).then();
@@ -245,6 +253,6 @@ ipcMain.handle(`app:openCompactWindow`, () => {
 	if (!compactWindow) {
 		compactWindow = createCompactWindow();
 	} else {
-		compactWindow.focus()
+		compactWindow.focus();
 	}
 })

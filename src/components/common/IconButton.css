@@ -13,6 +13,7 @@
 	line-height: 1em;
 	font-size: .9rem;
 	align-items: center;
+	justify-content: start;
 	box-sizing: border-box;
 }
 
