@@ -1,5 +1,6 @@
 .icon-button {
 	cursor: pointer;
+	-webkit-app-region: no-drag;
 }
 
 .icon-button__content {
@@ -12,13 +13,12 @@
 	line-height: 1em;
 	font-size: .9rem;
 	align-items: center;
-	-webkit-app-region: no-drag;
-	cursor: pointer;
 	box-sizing: border-box;
 }
 
 .icon-button__content label {
 	padding-top: 1px;
+	cursor: pointer;
 }
 
 .icon-button:hover .icon-button__content {

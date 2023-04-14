@@ -25,11 +25,20 @@
 
 .editor-titlebar>* {
 	display: flex;
-	gap: 6px;
 }
 
 .editor-titlebar__tools {
 	width: 100%;
+}
+
+.editor-titlebar__tabs, .editor-titlebar__tools{
+	justify-content: stretch;
+	height: 100%;
+}
+
+:where(.editor-titlebar__tools, .editor-titlebar__tabs) .icon-button__content {
+	margin: 6px 3px;
+
 }
 
 .editor-titlebar__tabs {
@@ -37,17 +46,15 @@
 	box-sizing: border-box;
 
 	-webkit-app-region: drag;
-	padding-left: 10px;
 }
 
-.editor-titlebar__tabs {
-	padding: 6px;
+.editor-titlebar__tabs>*:first-of-type>* {
+	margin-left: 10px;
 }
 
 .editor-titlebar__tools .icon-button:first-of-type svg {
 	transform: rotate(180deg);
 }
-
 
 .editor-content {
 	grid-area: editor-content;
