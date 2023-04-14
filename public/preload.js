@@ -11,30 +11,24 @@ process.once('loaded', () => {
 
 	contextBridge.exposeInMainWorld('fileAPI', {
 
-		/** @param {'scenes'} folder
+		/** @param {'scenes'|'sounds'} folder
 		 *  @returns {Promise<string[]>} */
 		getFileNames: (folder) => {
-			if (folder === 'scenes') {
+			if (['sounds', 'scenes'].includes(folder)) {
 				return ipcRenderer.invoke('file:get-file-names', folder);
-			} else {
-				return new Promise.resolve(null);
 			}
+			return new Promise.resolve(null);
 		},
 
-		/** @returns {Promise<string[]>} */
-		getSoundNames: () => {
-			return ipcRenderer.invoke('file:get-sound-names');
-		},
-
-		/** @param {'scenes'} folder
+		/** @param {'scenes'|'sounds'} folder
 		 *  @param {string} fileName
 		 *  @returns {Promise<string[]>} */
 		readFile: (folder, fileName) => {
-			if (folder === 'scenes') {
+			if (['sounds', 'scenes'].includes(folder)) {
+				console.log(fileName);
 				return ipcRenderer.invoke('file:read-file', folder, fileName);
-			} else {
-				return new Promise.resolve(null);
 			}
+			return new Promise.resolve(null);
 		},
 
 		/** @returns {Promise<string>} */
@@ -42,11 +36,11 @@ process.once('loaded', () => {
 			return ipcRenderer.invoke('file:read-file', '', 'settings.json');
 		},
 
-		/** @param {'sounds'|'scenes'} folder
+		/** @param {'scenes'} folder
 		 *  @param {string} fileName
 		 *  @param {string} data */
 		writeFile: (folder, fileName, data) => {
-			if (folder === 'sounds' || folder === 'scenes') {
+			if (folder === 'scenes') {
 				return ipcRenderer.invoke('file:write-file', folder, fileName, data);
 			}
 		},

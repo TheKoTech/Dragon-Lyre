@@ -1,4 +1,4 @@
-import { filesPaths } from '../components/editor/constants';
+import { base64DecToArr } from '../components/editor/constants';
 
 export default class OnetimeSound {
 
@@ -27,8 +27,10 @@ export default class OnetimeSound {
 	 * @return {Promise<void>}
 	 */
 	async loadBuffer() {
-		const response = await fetch(filesPaths.SOUNDS_FOLDER.substring(filesPaths.ROOT_FOLDER.length) + this.#fileName);
-		const arrayBuffer = await response.arrayBuffer();
+		const bufferFile = await window['fileAPI'].readFile('sounds', this.fileName);
+
+		if (bufferFile === null) return;
+		const arrayBuffer = base64DecToArr(bufferFile).buffer;
 		this.#buffer = await window.audioContext.decodeAudioData(arrayBuffer);
 	}
 

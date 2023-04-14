@@ -8,6 +8,7 @@
 }
 
 .tooltip {
+	font-size: 0.9rem;
 	position: absolute;
 	width: 0;
 	height: 0;
