@@ -4,7 +4,7 @@ const localShortcut = require('electron-localshortcut');
 const { readdir, readFile, writeFile, rename } = require('node:fs/promises');
 const { existsSync, mkdirSync, readFileSync, writeFileSync } = require('fs');
 
-const appDataFolder = `${ app.getPath('appData') }\\Dragon Lyre`;
+const appDataFolder = `${ app.getPath('appData') }\\Dragon Lyre\\`;
 const projectFolder = `${ app.getAppPath() }\\`;
 const windowConfig = {
 	width: undefined,
@@ -25,7 +25,7 @@ function setupWindow() {
 
 function loadWindowConfig() {
 	try {
-		const filePath = `${ appDataFolder }\\window-config.json`;
+		const filePath = `${ appDataFolder }window-config.json`;
 		const windowConfigJson = readFileSync(filePath, { encoding: 'utf-8' });
 		Object.assign(windowConfig, JSON.parse(windowConfigJson));
 	} catch (error) {
@@ -72,8 +72,8 @@ function createDataFolders() {
 	if (!existsSync(`${ projectFolder }\\sounds`)) {
 		mkdirSync(`${ projectFolder }\\sounds`);
 	}
-	if (!existsSync(`${ appDataFolder }\\scenes`)) {
-		mkdirSync(`${ appDataFolder }\\scenes`);
+	if (!existsSync(`${ appDataFolder }scenes`)) {
+		mkdirSync(`${ appDataFolder }scenes`);
 	}
 }
 
@@ -102,7 +102,7 @@ function createEventListeners(browserWindow) {
 }
 
 function rewriteWindowConfigFile() {
-	const filePath = `${ appDataFolder }\\window-config.json`;
+	const filePath = `${ appDataFolder }window-config.json`;
 	const configJson = JSON.stringify(windowConfig);
 	writeFileSync(filePath, configJson, { encoding: 'utf-8' });
 }
@@ -192,7 +192,7 @@ ipcMain.handle('file:read-file', (event, folderName, fileName) => {
 });
 
 ipcMain.handle('file:write-file', (event, folderName, fileName, data) => {
-	const filePath = `${ appDataFolder }${ folderName ? '\\' : '' }${ folderName }\\${ fileName }`;
+	const filePath = `${ appDataFolder }${ folderName }\\${ fileName }`;
 	return writeFile(filePath, data, { encoding: 'utf-8' })
 	.catch(error => {
 		console.error(error);
