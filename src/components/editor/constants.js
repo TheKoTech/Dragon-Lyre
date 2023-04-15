@@ -33,6 +33,10 @@ export function getNewId(list) {
 	return Math.max(...list.map(element => element.id), -1) + 1;
 }
 
+export function getSetting(name) {
+	return window.settings?.find(setting => setting.name === name).value;
+}
+
 export function base64DecToArr(sBase64) {
 	// Remove any non-base64 characters, such as trailing "=", whitespace, and more.
 	const sB64Enc = sBase64.replace(/[^A-Za-z0-9+/]/g, '');
