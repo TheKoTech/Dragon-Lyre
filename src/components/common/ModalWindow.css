@@ -30,7 +30,7 @@
 	padding: 22px 0 40px 40px;
 }
 
-.modal .icon-button:first-of-type {
+.modal .padded-button:first-of-type {
 	position: absolute;
 	right: 15px;
 	top: 15px;

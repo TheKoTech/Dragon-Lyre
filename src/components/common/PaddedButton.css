@@ -1,9 +1,9 @@
-.icon-button {
+.padded-button {
 	cursor: pointer;
 	-webkit-app-region: no-drag;
 }
 
-.icon-button__content {
+.padded-button__content {
 	display: flex;
 	height: 24px;
 	min-width: 24px;
@@ -17,15 +17,15 @@
 	box-sizing: border-box;
 }
 
-.icon-button__content label {
+.padded-button__content label {
 	padding-top: 1px;
 	cursor: pointer;
 }
 
-.icon-button:hover .icon-button__content {
+.padded-button:hover .padded-button__content {
 	background-color: var(--clr-highlight);
 }
 
-.icon-button.active .icon-button__content {
+.padded-button.active .padded-button__content {
 	background-color: var(--clr-highlight);
 }

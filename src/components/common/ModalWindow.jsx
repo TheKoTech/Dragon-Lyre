@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import IconButton from './IconButton';
+import PaddedButton from './PaddedButton';
 import './ModalWindow.css';
 
 export default function ModalWindow({ onClose, width, title, children }) {
@@ -46,7 +46,7 @@ export default function ModalWindow({ onClose, width, title, children }) {
 				ref={ wrapperRef }
 				style={ { width: width ? width : 1400 } }
 			>
-				<IconButton onClick={ onClose } iconName="Cross" />
+				<PaddedButton onClick={ onClose } iconName="Cross" />
 				<h1>{ title }</h1>
 				{ children }
 			</div>

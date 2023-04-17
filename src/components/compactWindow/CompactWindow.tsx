@@ -1,46 +1,33 @@
-import React, { MouseEventHandler } from 'react'
+import React from 'react'
 import './CompactWindow.css'
-import IconButton from '../common/IconButton'
-
-
-type RowProps = {
-	label: string,
-	onClick: MouseEventHandler,
-	onEdit: MouseEventHandler,
-}
-
-function TextButton({ label, onClick, onEdit }: RowProps) {
-	return (
-		<div className='text-button' onClick={onClick}>
-			<div className="text-button__content">
-				{label}
-			</div>
-		</div>
-	);
-}
-
+import PaddedButton from '../common/PaddedButton'
+// @ts-ignore
+import { RowButton } from './RowButton.tsx'
 
 export default function CompactWindow() {
 	return (
 		<div className='compact'>
 			<div className='compact__row compact__row--top'>
 				<div className='compact__row-left'>
-					<IconButton iconName='Fire' />
-					<IconButton iconName='EffectsActive' />
+					<PaddedButton iconName='Fire' tooltip='Quick scene' tooltipDirection='right' />
+					<PaddedButton iconName='Volume' />
 				</div>
 				<div className='compact__row-right'>
-					<IconButton iconName='Volume' />
-					<IconButton iconName='CrossSmall' onClick={() => window['electronAPI'].close()} />
+					<PaddedButton iconName='ExitCompact' onClick={() => window['electronAPI'].close()} tooltip='Exit compact mode' tooltipDirection='left' />
 				</div>
 			</div>
-			<div className='compact__row compact__row--scene'>
-				<IconButton iconName='List' />
-				<TextButton label={`Castle - day`} onClick={() => { }} onEdit={() => { }} />
-			</div>
-			<div className='compact__row compact__row--music'>
-				<IconButton iconName='Music' />
-				<TextButton label={`Muzique`} onClick={() => { }} onEdit={() => { }} />
-			</div>
+			<RowButton
+				text="Fungus Bogs"
+				alt="Select Scene"
+				onPrimaryClick={() => { }}
+				onSecondaryClick={() => { }}
+			/>
+			<RowButton
+				text="Song Shmong"
+				alt="View Playlists"
+				onPrimaryClick={() => { }}
+				onSecondaryClick={() => { }}
+			/>
 		</div>
 	)
 }

@@ -20,10 +20,10 @@ const router = createBrowserRouter([
 				element: <CompactWindow />
 			},
 		],
-		errorElement: <div style={ { textAlign: `center`, marginTop: `calc(50vh - 25px)` } }>
-			<h1>Error</h1>
-			<a href={ `/` } style={ { color: `#ffff88` } }> Go bacc </a>
-		</div>
+		// errorElement: <div style={ { textAlign: `center`, marginTop: `calc(50vh - 25px)` } }>
+		// 	<h1>Error</h1>
+		// 	<a href={ `/` } style={ { color: `#ffff88` } }> Go bacc </a>
+		// </div>
 	},
 ])
 

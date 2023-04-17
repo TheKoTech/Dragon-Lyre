@@ -4,7 +4,7 @@ import 'react-range-slider-input/dist/style.css';
 
 import Slider from '../common/Slider';
 import PopupMenu from '../common/PopupMenu';
-import IconButton from '../common/IconButton';
+import PaddedButton from '../common/PaddedButton';
 import EffectsList from './EffectsList';
 import DoubleSlider from '../common/DoubleSlider';
 import PopupMenuItem from '../common/PopupMenuItem';
@@ -25,16 +25,16 @@ import { Pause, Play } from '../../assets/icons';
  * @param {CardEffectParameters[]} Sound.effects
  */
 function Sound({
-	               id,
-	               name,
-	               volume,
-	               minInterval,
-	               maxInterval,
-	               isPlaying,
-	               effects,
-	               onEditorSoundOver,
-	               soundHandlers
-               }) {
+	id,
+	name,
+	volume,
+	minInterval,
+	maxInterval,
+	isPlaying,
+	effects,
+	onEditorSoundOver,
+	soundHandlers
+}) {
 
 	const intervalTypes = [`double`, `single`, `disabled`];
 	const initialIntervalType = minInterval !== maxInterval ? 0 : maxInterval !== 0 ? 1 : 2;
@@ -145,21 +145,21 @@ function Sound({
 
 	return (
 		<div className="sound"
-		     ref={ (el) => {
-			     dropSidebarRef(el);
-			     dropEditorRef(el);
-		     } }
-		     style={ { opacity: isDragging ? 0 : null } }
+			ref={ (el) => {
+				dropSidebarRef(el);
+				dropEditorRef(el);
+			} }
+			style={ { opacity: isDragging ? 0 : null } }
 		>
-			<div className="sound__drag-area" ref={ dragRef }/>
+			<div className="sound__drag-area" ref={ dragRef } />
 			<div className="sound__title">
 				<input
 					type="text"
 					value={ name }
 					onChange={ (e) => soundHandlers.onSoundNameChange(id, e.target.value) }
 				/>
-				<IconButton iconName={ 'Effects' } onClick={ () => setEffectsShown(true) }/>
-				<IconButton iconName={ 'Options' } onClick={ () => setPopupShown(true) }/>
+				<PaddedButton iconName={ 'Effects' } onClick={ () => setEffectsShown(true) } />
+				<PaddedButton iconName={ 'Options' } onClick={ () => setPopupShown(true) } />
 			</div>
 			<PopupMenu
 				show={ popupShown }
@@ -208,12 +208,12 @@ function Sound({
 						onInput={ handleIntervalChange }
 					/>
 					: null }
-				<IconButton
+				<PaddedButton
 					iconName={ isMuted ? `VolumeDisabled` : `Volume` }
 					tooltip={ isMuted ? `Unmute` : `Mute` }
 					onClick={ handleMute }
 				/>
-				<IconButton
+				<PaddedButton
 					iconName={ intervalTypes[intervalType] !== `disabled` ? `Clock` : `ClockDisabled` }
 					tooltip={ `Change to ${ intervalTypes[(intervalType + 1) % intervalTypes.length] }` }
 					onClick={ handleIntervalType }
@@ -238,11 +238,11 @@ function PlayButton({ isPlaying, onClick }) {
 			onClick={ onClick }
 		>
 			{ isPlaying
-				? <Pause/>
-				: <Play/>
+				? <Pause />
+				: <Play />
 			}
 			<svg className="play-button__progress-bar" viewBox="0 0 100 100">
-				<circle r="55" cx="50" cy="50" fill="transparent" strokeDasharray="345.575" strokeDashoffset="0"/>
+				<circle r="55" cx="50" cy="50" fill="transparent" strokeDasharray="345.575" strokeDashoffset="0" />
 			</svg>
 		</button>
 	);

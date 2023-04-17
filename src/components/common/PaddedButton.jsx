@@ -1,34 +1,35 @@
 import React from 'react';
 import * as Icons from '../../assets/icons';
-import './IconButton.css';
+import './PaddedButton.css';
 import { Tooltip } from './Tooltip';
 
 /**
  * 
  * @param {object} IconButton
- * @param {string} IconButton.iconName - name of the icon from the icons.js file
+ * @param {string} [IconButton.iconName] - name of the icon from the icons.js file
  * @param {string} [IconButton.label] - visible label for the icon
  * @param {string} [IconButton.tooltip] - the text of the tooltip
  * @param {string} [IconButton.tooltipDirection] - one of: `top`, `right`, `bottom`, `left`
  * @param {boolean} [IconButton.active]
  * @param {React.MouseEventHandler} [IconButton.onClick]
+ * @param {string} [IconButton.className]
  * @returns 
  */
-function IconButton({ iconName, label, active, tooltip, tooltipDirection, onClick }) {
-	const Icon = Icons[iconName];
+function PaddedButton({ iconName, label, active, tooltip, tooltipDirection, onClick, className }) {
+	const Icon = Icons[iconName] || undefined;
 	return (
 		<Tooltip
 			tooltip={ tooltip }
 			tooltipDirection={ tooltipDirection }
 			onClick={ onClick }
-			className={ `icon-button${ active ? ` active` : `` }` }
+			className={ `padded-button ${ className ?? `` }${ active ? ` active` : `` }` }
 		>
-			<div className="icon-button__content">
-				{ <Icon /> }
+			<div className="padded-button__content">
+				{ Icon ? <Icon /> : null }
 				{ label ? <label>{ label }</label> : '' }
 			</div>
 		</Tooltip>
 	);
 }
 
-export default IconButton;
+export default PaddedButton;

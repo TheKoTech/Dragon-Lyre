@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { useDrag, useDrop } from 'react-dnd';
 import { ddTypes } from './constants';
-import IconButton from '../common/IconButton';
+import PaddedButton from '../common/PaddedButton';
 
 /**
  * A single item of the EffectsList.
@@ -77,7 +77,7 @@ export default function EffectsListItem({ index, name, onReorder, onToggle, onDe
 			{ ...props }
 		>
 			<span> { name } </span>
-			<IconButton
+			<PaddedButton
 				iconName={ `Cross` }
 				onClick={ handleDelete }
 			/>

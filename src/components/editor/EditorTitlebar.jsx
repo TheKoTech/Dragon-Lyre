@@ -1,19 +1,19 @@
 import React from 'react';
 
-import IconButton from '../common/IconButton';
+import PaddedButton from '../common/PaddedButton';
 import WindowControls from '../common/WindowControls';
 
 function EditorTitlebar({ sidebarTab, sidebarShown, titlebarHandlers }) {
 	return (
 		<div className="editor-titlebar">
 			<div className="editor-titlebar__tabs">
-				<IconButton
+				<PaddedButton
 					iconName="HideSidebar"
 					onClick={ titlebarHandlers.onSidebarToggle }
 					tooltip={ sidebarShown ? `Collapse` : `Show` }
 					tooltipDirection={ `right` }
 				/>
-				<IconButton
+				<PaddedButton
 					iconName="Sound"
 					onClick={ () => {
 						titlebarHandlers.onTabChoose('sounds');
@@ -22,7 +22,7 @@ function EditorTitlebar({ sidebarTab, sidebarShown, titlebarHandlers }) {
 					tooltipDirection={ `bottom` }
 					active={ sidebarTab === `sounds` }
 				/>
-				<IconButton
+				<PaddedButton
 					iconName="EffectsFrameless"
 					onClick={ () => {
 						titlebarHandlers.onTabChoose('effects');
@@ -31,7 +31,7 @@ function EditorTitlebar({ sidebarTab, sidebarShown, titlebarHandlers }) {
 					tooltipDirection={ `bottom` }
 					active={ sidebarTab === `effects` }
 				/>
-				<IconButton
+				<PaddedButton
 					iconName="Template"
 					onClick={ () => {
 						titlebarHandlers.onTabChoose('templates');
@@ -42,43 +42,42 @@ function EditorTitlebar({ sidebarTab, sidebarShown, titlebarHandlers }) {
 				/>
 			</div>
 			<div className="editor-titlebar__tools">
-				<IconButton
+				<PaddedButton
 					iconName="Arrow"
 					onClick={ null }
 					tooltip={ `Undo` }
 					tooltipDirection={ `bottom` }
 				/>
-				<IconButton
+				<PaddedButton
 					iconName="Arrow"
 					onClick={ null }
 					tooltip={ `Redo` }
 					tooltipDirection={ `bottom` }
 				/>
-				<IconButton
+				<PaddedButton
 					iconName="Save"
 					onClick={ titlebarHandlers.onSceneSave }
 					tooltip={ `Save` }
 					tooltipDirection={ `bottom` }
 				/>
-				<IconButton
+				<PaddedButton
 					iconName="Settings"
 					onClick={ titlebarHandlers.onSettingsShow }
 					tooltip={ `Settings` }
 					tooltipDirection={ `bottom` }
 				/>
-				<IconButton
+				<PaddedButton
 					iconName="Temp"
 					onClick={ titlebarHandlers.onNewSceneCreate }
 					tooltip={ `New scene` }
 					tooltipDirection={ `bottom` }
 					label={ `New scene` }
 				/>
-				<IconButton
-					iconName="Temp"
+				<PaddedButton
+					iconName="EnterCompact"
 					onClick={ titlebarHandlers.handleEnterGameMode }
-					tooltip={ `Enter the game mode` }
+					tooltip={ `Enter compact mode` }
 					tooltipDirection={ `bottom` }
-					label={ `Game mode` }
 				/>
 			</div>
 			<WindowControls />

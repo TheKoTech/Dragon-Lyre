@@ -38,7 +38,7 @@
 	height: 100%;
 }
 
-:where(.editor-titlebar__tools, .editor-titlebar__tabs) .icon-button__content {
+:where(.editor-titlebar__tools, .editor-titlebar__tabs) .padded-button__content {
 	margin: 6px 3px;
 
 }
@@ -54,7 +54,7 @@
 	margin-left: 10px;
 }
 
-.editor-titlebar__tools .icon-button:first-of-type svg {
+.editor-titlebar__tools .padded-button:first-of-type svg {
 	transform: rotate(180deg);
 }
 

@@ -61,11 +61,11 @@
 	grid-area: interval;
 }
 
-.sound__params>.icon-button:nth-child(4) {
+.sound__params>.padded-button:nth-child(4) {
 	grid-area: mute;
 }
 
-.sound__params>.icon-button:last-of-type {
+.sound__params>.padded-button:last-of-type {
 	grid-area: loop;
 }
 
@@ -133,6 +133,6 @@
 	cursor: pointer;
 }
 
-.sound__params .icon-button {
+.sound__params .padded-button {
 	z-index: 1;
 }
