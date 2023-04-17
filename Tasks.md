@@ -18,15 +18,12 @@ kanban-plugin: basic
 
 ## <h3 style="color:var(--color-red)">Баги</h3>
 
-- [ ] Popup меню не закрывается на клик внутри
 - [ ] При удалить звук, вылетает ошибка, звук не удаляется<br><br>Чтобы повторить, добавь 3-5 звуков, удаляй каждый, пока не вылезет ошибка<br><br>![[Pasted image 20230412210557.png]]
-- [ ] Если отфильтровать звуки поиском и добавить звук на сцену, то добавится тот звук, который занимал это место по индексу<br><br>Чтобы повторить, найди звук, который не находится на 1 месте в списке, затем добавь звук в сцену — в сцене появится не тот звук, который ты добавлял
 
 
 ## ### Общие
 
 - [ ] [[Подготовить датасет со звуками]]
-- [ ] <h5 style="margin-bottom: 4px;"> Найти статьи </h5><br><br>Можно поискать: про звуки и эффекты, про разработку редакторов, про UI и прочее дерьмо. Надо набрать больше статей<br><br>@{2023-03-17}@@{12:00}
 - [ ] Зачем нам сервер? Как он будет работать? Какие функции он будет выполнять? Почему мы называем звуки на сервере дополнительными?
 - [ ] <h5 style="margin-bottom: 0"> Отображение звуков</h5><br><br>[Дока реакта по структуре проекта](https://create-react-app.dev/docs/using-the-public-folder/).<br><br>Чтобы понять, чё делать, надо попробовать пособирать проекты
 
@@ -46,6 +43,9 @@ kanban-plugin: basic
 
 ## ### <div class='tasks_completed' style="color:var(--color-green)">Завершено</div>
 
+- [ ] Popup меню не закрывается на клик внутри
+- [ ] Если отфильтровать звуки поиском и добавить звук на сцену, то добавится тот звук, который занимал это место по индексу<br><br>Чтобы повторить, найди звук, который не находится на 1 месте в списке, затем добавь звук в сцену — в сцене появится не тот звук, который ты добавлял<br><br>#Вова
+- [ ] <h5 style="margin-bottom: 4px;"> Найти статьи </h5><br><br>Можно поискать: про звуки и эффекты, про разработку редакторов, про UI и прочее дерьмо. Надо набрать больше статей<br><br>@{2023-03-17}@@{12:00}
 - [ ] <h5 style="margin-bottom: 0"> Изучить доку Electron для компактного окна </h5><br><br>[`win.setAlwaysOnTop`](https://www.electronjs.org/docs/latest/api/browser-window#winsetalwaysontopflag-level-relativelevel)<br><br>[`win.resizable`](https://www.electronjs.org/docs/latest/api/browser-window#winresizable)<br><br>[`win.setFullScreenable()`](https://www.electronjs.org/docs/latest/api/browser-window#winsetfullscreenablefullscreenable), чтобы нельзя было сделать фуллскрин мини-окна с помощью win-вверх<br><br>[`win.setMaximumSize`](https://www.electronjs.org/docs/latest/api/browser-window#winsetmaximumsizewidth-height) и [`win.setMinimumSize()`](https://www.electronjs.org/docs/latest/api/browser-window#winsetminimumsizewidth-height) можно использовать вместо `resizable`, чтобы дать пользователю менять размер, но не сильно — в каких-либо пределах<br><br>[`win.close()`](https://www.electronjs.org/docs/latest/api/browser-window#winclose)<br><br>[`win.hide()`](https://www.electronjs.org/docs/latest/api/browser-window#winhide)<br><br>[`win.setContentSize()`](https://www.electronjs.org/docs/latest/api/browser-window#winsetsizewidth-height-animate) — позволяет анимировать увеличение/уменьшение, что очень хорошо<br><br>[`win.setPosition()`](https://www.electronjs.org/docs/latest/api/browser-window#winsetpositionx-y-animate) <br><br>@{2023-04-02}<br>#Вова
 - [ ] <h5 style="margin-bottom: 0"> Абсолютные пути </h5><br><br>Изменить относительные пути до файлов на абсолютные. Добавить возможность менять эти пути в настройках.<br><br>@{2023-04-02}<br>#Дима
 - [ ] <h5 style="margin-bottom: 0"> Последние штрихи в Редакторе </h5><br><br>- [ ] Добавление звуков в определённое место<br>- [ ] Изменение размеров боковой панели<br>- [x] Скрытие боковой панели<br>- [ ] Полоса прогресса<br>- [x] Тултипы на контролы<br>- [ ] Переделать двойной слайдер, чтобы он поддерживал тултипы<br>- [ ] Переработка PopupMenu<br>- [x] Адаптивная IconButton<br>- [x] Неправильный размер пустой сцены<br>- [x] Картинки пустой сцены<br>- [x] Занулять интервал в Sound<br>- [ ] Панель эффектов:<br>	- [ ] Визуализация узлов<br>	- [ ] Выключение эффектов<br>	- [ ] Расширение звука при раскрытии списка<br>- [x] Исправить веса шрифтов<br><br>@{2023-03-31}<br>#Вова
