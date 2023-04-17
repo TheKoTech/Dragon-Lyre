@@ -12,7 +12,7 @@ export default function SidebarEffect({ name, effect }) {
 		collect: monitor => ({
 			isDragging: monitor.isDragging()
 		})
-	}));
+	}), [effect]);
 
 	return (
 		<div

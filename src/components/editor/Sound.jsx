@@ -25,16 +25,16 @@ import { Pause, Play } from '../../assets/icons';
  * @param {CardEffectParameters[]} Sound.effects
  */
 function Sound({
-	               id,
-	               name,
-	               volume,
-	               minInterval,
-	               maxInterval,
-	               isPlaying,
-	               effects,
-	               onEditorSoundOver,
-	               soundHandlers
-               }) {
+	id,
+	name,
+	volume,
+	minInterval,
+	maxInterval,
+	isPlaying,
+	effects,
+	onEditorSoundOver,
+	soundHandlers
+}) {
 
 	const intervalTypes = [`double`, `single`, `disabled`];
 	const initialIntervalType = minInterval !== maxInterval ? 0 : maxInterval !== 0 ? 1 : 2;
@@ -145,21 +145,21 @@ function Sound({
 
 	return (
 		<div className="sound"
-		     ref={ (el) => {
-			     dropSidebarRef(el);
-			     dropEditorRef(el);
-		     } }
-		     style={ { opacity: isDragging ? 0 : null } }
+			ref={ (el) => {
+				dropSidebarRef(el);
+				dropEditorRef(el);
+			} }
+			style={ { opacity: isDragging ? 0 : null } }
 		>
-			<div className="sound__drag-area" ref={ dragRef }/>
+			<div className="sound__drag-area" ref={ dragRef } />
 			<div className="sound__title">
 				<input
 					type="text"
 					value={ name }
 					onChange={ (e) => soundHandlers.onSoundNameChange(id, e.target.value) }
 				/>
-				<IconButton iconName={ 'Effects' } onClick={ () => setEffectsShown(true) }/>
-				<IconButton iconName={ 'Options' } onClick={ () => setPopupShown(true) }/>
+				<IconButton iconName={ 'Effects' } onClick={ () => setEffectsShown(true) } />
+				<IconButton iconName={ 'Options' } onClick={ () => setPopupShown(true) } />
 			</div>
 			<PopupMenu
 				show={ popupShown }
@@ -167,11 +167,17 @@ function Sound({
 			>
 				<PopupMenuItem
 					text={ `Duplicate` }
-					onClick={ () => soundHandlers.onSoundDuplicate(id) }
+					onClick={ () => {
+						setPopupShown(false);
+						soundHandlers.onSoundDuplicate(id);
+					} }
 				/>
 				<PopupMenuItem
 					text={ `Delete` }
-					onClick={ () => soundHandlers.onSoundDelete(id) }
+					onClick={ () => {
+						setPopupShown(false);
+						soundHandlers.onSoundDelete(id)
+					} }
 				/>
 			</PopupMenu>
 			<div className="sound__params">
@@ -238,11 +244,11 @@ function PlayButton({ isPlaying, onClick }) {
 			onClick={ onClick }
 		>
 			{ isPlaying
-				? <Pause/>
-				: <Play/>
+				? <Pause />
+				: <Play />
 			}
 			<svg className="play-button__progress-bar" viewBox="0 0 100 100">
-				<circle r="55" cx="50" cy="50" fill="transparent" strokeDasharray="345.575" strokeDashoffset="0"/>
+				<circle r="55" cx="50" cy="50" fill="transparent" strokeDasharray="345.575" strokeDashoffset="0" />
 			</svg>
 		</button>
 	);
