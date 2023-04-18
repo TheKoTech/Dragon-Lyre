@@ -8,7 +8,7 @@ import EditorContent from './EditorContent';
 import EditorTitlebar from './EditorTitlebar';
 import { ArrowDrag, SoundLarge } from '../../assets/icons';
 
-import { ddTypes, getNewId, soundDefaults } from './constants';
+import { ddTypes, getNewId, getSetting, soundDefaults } from './constants';
 
 
 function Editor({
@@ -82,14 +82,10 @@ function Editor({
 
 	useEffect(() => {
 		clearTimeout(saveTimeoutId.current);
-		saveTimeoutId.current = setTimeout(() => {
-			if (!window.settings?.find(setting => setting.name === 'autosaveSceneWhenChanged').value) return;
-			if (sceneName === '') return;
-			if (sounds.length === 0) return;
+		saveTimeoutId.current = setTimeout(() => titlebarHandlers.onSceneSave(), 1000);
 
-			titlebarHandlers.onSceneSave(sceneName);
-		}, 1000);
-	}, [sounds]);
+		return () => clearTimeout(saveTimeoutId.current);
+	}, [sceneName, sounds]);
 
 
 	// ========================================
@@ -100,6 +96,7 @@ function Editor({
 		editorHandlers.onNewSceneCreate();
 
 		setSceneName('');
+		setSounds([]);
 	}
 
 	function handleSceneLoad(name) {
@@ -133,7 +130,7 @@ function Editor({
 	}
 
 	function handleCreateSounds(fileNames, options = null) {
-		const isAutoplay = window.settings.find(setting => setting.name === 'autoplaySoundWhenAdded').value;
+		const isAutoplay = getSetting('autoplaySoundWhenAdded');
 
 		let newId = getNewId(sounds);
 		const newSounds = fileNames.map((fileName, i) => {

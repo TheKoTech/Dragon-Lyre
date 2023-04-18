@@ -23,7 +23,6 @@ process.once('loaded', () => {
 		 *  @returns {Promise<string[]>} */
 		readFile: (folder, fileName) => {
 			if (['sounds', 'scenes'].includes(folder)) {
-				console.log(fileName);
 				return ipcRenderer.invoke('file:read-file', folder, fileName);
 			}
 			return new Promise.resolve(null);
