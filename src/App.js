@@ -7,7 +7,7 @@ import Editor from './components/editor/Editor';
 import ModalWindow from './components/common/ModalWindow';
 import SettingsWindow from './components/common/SettingsWindow';
 
-import { SoundControl } from './model/sound-control';
+import { SceneControl } from './model/scene-control';
 
 function App() {
 
@@ -15,7 +15,7 @@ function App() {
 	// State
 	// ========================================
 
-	const [sounds,] = useState(new SoundControl());
+	const [scene,] = useState(new SceneControl());
 	const settingsState = useState([]);
 	const [settings, setSettings] = settingsState;
 	const [settingsShown, setSettingsShown] = useState(false);
@@ -69,17 +69,16 @@ function App() {
 	}
 
 	function handleNewSceneCreate() {
-		sounds.clearScene();
+		scene.saveScene();
+		scene.clearScene();
 	}
 
 	function handleSceneNameChange(name) {
-		sounds.changeSceneName(name);
+		scene.changeSceneName(name);
 	}
 
-	function handleSceneSave(name) {
-		const sceneJson = sounds.getJsonFromSounds(name);
-		// Add a checkmark animation in then block.
-		window['fileAPI'].writeFile('scenes', name + '.json', sceneJson).then();
+	function handleSceneSave() {
+		scene.saveScene();
 	}
 
 	/**
@@ -87,59 +86,59 @@ function App() {
 	 * @param {Object} options
 	 */
 	function handleSoundsCreate(fileNames, options) {
-		sounds.createSounds(fileNames, options);
+		scene.createSounds(fileNames, options);
 	}
 
 	function handleSoundStart(id) {
-		sounds.startSound(id);
+		scene.startSound(id);
 	}
 
 	function handleSoundPause(id) {
-		sounds.pauseSound(id);
+		scene.pauseSound(id);
 	}
 
 	function handleSoundStop(id) {
-		sounds.stopSound(id);
+		scene.stopSound(id);
 	}
 
 	function handleSoundDuplicate(id) {
-		sounds.duplicateSound(id);
+		scene.duplicateSound(id);
 	}
 
 	function handleSoundDelete(id) {
-		sounds.deleteSound(id);
+		scene.deleteSound(id);
 	}
 
 	function handleSoundVolumeChange(id, volume) {
-		sounds.changeSoundVolume(id, volume);
+		scene.changeSoundVolume(id, volume);
 	}
 
 	function handleSoundIntervalChange(id, minInterval, maxInterval) {
-		sounds.changeSoundInterval(id, minInterval, maxInterval);
+		scene.changeSoundInterval(id, minInterval, maxInterval);
 	}
 
 	function handleEffectCreate(soundId, effectName) {
-		sounds.createEffectInSound(soundId, effectName);
+		scene.createEffectInSound(soundId, effectName);
 	}
 
 	function handleEffectDelete(soundId, effectId) {
-		sounds.deleteEffectInSound(soundId, effectId);
+		scene.deleteEffectInSound(soundId, effectId);
 	}
 
 	function handleEffectToggle(soundId, effectId) {
-		sounds.toggleEffectInSound(soundId, effectId);
+		scene.toggleEffectInSound(soundId, effectId);
 	}
 
 	function handleEffectMove(soundId, effectIndex, destinationIndex) {
-		sounds.moveEffectInSound(soundId, effectIndex, destinationIndex);
+		scene.moveEffectInSound(soundId, effectIndex, destinationIndex);
 	}
 
 	function handleOnetimeSoundStart(fileName) {
-		sounds.startOnetimeSound(fileName);
+		scene.startOnetimeSound(fileName);
 	}
 
 	function handleOnetimeSoundStop() {
-		sounds.stopOnetimeSound();
+		scene.stopOnetimeSound();
 	}
 
 	const titlebarHandlers = {

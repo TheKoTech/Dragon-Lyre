@@ -1,9 +1,9 @@
 import LoopSound from './loop-sound';
 import OnetimeSound from './onetime-sound';
 
-import { getNewId } from '../components/editor/constants';
+import { getNewId, getSetting } from '../components/editor/constants';
 
-export class SoundControl {
+export class SceneControl {
 
 	#sceneName = '';
 	/** @type {LoopSound[]} */
@@ -22,6 +22,16 @@ export class SoundControl {
 		this.#sceneName = name;
 	}
 
+	saveScene() {
+		if (!getSetting('autosaveSceneWhenChanged')) return;
+		if (this.#sceneName === '') return;
+		if (this.#loopSounds.length === 0) return;
+
+		const sceneJson = this.#getJsonFromSounds(this.#sceneName);
+		// Add a checkmark animation in then block.
+		window['fileAPI'].writeFile('scenes', this.#sceneName + '.json', sceneJson).then();
+	}
+
 	// ========================================
 	// Sound Adding and Deleting
 	// ========================================
@@ -33,7 +43,7 @@ export class SoundControl {
 	 * @param options
 	 */
 	createSounds(fileNames, options) {
-		const isAutoplay = window.settings.find(setting => setting.name === 'autoplaySoundWhenAdded').value;
+		const isAutoplay = getSetting('autoplaySoundWhenAdded');
 
 		let newId = getNewId(this.#loopSounds);
 		const newSounds = fileNames.map((fileName, i) => (new LoopSound(newId++, fileName, options[i])));
@@ -190,7 +200,7 @@ export class SoundControl {
 	 * @param {string} sceneName
 	 * @returns {string}
 	 */
-	getJsonFromSounds(sceneName) {
+	#getJsonFromSounds(sceneName) {
 		return JSON.stringify({
 			sceneName: sceneName,
 			sounds: this.#loopSounds.map(sound => sound.getData())
