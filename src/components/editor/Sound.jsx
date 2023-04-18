@@ -246,8 +246,6 @@ function PlayButton({ isPlaying, onClick }) {
 			{ isPlaying
 				? <Pause />
 				: <Play />
-				? <Pause />
-				: <Play />
 			}
 			<svg className="play-button__progress-bar" viewBox="0 0 100 100">
 				<circle r="55" cx="50" cy="50" fill="transparent" strokeDasharray="345.575" strokeDashoffset="0" />
