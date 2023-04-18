@@ -38,7 +38,7 @@ export function getSetting(name) {
 }
 
 export function base64DecToArr(sBase64) {
-	// Remove any non-base64 characters, such as trailing "=", whitespace, and more.
+	// Remove any non-base64 characters, such as trailing "=", space, and more.
 	const sB64Enc = sBase64.replace(/[^A-Za-z0-9+/]/g, '');
 	const nInLen = sB64Enc.length;
 	const nOutLen = (nInLen * 3 + 1) >> 2;
