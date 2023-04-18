@@ -10,10 +10,10 @@ import FuzzySearch from '../../model/fuzzy-search';
 import { effectList } from './constants';
 
 function SceneSidebar({
-	                      width,
-	                      tab,
-	                      sidebarSoundHandlers
-                      }) {
+	width,
+	tab,
+	sidebarSoundHandlers
+}) {
 
 	// ========================================
 	// State
@@ -159,7 +159,7 @@ function SceneSidebar({
 						<SidebarEffect
 							key={ i }
 							{ ...prop }
-							effect={ prop }/>
+							effect={ prop } />
 					)
 				) : null }
 				{ tab === 'templates' ? (

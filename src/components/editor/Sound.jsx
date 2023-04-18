@@ -167,11 +167,17 @@ function Sound({
 			>
 				<PopupMenuItem
 					text={ `Duplicate` }
-					onClick={ () => soundHandlers.onSoundDuplicate(id) }
+					onClick={ () => {
+						setPopupShown(false);
+						soundHandlers.onSoundDuplicate(id);
+					} }
 				/>
 				<PopupMenuItem
 					text={ `Delete` }
-					onClick={ () => soundHandlers.onSoundDelete(id) }
+					onClick={ () => {
+						setPopupShown(false);
+						soundHandlers.onSoundDelete(id)
+					} }
 				/>
 			</PopupMenu>
 			<div className="sound__params">
@@ -240,8 +246,11 @@ function PlayButton({ isPlaying, onClick }) {
 			{ isPlaying
 				? <Pause />
 				: <Play />
+				? <Pause />
+				: <Play />
 			}
 			<svg className="play-button__progress-bar" viewBox="0 0 100 100">
+				<circle r="55" cx="50" cy="50" fill="transparent" strokeDasharray="345.575" strokeDashoffset="0" />
 				<circle r="55" cx="50" cy="50" fill="transparent" strokeDasharray="345.575" strokeDashoffset="0" />
 			</svg>
 		</button>
