@@ -5,6 +5,8 @@ import './index.css';
 
 import App from './App';
 import CompactWindow from './components/compactWindow/CompactWindow.tsx';
+import { ScenesSelect } from './components/scenesSelect/ScenesSelect.tsx';
+import { CompactMain } from './components/compactWindow/mainPage/CompactMain.tsx';
 
 const router = createBrowserRouter([
 	{
@@ -17,15 +19,21 @@ const router = createBrowserRouter([
 			},
 			{
 				path: `compact`,
-				element: <CompactWindow />
+				element: <CompactWindow />,
+				children: [
+					{
+						path: `main`,
+						element: <CompactMain />
+					},
+					{
+						path: `scenes-select`,
+						element: <ScenesSelect />,
+					},
+				]
 			},
-		],
-		// errorElement: <div style={ { textAlign: `center`, marginTop: `calc(50vh - 25px)` } }>
-		// 	<h1>Error</h1>
-		// 	<a href={ `/` } style={ { color: `#ffff88` } }> Go bacc </a>
-		// </div>
+		]
 	},
-])
+]);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

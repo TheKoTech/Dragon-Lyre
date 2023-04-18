@@ -6,7 +6,8 @@ process.once('loaded', () => {
 		maximize: () => ipcRenderer.invoke('app:maximize'),
 		close: () => ipcRenderer.invoke('app:close'),
 
-		enterGameMode: () => ipcRenderer.invoke('app:openCompactWindow'),
+		createCompactWindow: () => ipcRenderer.invoke('compact:create-window'),
+		createScenesSelectWindow: () => ipcRenderer.invoke('compact:create-scenes-select-window'),
 	});
 
 	contextBridge.exposeInMainWorld('fileAPI', {

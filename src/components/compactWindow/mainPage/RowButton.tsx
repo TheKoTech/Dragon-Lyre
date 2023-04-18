@@ -1,6 +1,6 @@
 import React, { MouseEventHandler } from 'react'
 import './RowButton.css'
-import PaddedButton from '../common/PaddedButton'
+import PaddedButton from '../../common/PaddedButton'
 
 type RowButtonProps = {
 	text: string,

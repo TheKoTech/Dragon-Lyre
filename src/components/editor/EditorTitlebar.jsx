@@ -75,7 +75,7 @@ function EditorTitlebar({ sidebarTab, sidebarShown, titlebarHandlers }) {
 				/>
 				<PaddedButton
 					iconName="EnterCompact"
-					onClick={ titlebarHandlers.handleEnterGameMode }
+					onClick={ titlebarHandlers.handleCreateCompactWindow }
 					tooltip={ `Enter compact mode` }
 					tooltipDirection={ `bottom` }
 					label={ `Compact mode` }

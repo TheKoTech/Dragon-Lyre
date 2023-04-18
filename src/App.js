@@ -145,9 +145,8 @@ function App() {
 	const titlebarHandlers = {
 		onSceneSave: handleSceneSave,
 		onSettingsShow: handleSettingsShow,
-		handleEnterGameMode: () => {
-			console.log(`window`)
-			window['electronAPI'].enterGameMode();
+		handleCreateCompactWindow: () => {
+			window['electronAPI'].createCompactWindow();
 		}
 	};
 

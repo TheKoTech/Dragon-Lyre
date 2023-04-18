@@ -1,3 +1,5 @@
+const { COMPACT_WINDOW_PARAMS, MAIN_COMPACT_DIMENSIONS, SECONDARY_COMPACT_DIMENSIONS } = require('./constants.js')
+
 const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
 const localShortcut = require('electron-localshortcut');
@@ -16,6 +18,10 @@ const windowConfig = {
 
 /** @type BrowserWindow | undefined */
 let compactWindow;
+/** @type BrowserWindow | undefined */
+let scenesSelectWindow;
+/** @type BrowserWindow | undefined */
+// let playlistsWindow;
 
 function setupWindow() {
 	loadWindowConfig();
@@ -70,33 +76,35 @@ function createMainWindow() {
 
 function createCompactWindow() {
 	const win = new BrowserWindow({
-		minWidth: 170,
-		width: 250,
-		height: 112,
-		minHeight: 112,
-		maxWidth: 300,
-		maxHeight: 112,
-		alwaysOnTop: true,
-		frame: false,
-		transparent: true,
-		skipTaskbar: true,
-		webPreferences: {
-			preload: path.join(__dirname, 'preload.js'),
-			nodeIntegration: true,
-			spellcheck: false,
-		}
+		...MAIN_COMPACT_DIMENSIONS,
+		...COMPACT_WINDOW_PARAMS
 	});
 
-	win.loadURL(`http://localhost:3000/gm`);
-
 	if (app.isPackaged) {
-		win.loadFile(path.resolve(__dirname, 'index.html/compact')).then();
+		win.loadFile(path.resolve(__dirname, 'index.html/compact/main')).then();
 	} else {
-		win.loadURL('http://localhost:3000/compact').then();
+		win.loadURL('http://localhost:3000/compact/main').then();
 	}
 
 	win.on(`closed`, () => compactWindow = undefined);
 
+	return win;
+}
+
+function createSceneSelectWindow() {
+	const win = new BrowserWindow({
+		...COMPACT_WINDOW_PARAMS,
+		...SECONDARY_COMPACT_DIMENSIONS,
+	});
+
+	if (app.isPackaged) {
+		win.loadFile(path.resolve(__dirname, 'index.html/compact/scenes-select')).then();
+	} else {
+		win.loadURL('http://localhost:3000/compact/scenes-select').then();
+	}
+
+	win.on(`closed`, () => scenesSelectWindow = undefined);
+	
 	return win;
 }
 
@@ -250,10 +258,18 @@ ipcMain.handle('file:rename-file', (event, oldName, newName) => {
 
 
 
-ipcMain.handle(`app:openCompactWindow`, () => {
+ipcMain.handle(`compact:create-window`, () => {
 	if (!compactWindow) {
 		compactWindow = createCompactWindow();
 	} else {
 		compactWindow.focus();
+	}
+})
+
+ipcMain.handle(`compact:create-scenes-select-window`, () => {
+	if (!scenesSelectWindow) {
+		scenesSelectWindow = createSceneSelectWindow();
+	} else {
+		scenesSelectWindow.focus();
 	}
 })
