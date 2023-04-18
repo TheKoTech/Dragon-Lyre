@@ -19,7 +19,6 @@ kanban-plugin: basic
 ## <h3 style="color:var(--color-red)">Баги</h3>
 
 - [ ] При удалить звук, вылетает ошибка, звук не удаляется<br><br>Чтобы повторить, добавь 3-5 звуков, удаляй каждый, пока не вылезет ошибка<br><br>![[Pasted image 20230412210557.png]]
-- [ ] При попытке сохранить сцену вылетает ошибка, сцена не сохраняется<br><br>Где-то внутри объекта есть ссылка на родителя, поэтому он не может конвертировать его в строку<br><br>Чтобы воспроизвести, добавь 2 звука на сцену и нажми сохранение<br><br>```<br>Uncaught TypeError: Converting circular structure to JSON<br>    --> starting at object with constructor 'SVGSVGElement'<br>    |     property '__reactFiber$6ftbxqj4w7t' -> object with constructor 'FiberNode'<br>    --- property 'stateNode' closes the circle<br>    at JSON.stringify (<anonymous>)<br>    at SoundControl.getJsonFromSounds (sound-control.js:194:1)<br>    at handleSceneSave (App.js:80:1)<br>```
 
 
 ## ### Общие
