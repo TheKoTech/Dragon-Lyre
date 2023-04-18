@@ -19,6 +19,7 @@ kanban-plugin: basic
 ## <h3 style="color:var(--color-red)">Баги</h3>
 
 - [ ] При удалить звук, вылетает ошибка, звук не удаляется<br><br>Чтобы повторить, добавь 3-5 звуков, удаляй каждый, пока не вылезет ошибка<br><br>![[Pasted image 20230412210557.png]]
+- [ ] При попытке сохранить сцену вылетает ошибка, сцена не сохраняется<br><br>Где-то внутри объекта есть ссылка на родителя, поэтому он не может конвертировать его в строку<br><br>Чтобы воспроизвести, добавь 2 звука на сцену и нажми сохранение<br><br>```<br>Uncaught TypeError: Converting circular structure to JSON<br>    --> starting at object with constructor 'SVGSVGElement'<br>    |     property '__reactFiber$6ftbxqj4w7t' -> object with constructor 'FiberNode'<br>    --- property 'stateNode' closes the circle<br>    at JSON.stringify (<anonymous>)<br>    at SoundControl.getJsonFromSounds (sound-control.js:194:1)<br>    at handleSceneSave (App.js:80:1)<br>```
 
 
 ## ### Общие
@@ -43,7 +44,7 @@ kanban-plugin: basic
 
 ## ### <div class='tasks_completed' style="color:var(--color-green)">Завершено</div>
 
-- [ ] Popup меню не закрывается на клик внутри
+- [ ] Popup меню не закрывается на клик внутри<br><br>#Вова
 - [ ] Если отфильтровать звуки поиском и добавить звук на сцену, то добавится тот звук, который занимал это место по индексу<br><br>Чтобы повторить, найди звук, который не находится на 1 месте в списке, затем добавь звук в сцену — в сцене появится не тот звук, который ты добавлял<br><br>#Вова
 - [ ] <h5 style="margin-bottom: 4px;"> Найти статьи </h5><br><br>Можно поискать: про звуки и эффекты, про разработку редакторов, про UI и прочее дерьмо. Надо набрать больше статей<br><br>@{2023-03-17}@@{12:00}
 - [ ] <h5 style="margin-bottom: 0"> Изучить доку Electron для компактного окна </h5><br><br>[`win.setAlwaysOnTop`](https://www.electronjs.org/docs/latest/api/browser-window#winsetalwaysontopflag-level-relativelevel)<br><br>[`win.resizable`](https://www.electronjs.org/docs/latest/api/browser-window#winresizable)<br><br>[`win.setFullScreenable()`](https://www.electronjs.org/docs/latest/api/browser-window#winsetfullscreenablefullscreenable), чтобы нельзя было сделать фуллскрин мини-окна с помощью win-вверх<br><br>[`win.setMaximumSize`](https://www.electronjs.org/docs/latest/api/browser-window#winsetmaximumsizewidth-height) и [`win.setMinimumSize()`](https://www.electronjs.org/docs/latest/api/browser-window#winsetminimumsizewidth-height) можно использовать вместо `resizable`, чтобы дать пользователю менять размер, но не сильно — в каких-либо пределах<br><br>[`win.close()`](https://www.electronjs.org/docs/latest/api/browser-window#winclose)<br><br>[`win.hide()`](https://www.electronjs.org/docs/latest/api/browser-window#winhide)<br><br>[`win.setContentSize()`](https://www.electronjs.org/docs/latest/api/browser-window#winsetsizewidth-height-animate) — позволяет анимировать увеличение/уменьшение, что очень хорошо<br><br>[`win.setPosition()`](https://www.electronjs.org/docs/latest/api/browser-window#winsetpositionx-y-animate) <br><br>@{2023-04-02}<br>#Вова
