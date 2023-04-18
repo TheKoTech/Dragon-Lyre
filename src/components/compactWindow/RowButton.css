@@ -54,15 +54,14 @@
 	gap: 6px;
 
 	margin: 3px;
-	padding: 4px;
 	border-radius: 5px;
 
 	line-height: 1em;
 	cursor: pointer;
 	overflow: hidden;
 
-	--row-opacity-duration: 200ms;
-	--row-opacity-delay: 150ms;
+	--row-opacity-duration: 175ms;
+	--row-opacity-delay: 600ms;
 }
 
 .swap-button:hover .swap-button__content {
@@ -71,14 +70,18 @@
 
 .swap-button__content>* {
 	position: absolute;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 	top: 50%;
-	left: 4px;
+	left: 6px;
+	right: 6px;
 	transform: translateY(-50%);
 	transition: opacity var(--row-opacity-duration);
 }
 
 .compact-row-btn .swap-button__text {
-	transition-delay: calc(var(--row-opacity-delay));
+	transition-delay: calc(var(--row-opacity-duration));
 }
 
 .compact-row-btn:hover .swap-button__text {
@@ -92,15 +95,6 @@
 }
 
 .compact-row-btn:hover .swap-button__alt {
-	transition-delay: calc(var(--row-opacity-delay) * 2);
+	transition-delay: calc(var(--row-opacity-duration) + var(--row-opacity-delay));
 	opacity: 1;
-}
-
-@keyframes popup {
-	from {
-		scale: 70%;
-	}
-	to {
-		scale: 100%;
-	}
 }

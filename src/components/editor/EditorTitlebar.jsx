@@ -78,7 +78,8 @@ function EditorTitlebar({ sidebarTab, sidebarShown, titlebarHandlers }) {
 					onClick={ titlebarHandlers.handleEnterGameMode }
 					tooltip={ `Enter compact mode` }
 					tooltipDirection={ `bottom` }
-				/>
+					label={ `Compact mode` }
+					/>
 			</div>
 			<WindowControls />
 		</div>
