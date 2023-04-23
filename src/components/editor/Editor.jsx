@@ -192,7 +192,7 @@ function Editor({
 			effects: sound.effects
 		};
 
-		editorHandlers.duplicateSound(id);
+		editorHandlers.onSoundDuplicate(id);
 
 		setSounds(prevList => ([...prevList, newSound]));
 	}
