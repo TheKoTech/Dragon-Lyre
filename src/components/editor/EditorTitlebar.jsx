@@ -68,7 +68,7 @@ function EditorTitlebar({ sidebarTab, sidebarShown, titlebarHandlers }) {
 				/>
 				<PaddedButton
 					iconName="Temp"
-					onClick={ titlebarHandlers.onNewSceneCreate }
+					onClick={ titlebarHandlers.onSceneClear }
 					tooltip={ `New scene` }
 					tooltipDirection={ `bottom` }
 					label={ `New scene` }

@@ -47,7 +47,7 @@ process.once('loaded', () => {
 
 		/** @param {string} data */
 		writeSettingsFile: (data) => {
-			return ipcRenderer.invoke('file:write-file', '', 'settings', data);
+			return ipcRenderer.invoke('file:write-file', '', 'settings.json', data);
 		},
 
 		/** @param {string} oldName

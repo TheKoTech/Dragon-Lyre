@@ -68,7 +68,7 @@ function App() {
 		setSettingsShown(true);
 	}
 
-	function handleNewSceneCreate() {
+	function handleSceneClear() {
 		scene.saveScene();
 		scene.clearScene();
 	}
@@ -150,7 +150,7 @@ function App() {
 	};
 
 	const editorHandlers = {
-		onNewSceneCreate: handleNewSceneCreate,
+		onSceneClear: handleSceneClear,
 		onSceneNameChange: handleSceneNameChange,
 		onSoundsCreate: handleSoundsCreate,
 		onSoundStart: handleSoundStart,

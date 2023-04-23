@@ -7,7 +7,7 @@ const { readdir, readFile, writeFile, rename } = require('node:fs/promises');
 const { existsSync, mkdirSync, readFileSync, writeFileSync } = require('fs');
 
 const appDataFolder = `${ app.getPath('appData') }\\Dragon Lyre\\`;
-const projectFolder = `${ app.getAppPath() }\\`;
+let projectFolder = `${ app.getAppPath() }\\`;
 const windowConfig = {
 	width: undefined,
 	height: undefined,
@@ -68,6 +68,7 @@ function createMainWindow() {
 
 	if (app.isPackaged) {
 		browserWindow.loadFile(path.resolve(__dirname, PROD_URL), { hash: ROUTES.APP }).then();
+		projectFolder = path.join(projectFolder, '..', '..', '\\');
 	} else {
 		browserWindow.loadURL(`${DEV_URL}${ROUTES.APP}`).then();
 		browserWindow.webContents.openDevTools();
@@ -113,8 +114,8 @@ function createDataFolders() {
 	if (!existsSync(appDataFolder)) {
 		mkdirSync(appDataFolder);
 	}
-	if (!existsSync(`${ projectFolder }\\sounds`)) {
-		mkdirSync(`${ projectFolder }\\sounds`);
+	if (!existsSync(`${ projectFolder }sounds`)) {
+		mkdirSync(`${ projectFolder }sounds`);
 	}
 	if (!existsSync(`${ appDataFolder }scenes`)) {
 		mkdirSync(`${ appDataFolder }scenes`);
@@ -217,7 +218,7 @@ ipcMain.handle('app:close', () => {
 
 
 ipcMain.handle('file:get-file-names', (event, folderName) => {
-	const filePath = `${ folderName === 'sounds' ? projectFolder : appDataFolder }\\${ folderName }`;
+	const filePath = `${ folderName === 'sounds' ? projectFolder : appDataFolder }${ folderName }`;
 
 	return readdir(filePath);
 });

@@ -72,6 +72,7 @@ function Editor({
 				handleCreateSounds([`${ item.name }.${ item.extension }`]);
 			}
 			if (monitor.getItemType() === ddTypes.SIDEBAR_SCENE) {
+				handleSceneClear();
 				handleSceneLoad(item.name);
 			}
 		},
@@ -92,12 +93,6 @@ function Editor({
 	// Handlers
 	// ========================================
 
-	function handleNewSceneCreate() {
-		editorHandlers.onNewSceneCreate();
-
-		setSceneName('');
-		setSounds([]);
-	}
 
 	function handleSceneLoad(name) {
 		const sceneJson = window['fileAPI'].readFile('scenes', `${ name }.json`);
@@ -115,10 +110,16 @@ function Editor({
 				onSoundStartPlayback: soundEvents.onSoundStartPlayback,
 				onSoundStartPending: soundEvents.onSoundStartPending
 			}));
-			handleNewSceneCreate();
 			handleSceneNameChange(sceneObject.sceneName);
 			handleCreateSounds(fileNames, options);
 		});
+	}
+
+	function handleSceneClear() {
+		editorHandlers.onSceneClear();
+
+		setSceneName('');
+		setSounds([]);
 	}
 
 	function handleSceneNameChange(name) {
@@ -130,8 +131,6 @@ function Editor({
 	}
 
 	function handleCreateSounds(fileNames, options = null) {
-		const isAutoplay = getSetting('autoplaySoundWhenAdded');
-
 		let newId = getNewId(sounds);
 		const newSounds = fileNames.map((fileName, i) => {
 			const name = fileName.substring(0, fileName.lastIndexOf('.'));
@@ -146,7 +145,7 @@ function Editor({
 				volume: volume,
 				minInterval: minInterval,
 				maxInterval: maxInterval,
-				isPlaying: isAutoplay,
+				isPlaying: getSetting('autoplaySoundWhenAdded'),
 				effects: effects
 			};
 		});
@@ -313,7 +312,7 @@ function Editor({
 		);
 	}
 
-	titlebarHandlers.onNewSceneCreate = handleNewSceneCreate;
+	titlebarHandlers.onSceneClear = handleSceneClear;
 	titlebarHandlers.onTabChoose = (tab) => setSidebarTab(tab);
 	titlebarHandlers.onSidebarToggle = () => setSidebarShown(ss => !ss);
 
