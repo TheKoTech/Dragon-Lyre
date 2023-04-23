@@ -1,0 +1,49 @@
+.compact-main {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	height: 100%;
+	box-sizing: border-box;
+
+	padding: 9px 6px;
+}
+
+.compact-main__row-left,
+.compact-main__row-right,
+.compact-main__row {
+	display: flex;
+	box-sizing: border-box;
+}
+
+.compact-main__row--top {
+	justify-content: space-between;
+}
+
+.compact-main__row {
+	font-weight: 500;
+	max-height: 24px;
+	align-items: center;
+}
+
+.text-button {
+	width: 100%;
+	max-width: 100%;
+	cursor: pointer;
+	-webkit-app-region: no-drag;
+	user-select: none;
+	box-sizing: border-box;
+	overflow: hidden;
+}
+
+.text-button__content {
+	margin: 3px;
+	height: 24px;
+	display: flex;
+	align-items: center;
+	padding: 0 .4em;
+	border-radius: 5px;
+	line-height: 1em;
+	padding-top: .125em;
+
+	box-sizing: border-box;
+}

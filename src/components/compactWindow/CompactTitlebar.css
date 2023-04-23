@@ -1,0 +1,55 @@
+.compact-titlebar {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	max-width: 100%;
+	justify-content: space-between;
+}
+
+.compact-titlebar__title {
+	flex-shrink: 0;
+	margin: 0 .4em;
+}
+
+.compact-titlebar__separator {
+	height: 20px;
+	min-width: 1px;
+	flex-shrink: 0;
+	background: var(--clr-base-30);
+}
+
+.compact-titlebar__tabs {
+	display: flex;
+	max-width: 100%;
+	min-width: 0;
+	align-items: center;
+	flex-shrink: 999;
+
+	overflow: hidden;
+}
+
+.compact-titlebar__tabs .padded-button {
+	flex-shrink: 1;
+	min-width: 30px;
+}
+
+.compact-titlebar__tabs .padded-button__content {
+	overflow: hidden;
+	margin-top: 4px;
+	margin-bottom: 4px;
+}
+
+.compact-titlebar__tabs .padded-button:nth-last-child(3) {
+	flex-shrink: 9;
+}
+
+.compact-titlebar__tabs .padded-button:nth-last-child(2) {
+	flex-shrink: 999999;
+}
+
+.compact-titlebar__tabs>.padded-button label {
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	overflow: hidden;
+	font-size: 13px;
+}

@@ -38,11 +38,6 @@
 	height: 100%;
 }
 
-:where(.editor-titlebar__tools, .editor-titlebar__tabs) .padded-button__content {
-	margin: 6px 3px;
-
-}
-
 .editor-titlebar__tabs {
 	min-width: 270px;
 	box-sizing: border-box;

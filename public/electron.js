@@ -1,4 +1,4 @@
-const { COMPACT_WINDOW_PARAMS, MAIN_COMPACT_DIMENSIONS, SECONDARY_COMPACT_DIMENSIONS } = require('./constants.js')
+const { COMPACT_WINDOW_PARAMS, MAIN_COMPACT_DIMENSIONS, SECONDARY_COMPACT_DIMENSIONS, DEV_URL, PROD_URL, ROUTES } = require('./constants.js')
 
 const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
@@ -65,10 +65,11 @@ function createMainWindow() {
 	if (windowConfig.isMaximized) {
 		browserWindow.maximize();
 	}
+
 	if (app.isPackaged) {
-		browserWindow.loadFile(path.resolve(__dirname, 'index.html/app')).then();
+		browserWindow.loadFile(path.resolve(__dirname, PROD_URL), { hash: ROUTES.APP }).then();
 	} else {
-		browserWindow.loadURL('http://localhost:3000/app').then();
+		browserWindow.loadURL(`${DEV_URL}${ROUTES.APP}`).then();
 		browserWindow.webContents.openDevTools();
 	}
 	return browserWindow;
@@ -81,9 +82,9 @@ function createCompactWindow() {
 	});
 
 	if (app.isPackaged) {
-		win.loadFile(path.resolve(__dirname, 'index.html/compact/main')).then();
+		win.loadFile(path.resolve(__dirname, PROD_URL), { hash: ROUTES.COMPACT }).then();
 	} else {
-		win.loadURL('http://localhost:3000/compact/main').then();
+		win.loadURL(`${DEV_URL}${ROUTES.COMPACT}`).then();
 	}
 
 	win.on(`closed`, () => compactWindow = undefined);
@@ -98,13 +99,13 @@ function createSceneSelectWindow() {
 	});
 
 	if (app.isPackaged) {
-		win.loadFile(path.resolve(__dirname, 'index.html/compact/scenes-select')).then();
+		win.loadFile(path.resolve(__dirname, PROD_URL), { hash: ROUTES.SCENES_MODAL }).then();
 	} else {
-		win.loadURL('http://localhost:3000/compact/scenes-select').then();
+		win.loadURL(DEV_URL + ROUTES.SCENES_MODAL).then();
 	}
 
 	win.on(`closed`, () => scenesSelectWindow = undefined);
-	
+
 	return win;
 }
 
@@ -255,7 +256,6 @@ ipcMain.handle('file:rename-file', (event, oldName, newName) => {
 // ========================================
 // Handlers: compactMode
 // ========================================
-
 
 
 ipcMain.handle(`compact:create-window`, () => {

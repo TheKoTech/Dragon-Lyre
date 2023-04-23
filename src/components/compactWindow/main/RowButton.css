@@ -27,10 +27,6 @@
 	overflow: hidden;
 }
 
-.compact-row-btn__secondary .padded-button__content {
-	margin: 3px;
-}
-
 /* ========== SWAP-BUTTON ========== */
 
 .swap-button {
@@ -60,8 +56,8 @@
 	cursor: pointer;
 	overflow: hidden;
 
-	--row-opacity-duration: 175ms;
-	--row-opacity-delay: 600ms;
+	--row-opacity-duration: 180ms;
+	--row-opacity-delay: 220ms;
 }
 
 .swap-button:hover .swap-button__content {

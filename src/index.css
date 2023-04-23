@@ -137,7 +137,7 @@ body {
 	--clr-darken: rgb(0 0 0 / .1);
 	--clr-darken-2: rgb(0 0 0 / .3);
 
-	--focus-outline: 3px solid var(--clr-red);
+	--focus-outline: 3px solid var(--clr-blue);
 	--focus-transition: outline-width 80ms ease-out;
 	--shadow-normal: 0 8px 8px rgb(0 0 0 / .2);
 
@@ -148,6 +148,8 @@ body {
   --tooltip-background-clr: rgb(4 4 4);
   --tooltip-margin: 30px;
   --tooltip-arrow-size: 4px;
+
+	--focus-default: var(--clr-blue) 3px solid;
 }
 
 :where(h1, h2, h3, h4, h5, h6) {
@@ -209,7 +211,7 @@ input {
 }
 
 :focus-visible {
-	outline: 3px solid var(--clr-red);
+	outline: var(--focus-ouitline);
 	outline-offset: 1px;
 	transition: var(--focus-transition);
 }

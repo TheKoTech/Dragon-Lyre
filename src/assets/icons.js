@@ -14,6 +14,7 @@ export { ReactComponent as EffectsFrameless } from './icons/effects-frameless.sv
 export { ReactComponent as EnterCompact } from './icons/enter-compact.svg'
 export { ReactComponent as ExitCompact } from './icons/exit-compact.svg'
 export { ReactComponent as Fire } from './icons/fire.svg'
+export { ReactComponent as Folder } from './icons/folder.svg'
 export { ReactComponent as Music } from './icons/music.svg'
 export { ReactComponent as Options } from './icons/options.svg'
 export { ReactComponent as Pause } from './icons/pause.svg'
