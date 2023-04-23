@@ -17,7 +17,6 @@ export default function EffectsListItem({ index, name, onReorder, onToggle, onDe
 	const ref = useRef(null);
 
 	function handleDelete(e) {
-		console.log(e);
 		e.stopPropagation();
 		onDelete();
 	}
