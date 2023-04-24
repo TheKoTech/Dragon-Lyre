@@ -12,6 +12,7 @@
 
 .sidebar__search.searchbar {
 	margin: 10px 8px 0 8px;
+	background: var(--clr-base-25);
 }
 
 .sidebar__content {
