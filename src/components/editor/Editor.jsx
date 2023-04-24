@@ -35,10 +35,10 @@ function Editor({
 
 	/**
 	 * @typedef {Object} CardEffectParameters
-	 * @property {number} id Effect ID. Must match the ID of the effect in {@link NodeEffect}.
+	 * @property {number} id Effect ID. Must match the ID of the effect in {@link EffectOfChain}.
 	 * @property {string} name The name of the effect that is used when creating and displaying it.
 	 * @property {boolean} isEnabled If the effect is enabled, then it will be included in the chain of nodes.
-	 * @property {Object} options
+	 * @property {Object} options Node settings. Unique for each node.
 	 */
 
 
@@ -102,16 +102,14 @@ function Editor({
 
 			const sceneObject = JSON.parse(resolve);
 			const fileNames = sceneObject.sounds.map(sound => sound.fileName);
-			const options = sceneObject.sounds.map(sound => ({
+			const parameters = sceneObject.sounds.map(sound => ({
 				volume: sound.volume,
 				minInterval: sound.minInterval,
 				maxInterval: sound.maxInterval,
-				effects: sound.effects,
-				onSoundStartPlayback: soundEvents.onSoundStartPlayback,
-				onSoundStartPending: soundEvents.onSoundStartPending
+				effects: sound.effects
 			}));
 			handleSceneNameChange(sceneObject.sceneName);
-			handleCreateSounds(fileNames, options);
+			handleCreateSounds(fileNames, soundEvents, parameters);
 		});
 	}
 
@@ -130,29 +128,25 @@ function Editor({
 		setSceneName(name);
 	}
 
-	function handleCreateSounds(fileNames, options = null) {
+	function handleCreateSounds(fileNames, events, parameters = null) {
 		let newId = getNewId(sounds);
-		const newSounds = fileNames.map((fileName, i) => {
-			const name = fileName.substring(0, fileName.lastIndexOf('.'));
-			const volume = options ? options[i].volume : soundDefaults.VOLUME;
-			const minInterval = options ? options[i].minInterval : soundDefaults.MIN_INTERVAL;
-			const maxInterval = options ? options[i].maxInterval : soundDefaults.MAX_INTERVAL;
-			const effects = options ? options[i].effects : [];
+		const newSounds = fileNames.map((fileName, i) => ({
+			id: newId++,
+			name: fileName.substring(0, fileName.lastIndexOf('.')),
+			volume: (parameters && parameters[i])?.volume ?? soundDefaults.VOLUME,
+			minInterval: (parameters && parameters[i])?.minInterval ?? soundDefaults.MIN_INTERVAL,
+			maxInterval: (parameters && parameters[i])?.maxInterval ?? soundDefaults.MAX_INTERVAL,
+			isPlaying: getSetting('autoplaySoundWhenAdded'),
+			effects: (parameters && parameters[i])?.effects ?? []
+		}));
 
-			return {
-				id: newId++,
-				name: name,
-				volume: volume,
-				minInterval: minInterval,
-				maxInterval: maxInterval,
-				isPlaying: getSetting('autoplaySoundWhenAdded'),
-				effects: effects
-			};
-		});
-
-		editorHandlers.onSoundsCreate(fileNames, options ?? [{ ...soundEvents }]);
+		editorHandlers.onSoundsCreate(fileNames, soundEvents, newSounds);
 
 		setSounds(prevList => ([...prevList, ...newSounds]));
+	}
+
+	function handleBufferLoad(id) {
+		// console.log(`buffer of sound ${ id } is ready`);
 	}
 
 	function handleSoundStartPlayback(id, playbackDuration) {
@@ -330,6 +324,7 @@ function Editor({
 	};
 
 	const soundEvents = {
+		onBufferLoad: handleBufferLoad,
 		onSoundStartPlayback: handleSoundStartPlayback,
 		onSoundStartPending: handleSoundStartPending
 	};
