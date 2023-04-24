@@ -7,7 +7,7 @@
 	overflow: hidden;
 	display: flex;
 	flex-direction: column;
-	transition: width 120ms cubic-bezier(0.165, 0.84, 0.44, 1);
+	transition: width 180ms cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
 .sidebar__search.searchbar {

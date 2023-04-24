@@ -307,7 +307,10 @@ function Editor({
 	}
 
 	titlebarHandlers.onSceneClear = handleSceneClear;
-	titlebarHandlers.onTabChoose = (tab) => setSidebarTab(tab);
+	titlebarHandlers.onTabChoose = (tab) => {
+		setSidebarTab(tab);
+		setSidebarShown(true);
+	};
 	titlebarHandlers.onSidebarToggle = () => setSidebarShown(ss => !ss);
 
 	const soundHandlers = {
@@ -343,6 +346,7 @@ function Editor({
 			/>
 			<EditorTitlebar
 				sidebarTab={ sidebarTab }
+				sidebarWidth={ sidebarShown ? sidebarWidth : 0 }
 				sidebarShown={ sidebarShown }
 				titlebarHandlers={ titlebarHandlers }
 			/>
@@ -363,7 +367,6 @@ function Editor({
 							<Sound
 								key={ sound.id }
 								{ ...sound }
-
 								onEditorSoundOver={ handleEditorSoundOver }
 								soundHandlers={ soundHandlers }
 							/>

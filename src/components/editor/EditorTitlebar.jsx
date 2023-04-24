@@ -2,11 +2,12 @@ import React from 'react';
 
 import PaddedButton from '../common/PaddedButton';
 import WindowControls from '../common/WindowControls';
+import './EditorTitlebar.css'
 
-function EditorTitlebar({ sidebarTab, sidebarShown, titlebarHandlers }) {
+function EditorTitlebar({ sidebarTab, sidebarWidth, sidebarShown, titlebarHandlers }) {
 	return (
 		<div className="editor-titlebar">
-			<div className="editor-titlebar__tabs">
+			<div className="editor-titlebar__tabs" style={ { width: sidebarWidth ? sidebarWidth - 1 : 0 } }>
 				<PaddedButton
 					iconName={ sidebarShown ? `HideSidebar` : `ShowSidebar` }
 					onClick={ titlebarHandlers.onSidebarToggle }
@@ -42,6 +43,7 @@ function EditorTitlebar({ sidebarTab, sidebarShown, titlebarHandlers }) {
 					active={ sidebarTab === `templates` && sidebarShown }
 				/>
 			</div>
+			<div className="editor-titlebar__divider"></div>
 			<div className="editor-titlebar__tools">
 				<PaddedButton
 					iconName="Arrow"

@@ -12,47 +12,6 @@
 	background: var(--clr-base-00);
 }
 
-.editor-titlebar {
-	grid-area: titlebar;
-	display: flex;
-	height: 36px;
-	align-items: center;
-	justify-content: space-between;
-	gap: 10px;
-
-	background: var(--clr-base-25);
-
-	-webkit-app-region: drag;
-}
-
-.editor-titlebar>* {
-	display: flex;
-}
-
-.editor-titlebar__tools {
-	width: 100%;
-}
-
-.editor-titlebar__tabs, .editor-titlebar__tools{
-	justify-content: stretch;
-	height: 100%;
-}
-
-.editor-titlebar__tabs {
-	min-width: 270px;
-	box-sizing: border-box;
-
-	-webkit-app-region: drag;
-}
-
-.editor-titlebar__tabs>*:first-of-type>* {
-	margin-left: 10px;
-}
-
-.editor-titlebar__tools .padded-button:first-of-type svg {
-	transform: rotate(180deg);
-}
-
 .editor-content {
 	grid-area: editor-content;
 	padding: 0 20px;

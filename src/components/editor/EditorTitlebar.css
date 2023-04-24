@@ -1,0 +1,46 @@
+.editor-titlebar {
+	grid-area: titlebar;
+	display: flex;
+	height: 36px;
+	align-items: stretch;
+	justify-content: start;
+
+	background: var(--clr-base-25);
+
+	-webkit-app-region: drag;
+}
+
+.editor-titlebar__tabs,
+.editor-titlebar__tools {
+	display: flex;
+	justify-content: stretch;
+
+	height: 100%;
+	box-sizing: border-box;
+}
+
+.editor-titlebar__tabs {
+	flex-shrink: 0;
+	min-width: max-content;
+	transition: width 180ms cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.editor-titlebar__tabs>*:first-of-type>* {
+	margin-left: 10px;
+}
+
+.editor-titlebar__divider {
+	min-width: 1px;
+	margin: 6px 2px;
+
+	background-color: var(--clr-highlight-2);
+
+}
+
+.editor-titlebar__tools {
+	width: 100%;
+}
+
+.editor-titlebar__tools .padded-button:first-of-type svg {
+	transform: rotate(180deg);
+}
