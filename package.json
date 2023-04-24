@@ -39,13 +39,19 @@
 		"react-dnd-html5-backend": "^16.0.1",
 		"react-dom": "^18.2.0",
 		"react-range-slider-input": "^3.0.7",
+		"react-router-dom": "^6.10.0",
 		"react-scripts": "^5.0.1"
 	},
 	"devDependencies": {
+		"@types/jest": "^29.5.0",
+		"@types/node": "^18.15.11",
+		"@types/react": "^18.0.35",
+		"@types/react-dom": "^18.0.11",
 		"concurrently": "^8.0.1",
 		"cross-env": "^7.0.3",
 		"electron": "^24.1.2",
 		"electron-builder": "^23.6.0",
+		"typescript": "^5.0.4",
 		"wait-on": "^7.0.1"
 	},
 	"eslintConfig": {

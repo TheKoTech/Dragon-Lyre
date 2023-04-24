@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './Sidebar.css';
 
-import SearchBar from '../common/SearchBar';
+import SearchBar from '../common/SearchBar.tsx';
 import SidebarScene from './SidebarScene';
 import SidebarSound from './SidebarSound';
 import SidebarEffect from './SidebarEffect';

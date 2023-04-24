@@ -12,10 +12,10 @@ import { ddTypes, getNewId, getSetting, soundDefaults } from './constants';
 
 
 function Editor({
-	                titlebarHandlers,
-	                editorHandlers,
-	                sidebarSoundHandlers,
-                }) {
+	titlebarHandlers,
+	editorHandlers,
+	sidebarSoundHandlers,
+}) {
 
 	// ========================================
 	// Types
@@ -371,8 +371,8 @@ function Editor({
 						:
 						<>
 							<h2>Drag sounds here</h2>
-							<SoundLarge className="icon-sound-large"/>
-							<ArrowDrag className="icon-arrow-dnd"/>
+							<SoundLarge className="icon-sound-large" />
+							<ArrowDrag className="icon-arrow-dnd" />
 						</>
 					}
 				</div>

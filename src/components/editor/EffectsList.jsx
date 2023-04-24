@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useDrop } from 'react-dnd';
-import IconButton from '../common/IconButton';
+import PaddedButton from '../common/PaddedButton';
 import { ddTypes } from './constants';
 import './EffectsList.css';
 import EffectsListItem from './EffectsListItem';
@@ -57,7 +57,7 @@ export default function EffectsList({ effects = [], show, onClose, onToggle, onD
 		>
 			<span className="sound-effects__title">
 				<h4>Effects</h4>
-				<IconButton iconName={ `Cross` } onClick={ onClose }/>
+				<PaddedButton iconName={ `Cross` } onClick={ onClose }/>
 			</span>
 			<div className="sound-effects__list scrollable-y">
 				{ renderedEffects.map((effect, index) =>

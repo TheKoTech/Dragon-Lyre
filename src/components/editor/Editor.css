@@ -8,6 +8,8 @@
 	box-sizing: border-box;
 	width: 100%;
 	height: 100%;
+	
+	background: var(--clr-base-00);
 }
 
 .editor-titlebar {
@@ -36,11 +38,6 @@
 	height: 100%;
 }
 
-:where(.editor-titlebar__tools, .editor-titlebar__tabs) .icon-button__content {
-	margin: 6px 3px;
-
-}
-
 .editor-titlebar__tabs {
 	min-width: 270px;
 	box-sizing: border-box;
@@ -52,7 +49,7 @@
 	margin-left: 10px;
 }
 
-.editor-titlebar__tools .icon-button:first-of-type svg {
+.editor-titlebar__tools .padded-button:first-of-type svg {
 	transform: rotate(180deg);
 }
 

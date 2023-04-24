@@ -144,7 +144,10 @@ function App() {
 
 	const titlebarHandlers = {
 		onSceneSave: handleSceneSave,
-		onSettingsShow: handleSettingsShow
+		onSettingsShow: handleSettingsShow,
+		handleCreateCompactWindow: () => {
+			window['electronAPI'].createCompactWindow();
+		}
 	};
 
 	const editorHandlers = {
@@ -194,7 +197,8 @@ function App() {
 					title={ `Settings` }>
 					<SettingsWindow
 						initialSettings={ settings }
-						onSaveQueued={ handleSettingsSave }/>
+						onSaveQueued={ handleSettingsSave }
+					/>
 				</ModalWindow>
 				: null
 			}

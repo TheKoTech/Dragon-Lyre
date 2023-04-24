@@ -102,8 +102,8 @@
 	font-style: italic;
 }
 
-:where(html, body, #root, .App) {
-	overflow: hidden;
+html, body, #root, .App {
+	overflow: visible;
 	position: relative;
 	width: 100%;
 	height: 100%;
@@ -116,9 +116,7 @@ body {
 	margin: 0;
 	font-family: Nunito, sans-serif;
 	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
 	color: var(--clr-text-normal);
-	background: var(--clr-base-00);
 
 	--clr-base-00: rgb(29 29 29);
 	--clr-base-10: rgb(37 37 37);
@@ -139,17 +137,19 @@ body {
 	--clr-darken: rgb(0 0 0 / .1);
 	--clr-darken-2: rgb(0 0 0 / .3);
 
-	--focus-outline: 3px solid var(--clr-red);
+	--focus-outline: 3px solid var(--clr-blue);
 	--focus-transition: outline-width 80ms ease-out;
 	--shadow-normal: 0 8px 8px rgb(0 0 0 / .2);
 
-	--font-size-h1: 1.75em;
-	--font-size-h2: 1.375em;
-	--font-size-h3: 1.125em;
+	--font-size-h1: 1.75rem;
+	--font-size-h2: 1.375rem;
+	--font-size-h3: 1.125rem;
 
   --tooltip-background-clr: rgb(4 4 4);
   --tooltip-margin: 30px;
   --tooltip-arrow-size: 4px;
+
+	--focus-default: var(--clr-blue) 3px solid;
 }
 
 :where(h1, h2, h3, h4, h5, h6) {
@@ -211,7 +211,7 @@ input {
 }
 
 :focus-visible {
-	outline: 3px solid var(--clr-red);
+	outline: var(--focus-ouitline);
 	outline-offset: 1px;
 	transition: var(--focus-transition);
 }
