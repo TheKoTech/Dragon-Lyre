@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './Sidebar.css';
 
-import SearchBar from '../common/SearchBar.tsx';
+import { SearchBar } from '../common/SearchBar.tsx';
 import SidebarScene from './SidebarScene';
 import SidebarSound from './SidebarSound';
 import SidebarEffect from './SidebarEffect';
@@ -135,7 +135,9 @@ function SceneSidebar({
 		<div className={ `sidebar` } style={ { width } }>
 			<SearchBar
 				placeholder={ `Search ${ tab }...` }
-				onChange={ (e) => setSearchQuery(e.target.value) }
+				value={ searchQuery }
+				className='sidebar__search'
+				onChange={ (value) => setSearchQuery(value) }
 			/>
 			<div className="sidebar__content scrollable-y">
 				{ tab === 'sounds' ? (

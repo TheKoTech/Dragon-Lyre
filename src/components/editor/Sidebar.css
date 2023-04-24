@@ -10,6 +10,10 @@
 	transition: width 120ms cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
+.sidebar__search.searchbar {
+	margin: 10px 8px 0 8px;
+}
+
 .sidebar__content {
 	display: flex;
 	flex-direction: column;

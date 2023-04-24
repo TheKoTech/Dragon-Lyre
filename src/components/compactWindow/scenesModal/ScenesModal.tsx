@@ -2,9 +2,9 @@ import React, { useState } from 'react'
 import PaddedButton from '../../common/PaddedButton'
 // @ts-ignore
 import { CompactTitlebar } from '../CompactTitlebar.tsx'
-// @ts-ignore
-import { CompactSearchBar } from '../CompactSearchBar.tsx'
 import './ScenesModal.css'
+// @ts-ignore
+import { SearchBar } from '../../common/SearchBar.tsx'
 
 enum Tab {
 	All,
@@ -15,6 +15,7 @@ enum Tab {
 export const ScenesModal = () => {
 
 	const [tab, setTab] = useState<Tab>(Tab.All);
+	const [searchQuery, setSearchQuery] = useState(``);
 
 	return (
 		<div className='scenes-modal'>
@@ -38,7 +39,11 @@ export const ScenesModal = () => {
 					onClick={() => setTab(Tab.Campaign)}
 				/>
 			</CompactTitlebar>
-			<CompactSearchBar />
+			<SearchBar
+				className='scenes-modal__searchbar'
+				value={searchQuery}
+				onChange={val => setSearchQuery(val)}
+			/>
 		</div>
 	)
 }
