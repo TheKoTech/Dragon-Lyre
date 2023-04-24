@@ -4,6 +4,7 @@ import PaddedButton from '../common/PaddedButton';
 import WindowControls from '../common/WindowControls';
 
 function EditorTitlebar({ sidebarTab, sidebarShown, titlebarHandlers }) {
+	console.log(sidebarShown)
 	return (
 		<div className="editor-titlebar">
 			<div className="editor-titlebar__tabs">
