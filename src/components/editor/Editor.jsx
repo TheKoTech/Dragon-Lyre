@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useDrop } from 'react-dnd';
 import './Editor.css';
 
@@ -86,7 +86,15 @@ function Editor({
 		saveTimeoutId.current = setTimeout(() => titlebarHandlers.onSceneSave(), 1000);
 
 		return () => clearTimeout(saveTimeoutId.current);
-	}, [sceneName, sounds]);
+	}, [sceneName, sounds, titlebarHandlers]);
+
+	useEffect(() => {
+		window.addEventListener('keydown', handleHotkey);
+		return () => window.removeEventListener('keydown', handleHotkey)
+	}, []);
+
+	/** @type React.MutableRefObject<HTMLInputElement> | null */
+	const searchRef = useRef(null);
 
 
 	// ========================================
@@ -306,6 +314,30 @@ function Editor({
 		);
 	}
 
+	/** @param {KeyboardEvent} e */
+	function handleHotkey(e) {
+		if (e.code === 'KeyF' && e.ctrlKey && !e.altKey && !e.shiftKey && !e.metaKey) {
+			if (searchRef && searchRef.current) {
+				searchRef.current.focus();
+			}
+		}
+		if (e.code === 'Comma' && e.ctrlKey && !e.altKey && !e.shiftKey && !e.metaKey) {
+			titlebarHandlers.onSettingsShow();
+		}
+		if (e.code === 'KeyB' && e.ctrlKey && !e.altKey && !e.shiftKey && !e.metaKey) {
+			setSidebarShown(shown => !shown)
+		}
+		if (e.code === 'Digit1' && !e.ctrlKey && e.altKey && !e.shiftKey && !e.metaKey) {
+			titlebarHandlers.onTabChoose(`sounds`)
+		}
+		if (e.code === 'Digit2' && !e.ctrlKey && e.altKey && !e.shiftKey && !e.metaKey) {
+			titlebarHandlers.onTabChoose(`effects`)
+		}
+		if (e.code === 'Digit3' && !e.ctrlKey && e.altKey && !e.shiftKey && !e.metaKey) {
+			titlebarHandlers.onTabChoose(`templates`)
+		}
+	}
+
 	titlebarHandlers.onSceneClear = handleSceneClear;
 	titlebarHandlers.onTabChoose = (tab) => {
 		setSidebarTab(tab);
@@ -339,16 +371,17 @@ function Editor({
 
 	return (
 		<div className="editor">
-			<SceneSidebar
-				tab={ sidebarTab }
-				width={ sidebarShown ? sidebarWidth : 0 }
-				sidebarSoundHandlers={ sidebarSoundHandlers }
-			/>
 			<EditorTitlebar
 				sidebarTab={ sidebarTab }
 				sidebarWidth={ sidebarShown ? sidebarWidth : 0 }
 				sidebarShown={ sidebarShown }
 				titlebarHandlers={ titlebarHandlers }
+			/>
+			<SceneSidebar
+				tab={ sidebarTab }
+				width={ sidebarShown ? sidebarWidth : 0 }
+				sidebarSoundHandlers={ sidebarSoundHandlers }
+				searchRef={ searchRef }
 			/>
 			<EditorContent
 				dropRef={ dropRef }
