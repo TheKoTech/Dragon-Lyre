@@ -8,8 +8,9 @@ function EditorTitlebar({ sidebarTab, sidebarShown, titlebarHandlers }) {
 		<div className="editor-titlebar">
 			<div className="editor-titlebar__tabs">
 				<PaddedButton
-					iconName="HideSidebar"
+					iconName={ sidebarShown ? `HideSidebar` : `ShowSidebar` }
 					onClick={ titlebarHandlers.onSidebarToggle }
+					active={ !sidebarShown }
 					tooltip={ sidebarShown ? `Collapse` : `Show` }
 					tooltipDirection={ `right` }
 				/>
@@ -20,7 +21,7 @@ function EditorTitlebar({ sidebarTab, sidebarShown, titlebarHandlers }) {
 					} }
 					tooltip={ `Sounds` }
 					tooltipDirection={ `bottom` }
-					active={ sidebarTab === `sounds` }
+					active={ sidebarTab === `sounds` && sidebarShown }
 				/>
 				<PaddedButton
 					iconName="EffectsFrameless"
@@ -29,7 +30,7 @@ function EditorTitlebar({ sidebarTab, sidebarShown, titlebarHandlers }) {
 					} }
 					tooltip={ `Effects` }
 					tooltipDirection={ `bottom` }
-					active={ sidebarTab === `effects` }
+					active={ sidebarTab === `effects` && sidebarShown }
 				/>
 				<PaddedButton
 					iconName="Template"
@@ -38,7 +39,7 @@ function EditorTitlebar({ sidebarTab, sidebarShown, titlebarHandlers }) {
 					} }
 					tooltip={ `Templates` }
 					tooltipDirection={ `bottom` }
-					active={ sidebarTab === `templates` }
+					active={ sidebarTab === `templates` && sidebarShown }
 				/>
 			</div>
 			<div className="editor-titlebar__tools">
@@ -79,7 +80,7 @@ function EditorTitlebar({ sidebarTab, sidebarShown, titlebarHandlers }) {
 					tooltip={ `Enter compact mode` }
 					tooltipDirection={ `bottom` }
 					label={ `Compact mode` }
-					/>
+				/>
 			</div>
 			<WindowControls />
 		</div>
