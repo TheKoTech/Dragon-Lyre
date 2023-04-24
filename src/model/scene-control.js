@@ -40,23 +40,29 @@ export class SceneControl {
 	/**
 	 * Creates a sound with all parameters and adds it to the `loopSounds`.
 	 * @param {string[]} fileNames The full names of the sound files without the path.
-	 * @param options
+	 * @param {{onBufferLoad: function, onSoundStartPlayback: function, onSoundStartPending: function}} events
+	 * @param {SoundCardParameters[]} parameters
 	 */
-	createSounds(fileNames, options) {
-		const isAutoplay = getSetting('autoplaySoundWhenAdded');
+	createSounds(fileNames, events, parameters) {
+		const newSounds = fileNames.map((fileName, i) => (
+			new LoopSound(fileName, events, parameters[i])
+		));
+		this.#loopSounds.push(...newSounds);
 
-		let newId = getNewId(this.#loopSounds);
-		const newSounds = fileNames.map((fileName, i) => (new LoopSound(newId++, fileName, options[i])));
 		const soundPromises = newSounds.map(async sound => sound.loadBuffer());
+		soundPromises.forEach(promise => promise.then(id => {
+			events.onBufferLoad(id);
 
-		Promise.all(soundPromises).then(() => newSounds.forEach(newSound => {
-			this.#loopSounds.push(newSound);
-			if (isAutoplay) {
-				newSound.start();
-			}
+			if (!getSetting('autoplaySoundWhenAdded')) return;
+			const sound = this.#getSoundById(id);
+			sound.start();
 		}));
 	}
 
+	/**
+	 * Calls the method `clone` on the sound and gives it a new ID.
+	 * @param {number} id Sound ID.
+	 */
 	duplicateSound(id) {
 		const sound = this.#getSoundById(id);
 		const newId = getNewId(this.#loopSounds);
@@ -125,7 +131,7 @@ export class SceneControl {
 	}
 
 	/**
-	 * @param {string} fileName
+	 * @param {string} fileName The full name of the sound files without the path.
 	 */
 	startOnetimeSound(fileName) {
 		const onetimeSound = new OnetimeSound(fileName);
@@ -137,14 +143,11 @@ export class SceneControl {
 		});
 	}
 
-	/**
-	 */
 	stopOnetimeSound() {
 		this.#onetimeSound?.stop();
 	}
 
 	/**
-	 * Finds a sound by ID in the `loopSounds`.
 	 * @param {number} id Sound ID.
 	 * @returns {LoopSound}
 	 */
@@ -184,6 +187,11 @@ export class SceneControl {
 		sound.toggleEffect(effectId);
 	}
 
+	/**
+	 * @param {number} id Sound ID.
+	 * @param {number} effectIndex Moving effect index.
+	 * @param {number} destinationIndex Index where the effect will be inserted.
+	 */
 	moveEffectInSound(id, effectIndex, destinationIndex) {
 		const sound = this.#getSoundById(id);
 		sound.moveEffect(effectIndex, destinationIndex);

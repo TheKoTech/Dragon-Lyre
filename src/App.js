@@ -83,10 +83,11 @@ function App() {
 
 	/**
 	 * @param {string[]} fileNames The array of full names of the sound files without the path.
-	 * @param {Object} options
+	 * @param {{onBufferLoad: function, onSoundStartPlayback: function, onSoundStartPending: function}} events
+	 * @param {SoundCardParameters[]} parameters
 	 */
-	function handleSoundsCreate(fileNames, options) {
-		scene.createSounds(fileNames, options);
+	function handleSoundsCreate(fileNames, events, parameters) {
+		scene.createSounds(fileNames, events, parameters);
 	}
 
 	function handleSoundStart(id) {

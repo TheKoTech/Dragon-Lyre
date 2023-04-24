@@ -6,7 +6,7 @@ import { DistortionNode } from './effects/distortion-node';
  * @public
  * @constructor
  */
-export default class NodeEffect {
+export default class EffectOfChain {
 
 	/** Effect ID. Must match the ID of the effect in {@link CardEffectParameters}.
 	 * @type {number} */
@@ -18,44 +18,43 @@ export default class NodeEffect {
 
 	/** If the effect is enabled, then it will be included in the chain of nodes.
 	 * @type {boolean} */
-	isEnabled = true;
+	isEnabled;
 
 	/** Effect parameters that the user can change. Used in the class constructor.
 	 * @type {Object} */
-	options = {};
+	options;
 
 	/** An {@link AudioNode} where the effect implementation is located.
-	 * @type {AudioNode} */
+	 * @type {AudioNode|undefined} */
 	node;
 
 	/**
 	 * @param {number} id Effect ID. Must match the ID of the effect in {@link CardEffectParameters}.
 	 * @param {string} name The name of the effect that is used when creating and displaying it.
+	 * @param {boolean} [isEnabled] If the effect is enabled, then it will be included in the chain of nodes.
+	 * @param {Object} [options] Effect parameters that the user can change.
 	 */
-	constructor(id, name) {
+	constructor(id, name, isEnabled, options) {
 		Object.defineProperty(this, 'id', { value: id });
 		Object.defineProperty(this, 'name', { value: name });
+		this.isEnabled = isEnabled ?? true;
+		this.options = options ?? {};
 	}
 
 	/**
 	 * Creates a new object with a new ID, transfers all parameters except the `node`.
 	 * @param {number} id New effect ID.
-	 * @return {NodeEffect}
+	 * @return {EffectOfChain}
 	 */
 	clone(id) {
-		const newEffect = new NodeEffect(id, this.name);
-
-		newEffect.isEnabled = this.isEnabled;
-		newEffect.options = this.options;
-
-		return newEffect;
+		return new EffectOfChain(id, this.name, this.isEnabled, this.options);
 	}
 
 	/**
 	 * Creates an effect {@link AudioNode} with the given name.
 	 * @returns {AudioNode}
 	 */
-	createEffectNode() {
+	createNode() {
 		const node = window.audioContext[`create${ this.name }`](this.options);
 		Object.defineProperty(this, 'node', { value: node });
 	};
@@ -63,7 +62,7 @@ export default class NodeEffect {
 	/**
 	 * Delete the effect {@link AudioNode}.
 	 */
-	deleteEffectNode() {
+	deleteNode() {
 		if (this.node) {
 			this.node.disconnect();
 			Object.defineProperty(this, 'node', { value: undefined });
@@ -85,7 +84,7 @@ export default class NodeEffect {
 }
 
 
-AudioContext.prototype.createEcho = function () {
+AudioContext.prototype['createEcho'] = function () {
 	return EchoNodeFactory(this);
 };
 
@@ -95,7 +94,7 @@ function EchoNodeFactory(audioContext) {
 	return gainNode;
 }
 
-AudioContext.prototype.createDistortion = function () {
+AudioContext.prototype['createDistortion'] = function () {
 	return DistortionNodeFactory(this);
 };
 

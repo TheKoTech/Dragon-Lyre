@@ -1,7 +1,7 @@
-import NodeEffect from './node-effect';
+import EffectChain from './effect-chain';
 import TimeoutTimer from './timeout-timer';
 
-import { base64DecToArr, getNewId, soundDefaults } from '../components/editor/constants';
+import { base64DecToArr, soundDefaults } from '../components/editor/constants';
 
 /**
  * @class
@@ -59,9 +59,9 @@ export default class LoopSound {
 	 * @type {AudioBufferSourceNode|undefined} */
 	#source;
 
-	/** The array of {@link NodeEffect}. Connected sequentially, the last is connected to the `gain`.
-	 * @type {NodeEffect[]} */
-	#effects = [];
+	/** The array of {@link EffectOfChain}. Connected sequentially, the last is connected to the `gain`.
+	 * @type {EffectChain} */
+	#effectChain = new EffectChain();
 
 	/** An audio node that changes the volume. Connected to the {@link AudioContext}.
 	 * @type {GainNode|undefined} */
@@ -80,24 +80,23 @@ export default class LoopSound {
 	#onSoundStartPending;
 
 	/**
-	 * @param {number} id Sound ID. Must match the ID of the sound in {@link SoundCardParameters}.
 	 * @param {string} fileName The full name of the sound file without the path.
-	 * @param {Object} options
+	 * @param {{onSoundStartPlayback: function, onSoundStartPending: function}} events Events that are raised when
+	 *     certain asynchronous functions complete.
+	 * @param {{id: number, volume: number, minInterval: number, maxInterval: number,
+	 *     effects: EffectOfChain[]}} parameters Parameters used when initializing the sound.
 	 */
-	constructor(id, fileName, options) {
-		Object.defineProperty(this, 'id', { value: id });
+	constructor(fileName, events, parameters) {
+		Object.defineProperty(this, 'id', { value: parameters.id });
 		Object.defineProperty(this, 'fileName', { value: fileName });
 
-		if (options) {
-			this.#volume = options.volume ?? soundDefaults.VOLUME;
-			this.#minInterval = options.minInterval ?? soundDefaults.MIN_INTERVAL;
-			this.#maxInterval = options.maxInterval ?? soundDefaults.MAX_INTERVAL;
-			this.#effects = options.effects ?? [];
+		this.#volume = parameters.volume;
+		this.#minInterval = parameters.minInterval;
+		this.#maxInterval = parameters.maxInterval;
+		this.#effectChain.createEffects(parameters.effects);
 
-			this.#onSoundStartPlayback = options.onSoundStartPlayback;
-			this.#onSoundStartPending = options.onSoundStartPending;
-		}
-
+		this.#onSoundStartPlayback = events.onSoundStartPlayback;
+		this.#onSoundStartPending = events.onSoundStartPending;
 	}
 
 	/**
@@ -106,30 +105,31 @@ export default class LoopSound {
 	 * @return {LoopSound}
 	 */
 	clone(id) {
-		const soundEvents = {
+		const events = {
 			onSoundStartPlayback: this.#onSoundStartPlayback,
 			onSoundStartPending: this.#onSoundStartPending
 		};
-		const newSound = new LoopSound(id, this.fileName, soundEvents);
-
-		newSound.#volume = this.#volume;
-		newSound.#minInterval = this.#minInterval;
-		newSound.#maxInterval = this.#maxInterval;
-		newSound.#effects = this.#effects.map((effect, i) => effect.clone(i));
-
-		return newSound;
+		const parameters = {
+			id: id,
+			volume: this.#volume,
+			minInterval: this.#minInterval,
+			maxInterval: this.#maxInterval,
+			effects: this.#effectChain.clone().getData()
+		};
+		return new LoopSound(this.fileName, events, parameters);
 	}
 
 	/**
 	 * Asynchronously decode audio data contained in the sound file.
-	 * @return {Promise<void>}
+	 * @return {Promise<number>}
 	 */
 	async loadBuffer() {
 		const bufferFile = await window['fileAPI'].readFile('sounds', this.fileName);
 
-		if (bufferFile === null) return;
+		if (bufferFile === null) return Promise.reject('Sound file doesn\'t exist');
 		const arrayBuffer = base64DecToArr(bufferFile).buffer;
 		this.#buffer = await window.audioContext.decodeAudioData(arrayBuffer);
+		return this.id;
 	}
 
 
@@ -202,7 +202,7 @@ export default class LoopSound {
 
 		this.#source?.disconnect();
 		this.#source = undefined;
-		this.#effects.forEach(effect => effect.deleteEffectNode());
+		this.#effectChain.clearEffectNodes();
 		this.#gain?.disconnect();
 		this.#gain = undefined;
 		this.#startTime = 0;
@@ -240,36 +240,20 @@ export default class LoopSound {
 	#createNewNodesAndConnectThem() {
 		if (!this.#gain) {
 			this.#gain = window.audioContext.createGain();
+			this.#effectChain.destination = this.#gain;
 			this.#gain.connect(window.audioContext.destination);
 		}
-		if (this.#effects.length !== 0) {
-			if (this.#effects.filter(effect => effect.node === undefined).length !== 0) {
-				this.#effects.forEach(effect => {
-					effect.createEffectNode();
-				});
 
-				for (let i = 0; i < this.#effects.length - 1; i++) {
-					if (!this.#effects[i].isEnabled) continue;
-
-					const remainingEffects = this.#effects.slice(i + 1);
-					const nextEnabledEffect = remainingEffects.find(effect => effect.isEnabled);
-					if (nextEnabledEffect) {
-						this.#effects[i].node.connect(nextEnabledEffect.node);
-					}
-				}
-				const lastEnabledEffect = this.#effects.slice().reverse().find(effect => effect.isEnabled);
-				lastEnabledEffect.node.connect(this.#gain);
-			}
-		}
+		this.#effectChain.createMissingNodes();
 
 		this.#gain.gain.value = this.#volume;
 		this.#source = window.audioContext.createBufferSource();
+		this.#effectChain.source = this.#source;
 		this.#source.buffer = this.#buffer;
 		this.#source.onended = () => {
 			this.#handleSoundEnd();
 		};
-		const firstEnabledEffect = this.#effects.find(effect => effect.isEnabled);
-		this.#source.connect(firstEnabledEffect?.node ?? this.#gain);
+		this.#source.connect(this.#effectChain.getFirstEnabledNodeOrGain());
 	};
 
 	/**
@@ -298,105 +282,20 @@ export default class LoopSound {
 	// ========================================
 
 
-	/**
-	 *
-	 * @param {string} name The name of the effect that is used when creating and displaying it.
-	 */
 	addEffect(name) {
-		const newId = getNewId(this.#effects);
-		this.#effects.push(new NodeEffect(newId, name));
-
-		if (this.#isPlaying || this.#isPending) {
-			const newEffect = this.#effects[this.#effects.length - 1];
-			const lastEffect = this.#effects[this.#effects.length - 2];
-			newEffect.createEffectNode();
-
-			if (lastEffect) {
-				lastEffect.node.disconnect();
-				lastEffect.node.connect(newEffect.node);
-			} else {
-				this.#source?.disconnect();
-				this.#source?.connect(newEffect.node);
-			}
-
-			newEffect.node.connect(this.#gain);
-		}
+		this.#effectChain.createEffects([{ name: name }]);
 	}
 
-	/**
-	 *
-	 * @param {number} id Effect ID.
-	 */
 	deleteEffect(id) {
-		const effectIndex = this.#effects.findIndex(effect => effect.id === id);
-
-		if (this.#isPlaying || this.#isPending) {
-			this.#cutEffectFromEffectsList(id);
-		}
-
-		this.#effects.splice(effectIndex, 1);
+		this.#effectChain.deleteEffect(id);
 	}
 
-	/**
-	 *
-	 * @param {number} id Effect ID.
-	 */
 	toggleEffect(id) {
-		const effect = this.#effects.find(effect => effect.id === id);
-
-		if (this.#isPlaying || this.#isPending) {
-			if (effect.isEnabled) {
-				this.#cutEffectFromEffectsList(id);
-			} else {
-				this.#insertEffectInEffectsList(id);
-			}
-		}
-
-		effect.isEnabled = !effect.isEnabled;
+		this.#effectChain.toggleEffect(id);
 	}
 
 	moveEffect(index, destinationIndex) {
-		const effect = this.#effects.splice(index, 1)[0];
-		this.#effects.splice(destinationIndex, 0, effect);
-	}
-
-	/**
-	 *
-	 * @param {number} id Effect ID.
-	 */
-	#cutEffectFromEffectsList(id) {
-		const nearbyNodes = this.#getNearbyNodes(id);
-
-		nearbyNodes.left?.disconnect();
-		nearbyNodes.center.disconnect();
-		nearbyNodes.left?.connect(nearbyNodes.right);
-	}
-
-	/**
-	 *
-	 * @param {number} id Effect ID.
-	 */
-	#insertEffectInEffectsList(id) {
-		const nearbyNodes = this.#getNearbyNodes(id);
-
-		nearbyNodes.left?.disconnect();
-		nearbyNodes.left?.connect(nearbyNodes.center);
-		nearbyNodes.center.connect(nearbyNodes.right);
-	}
-
-	/**
-	 *
-	 * @param {number} id Effect ID.
-	 * @return {{left: (AudioNode|AudioBufferSourceNode|undefined), center: (AudioNode), right: (AudioNode|GainNode)}}
-	 */
-	#getNearbyNodes(id) {
-		const effectIndex = this.#effects.findIndex(effect => effect.id === id);
-
-		const leftNode = this.#effects[effectIndex - 1]?.node ?? this.#source;
-		const effectNode = this.#effects[effectIndex].node;
-		const rightNode = this.#effects[effectIndex + 1]?.node ?? this.#gain;
-
-		return { left: leftNode, center: effectNode, right: rightNode };
+		this.#effectChain.moveEffect(index, destinationIndex);
 	}
 
 
@@ -415,7 +314,7 @@ export default class LoopSound {
 			volume: this.#volume,
 			minInterval: this.#minInterval,
 			maxInterval: this.#maxInterval,
-			effects: this.#effects.map(effect => effect.getData())
+			effects: this.#effectChain.getData()
 		};
 	}
 }
