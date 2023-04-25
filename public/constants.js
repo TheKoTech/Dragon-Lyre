@@ -1,9 +1,7 @@
 const path = require('path');
 
-/** 
- * Defines the default constructor options for all compact mode windows 
- * @type Electron.BrowserWindowConstructorOptions
- */
+/** Defines the default constructor options for all compact mode windows
+ * @type Electron.BrowserWindowConstructorOptions */
 const COMPACT_WINDOW_PARAMS = {
 	alwaysOnTop: true,
 	frame: false,
@@ -42,7 +40,7 @@ const PROD_URL = `index.html`
 /** The base app URL for the development build */
 const DEV_URL = `http://localhost:3000/`
 
-/** App routes to add to .loadFile() and .loadUrl() */
+/** App routes to add to `loadFile()` and `loadUrl()` */
 const ROUTES = {
 	APP: '#/app',
 	COMPACT: '#/compact/main',

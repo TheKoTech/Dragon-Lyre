@@ -1,20 +1,19 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import './Tooltip.css';
 
-/**
- * Renders a tooltip at the specified position
+/** Renders a tooltip at the specified position
  * @param {object} Tooltip
  * @param {string} Tooltip.tooltip - the text of the tooltip
- * @param {string} Tooltip.tooltipDirection - one of: `top`, `right`, `bottom`, `left`
- */
+ * @param {string} Tooltip.tooltipDirection - one of: `top`, `right`, `bottom`, `left` */
 export const Tooltip = ({
-	                        tooltip,
-	                        tooltipDirection = `top`,
-	                        show,
-	                        children,
-	                        ...props
-                        }) => {
+	tooltip,
+	tooltipDirection = `top`,
+	show,
+	children,
+	...props
+}) => {
 
+	/** @type {{current: HTMLDivElement}} */
 	const containerRef = useRef();
 	const tooltipRef = useRef();
 	/** @type {{current: number}} */
@@ -34,11 +33,11 @@ export const Tooltip = ({
 		return () => clearTimeout(timeoutId.current);
 	}, [mouseOver, setShowTooltip]);
 
+	/** @type {CSSProperties} */
 	const tooltipPosition = useMemo(() => {
 		if (!containerRef.current) return;
 
 		const containerRect = containerRef.current.getBoundingClientRect();
-		const offset = { left: containerRef.current.offsetLeft, top: containerRef.current.offsetTop };
 		const shift = 9;
 
 		if (tooltipDirection === `top`) {

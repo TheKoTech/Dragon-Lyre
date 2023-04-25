@@ -15,19 +15,15 @@ export default class OnetimeSound {
 	 * @type {AudioBufferSourceNode|undefined} */
 	#source;
 
-	/**
-	 * @param {string} fileName The full name of the sound file without the path.
-	 */
+	/** @param {string} fileName The full name of the sound file without the path. */
 	constructor(fileName) {
 		this.#fileName = fileName;
 	}
 
-	/**
-	 * Asynchronously decode audio data contained in the sound file.
-	 * @return {Promise<void>}
-	 */
+	/** Asynchronously decode audio data contained in the sound file.
+	 * @return {Promise<void>} */
 	async loadBuffer() {
-		const bufferFile = await window['fileAPI'].readFile('sounds', this.fileName);
+		const bufferFile = await window['fileAPI'].readFile('sounds', this.#fileName);
 
 		if (bufferFile === null) return;
 		const arrayBuffer = base64DecToArr(bufferFile).buffer;
@@ -40,9 +36,7 @@ export default class OnetimeSound {
 	// ========================================
 
 
-	/**
-	 * Starts playback from the beginning if not playing.
-	 */
+	/** Starts playback from the beginning if not playing. */
 	start() {
 		this.#source = window.audioContext.createBufferSource();
 		this.#source.buffer = this.#buffer;
@@ -53,9 +47,7 @@ export default class OnetimeSound {
 		this.#source.start();
 	}
 
-	/**
-	 * Completely stops the sound. Removes source.
-	 */
+	/** Completely stops the sound. Removes a source. */
 	stop() {
 		if (this.#source) {
 			this.#source.onended = null;
@@ -65,9 +57,7 @@ export default class OnetimeSound {
 		}
 	}
 
-	/**
-	 * Stops sound.
-	 */
+	/** Stops sound. */
 	#handleSoundEnd() {
 		this.stop();
 	}

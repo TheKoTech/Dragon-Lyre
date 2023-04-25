@@ -1,12 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import './PopupMenu.css';
 
-/**
- * @param {Object} PopupMenu
+/** @param {Object} PopupMenu
  * @param {PopupMenuItem[]} PopupMenu.children
  * @param {boolean} PopupMenu.show Whether the PopupMenu is shown.
- * @param {Function} PopupMenu.onClickOutside Called on click outside the popup menu.
- */
+ * @param {Function} PopupMenu.onClickOutside Called on click outside the popup menu. */
 function PopupMenu({ children, show, onClickOutside }) {
 
 	const wrapperRef = useRef(null);
@@ -30,7 +28,7 @@ function PopupMenu({ children, show, onClickOutside }) {
 		return null;
 
 	return (
-		<div ref={ wrapperRef } className='popup-menu'>
+		<div ref={ wrapperRef } className="popup-menu">
 			{ children }
 		</div>
 	);

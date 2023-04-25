@@ -9,7 +9,6 @@ import SidebarEffect from './SidebarEffect';
 import FuzzySearch from '../../model/fuzzy-search';
 import { effectList } from './constants';
 
-// const SceneSidebar = forwardRef(
 const SceneSidebar = (
 	function ({
 		width,
@@ -24,27 +23,27 @@ const SceneSidebar = (
 
 
 		/** @type [{name: string, extension: string}[], Dispatch<SetStateAction<{name: string, extension: string}[]>>]*/
-		const soundsListState = useState([]);
-		const [soundsList, setSoundsList] = soundsListState;
+		const soundsState = useState([]);
+		const [sounds, setSounds] = soundsState;
 		/** @type [{name: string, extension: string}[], Dispatch<SetStateAction<{name: string, extension: string}[]>>]*/
-		const searchedSoundsListState = useState([]);
-		const [searchedSoundsList, setSearchedSoundsList] = searchedSoundsListState;
+		const searchedSoundsState = useState([]);
+		const [searchedSounds, setSearchedSounds] = searchedSoundsState;
 
 		/** @type [{name: string}[], Dispatch<SetStateAction<{name: string}[]>>]*/
-		const effectsListState = useState(effectList.map(effect => ({ name: effect })));
-		const [effectsList,] = effectsListState;
+		const effectsState = useState(effectList.map(effect => ({ name: effect })));
+		const [effects,] = effectsState;
 		/** @type [{name: string}[], Dispatch<SetStateAction<{name: string}[]>>] */
-		const searchedEffectsListState = useState([]);
-		const [searchedEffectsList, setSearchedEffectsList] = searchedEffectsListState;
+		const searchedEffectsState = useState([]);
+		const [searchedEffects, setSearchedEffects] = searchedEffectsState;
+
 		/** @type [{name: string}[], Dispatch<SetStateAction<{name: string}[]>>] */
-		const scenesListState = useState([]);
-		const [scenesList, setScenesList] = scenesListState;
+		const scenesState = useState([]);
+		const [scenes, setScenes] = scenesState;
 		/** @type [{name: string}[], Dispatch<SetStateAction<{name: string}[]>>] */
-		const searchedScenesListState = useState([]);
-		const [searchedScenesList, setSearchedScenesList] = searchedScenesListState;
+		const searchedScenesState = useState([]);
+		const [searchedScenes, setSearchedScenes] = searchedScenesState;
 
 		const [searchQuery, setSearchQuery] = useState('');
-
 
 
 		// ========================================
@@ -57,7 +56,7 @@ const SceneSidebar = (
 			soundFiles.then(resolve => {
 				if (resolve === null) return;
 
-				setSoundsList(resolve.map(soundFile => {
+				setSounds(resolve.map(soundFile => {
 					return {
 						name: soundFile.substring(0, soundFile.lastIndexOf('.')),
 						extension: soundFile.substring(soundFile.lastIndexOf('.') + 1)
@@ -72,7 +71,7 @@ const SceneSidebar = (
 			sceneFiles.then(resolve => {
 				if (resolve === null) return;
 
-				setScenesList(resolve.map(sceneFile => {
+				setScenes(resolve.map(sceneFile => {
 					return {
 						name: sceneFile.substring(0, sceneFile.lastIndexOf('.'))
 					};
@@ -85,45 +84,43 @@ const SceneSidebar = (
 			if (searchQuery)
 				switch (tab) {
 					case 'sounds': {
-						const searchedList = fuzzySearchInList(searchQuery, soundsList);
-						setSearchedSoundsList(searchedList);
+						const searchedList = fuzzySearchInList(searchQuery, sounds);
+						setSearchedSounds(searchedList);
 						break;
 					}
 					case 'effects': {
-						const searchedList = fuzzySearchInList(searchQuery, effectsList);
-						setSearchedEffectsList(searchedList);
+						const searchedList = fuzzySearchInList(searchQuery, effects);
+						setSearchedEffects(searchedList);
 						break;
 					}
 					default: {
-						const searchedList = fuzzySearchInList(searchQuery, scenesList);
-						setSearchedScenesList(searchedList);
+						const searchedList = fuzzySearchInList(searchQuery, scenes);
+						setSearchedScenes(searchedList);
 						break;
 					}
 				}
 			else
 				switch (tab) {
 					case 'sounds': {
-						setSearchedSoundsList(soundsList);
+						setSearchedSounds(sounds);
 						break;
 					}
 					case 'effects': {
-						setSearchedEffectsList(effectsList);
+						setSearchedEffects(effects);
 						break;
 					}
 					default: {
-						setSearchedScenesList(scenesList);
+						setSearchedScenes(scenes);
 						break;
 					}
 				}
 			// eslint-disable-next-line react-hooks/exhaustive-deps
-		}, [searchQuery, tab, soundsList, effectsList]);
+		}, [searchQuery, tab, sounds, effects]);
 
-		/**
-		 * Fuzzily filters list by the given query.
+		/** Fuzzily filters list by the given query.
 		 * @param {string} query Search query.
 		 * @param {Object[]} list List to filter.
-		 * @returns {Object[]}
-		 */
+		 * @returns {Object[]} */
 		function fuzzySearchInList(query, list) {
 			let results = FuzzySearch.go(query, list, { limit: 20, keys: ['name'] });
 			return results.map(result => result.obj);
@@ -141,12 +138,12 @@ const SceneSidebar = (
 					placeholder={ `Search ${ tab }...` }
 					value={ searchQuery }
 					ref={ searchRef }
-					className='sidebar__search'
+					className="sidebar__search"
 					onChange={ (value) => setSearchQuery(value) }
 				/>
 				<div className="sidebar__content scrollable-y">
 					{ tab === 'sounds' ? (
-						searchedSoundsList.map((props, i) =>
+						searchedSounds.map((props, i) =>
 							<SidebarSound
 								key={ i }
 								{ ...props }
@@ -162,15 +159,15 @@ const SceneSidebar = (
 						)
 					) : null }
 					{ tab === 'effects' ? (
-						searchedEffectsList.map((prop, i) =>
+						searchedEffects.map((prop, i) =>
 							<SidebarEffect
 								key={ i }
 								{ ...prop }
-								effect={ prop } />
+								effect={ prop }/>
 						)
 					) : null }
 					{ tab === 'templates' ? (
-						searchedScenesList.map((prop, i) =>
+						searchedScenes.map((prop, i) =>
 							<SidebarScene
 								key={ i }
 								{ ...prop } />
@@ -180,6 +177,6 @@ const SceneSidebar = (
 			</div>
 		);
 	}
-)
+);
 
 export default SceneSidebar;

@@ -22,24 +22,20 @@ function Editor({
 	// ========================================
 
 
-	/**
-	 * @typedef {Object} SoundCardParameters
+	/** @typedef {Object} SoundCardParameters
 	 * @property {number} id Sound ID. Must match the ID of the sound in {@link LoopSound}.
 	 * @property {string} name Sound display name.
 	 * @property {number} volume Sound volume (in the range from 0 to 1).
 	 * @property {number} minInterval Lower limit of interval range (in seconds).
 	 * @property {number} maxInterval Upper limit of interval range (in seconds).
 	 * @property {boolean} isPlaying Indicates that the sound is in the playback stage.
-	 * @property {CardEffectParameters[]} effects The array of {@link CardEffectParameters}.
-	 */
+	 * @property {CardEffectParameters[]} effects The array of {@link CardEffectParameters}. */
 
-	/**
-	 * @typedef {Object} CardEffectParameters
+	/** @typedef {Object} CardEffectParameters
 	 * @property {number} id Effect ID. Must match the ID of the effect in {@link EffectOfChain}.
 	 * @property {string} name The name of the effect that is used when creating and displaying it.
 	 * @property {boolean} isEnabled If the effect is enabled, then it will be included in the chain of nodes.
-	 * @property {Object} options Node settings. Unique for each node.
-	 */
+	 * @property {Object} options Node settings. Unique for each node. */
 
 
 	// ========================================
@@ -69,7 +65,7 @@ function Editor({
 		accept: [ddTypes.SIDEBAR_SOUND, ddTypes.EDITOR_SOUND, ddTypes.SIDEBAR_SCENE],
 		drop: (item, monitor) => {
 			if (monitor.getItemType() === ddTypes.SIDEBAR_SOUND) {
-				handleCreateSounds([`${ item.name }.${ item.extension }`]);
+				handleCreateSounds([`${ item.name }.${ item.extension }`], soundEvents);
 			}
 			if (monitor.getItemType() === ddTypes.SIDEBAR_SCENE) {
 				handleSceneClear();

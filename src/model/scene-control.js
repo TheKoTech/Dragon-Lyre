@@ -37,12 +37,10 @@ export class SceneControl {
 	// ========================================
 
 
-	/**
-	 * Creates a sound with all parameters and adds it to the `loopSounds`.
+	/** Creates a sound with all parameters and adds it to the `loopSounds`.
 	 * @param {string[]} fileNames The full names of the sound files without the path.
 	 * @param {{onBufferLoad: function, onSoundStartPlayback: function, onSoundStartPending: function}} events
-	 * @param {SoundCardParameters[]} parameters
-	 */
+	 * @param {SoundCardParameters[]} parameters */
 	createSounds(fileNames, events, parameters) {
 		const newSounds = fileNames.map((fileName, i) => (
 			new LoopSound(fileName, events, parameters[i])
@@ -59,10 +57,8 @@ export class SceneControl {
 		}));
 	}
 
-	/**
-	 * Calls the method `clone` on the sound and gives it a new ID.
-	 * @param {number} id Sound ID.
-	 */
+	/** Calls the method `clone` on the sound and gives it a new ID.
+	 * @param {number} id Sound ID. */
 	duplicateSound(id) {
 		const sound = this.#getSoundById(id);
 		const newId = getNewId(this.#loopSounds);
@@ -71,10 +67,8 @@ export class SceneControl {
 		this.#loopSounds.push(newSound);
 	}
 
-	/**
-	 * Completely stops the sound, then removes it from the `loopSounds`.
-	 * @param {number} id Sound ID.
-	 */
+	/** Completely stops the sound, then removes it from the `loopSounds`.
+	 * @param {number} id Sound ID. */
 	deleteSound(id) {
 		this.stopSound(id);
 		const soundIndex = this.#loopSounds.findIndex(sound => sound.id === id);
@@ -87,52 +81,40 @@ export class SceneControl {
 	// ========================================
 
 
-	/**
-	 * @param {number} id Sound ID.
-	 */
+	/** @param {number} id Sound ID. */
 	startSound(id) {
 		const sound = this.#getSoundById(id);
 		sound.start();
 	};
 
-	/**
-	 * @param {number} id Sound ID.
-	 */
+	/** @param {number} id Sound ID. */
 	pauseSound(id) {
 		const sound = this.#getSoundById(id);
 		sound.pause();
 	}
 
-	/**
-	 * @param {number} id Sound ID.
-	 */
+	/** @param {number} id Sound ID. */
 	stopSound(id) {
 		const sound = this.#getSoundById(id);
 		sound.stop();
 	};
 
-	/**
-	 * @param {number} id Sound ID.
-	 * @param {number} value New volume value (in the range from 0 to 1).
-	 */
+	/** @param {number} id Sound ID.
+	 * @param {number} value New volume value (in the range from 0 to 1). */
 	changeSoundVolume(id, value) {
 		const sound = this.#getSoundById(id);
 		sound.changeVolume(value);
 	}
 
-	/**
-	 * @param {number} id Sound ID.
+	/** @param {number} id Sound ID.
 	 * @param {number} minInterval New minimum interval value (in seconds).
-	 * @param {number} maxInterval New maximum interval value (in seconds).
-	 */
+	 * @param {number} maxInterval New maximum interval value (in seconds). */
 	changeSoundInterval(id, minInterval, maxInterval) {
 		const sound = this.#getSoundById(id);
 		sound.changeInterval(minInterval, maxInterval);
 	}
 
-	/**
-	 * @param {string} fileName The full name of the sound files without the path.
-	 */
+	/** @param {string} fileName The full name of the sound files without the path. */
 	startOnetimeSound(fileName) {
 		const onetimeSound = new OnetimeSound(fileName);
 
@@ -147,10 +129,8 @@ export class SceneControl {
 		this.#onetimeSound?.stop();
 	}
 
-	/**
-	 * @param {number} id Sound ID.
-	 * @returns {LoopSound}
-	 */
+	/** @param {number} id Sound ID.
+	 * @returns {LoopSound} */
 	#getSoundById(id) {
 		return this.#loopSounds.find(sound => sound.id === id);
 	}
@@ -160,38 +140,30 @@ export class SceneControl {
 	// Effects
 	// ========================================
 
-	/**
-	 * @param {number} id Sound ID.
-	 * @param {string} effectName The name of the effect that is used when creating and displaying it.
-	 */
+	/** @param {number} id Sound ID.
+	 * @param {string} effectName The name of the effect that is used when creating and displaying it. */
 	createEffectInSound(id, effectName) {
 		const sound = this.#getSoundById(id);
 		sound.addEffect(effectName);
 	}
 
-	/**
-	 * @param {number} id Sound ID.
-	 * @param {number} effectId Effect ID.
-	 */
+	/** @param {number} id Sound ID.
+	 * @param {number} effectId Effect ID. */
 	deleteEffectInSound(id, effectId) {
 		const sound = this.#getSoundById(id);
 		sound.deleteEffect(effectId);
 	}
 
-	/**
-	 * @param {number} id Sound ID.
-	 * @param {number} effectId Effect ID.
-	 */
+	/** @param {number} id Sound ID.
+	 * @param {number} effectId Effect ID. */
 	toggleEffectInSound(id, effectId) {
 		const sound = this.#getSoundById(id);
 		sound.toggleEffect(effectId);
 	}
 
-	/**
-	 * @param {number} id Sound ID.
+	/** @param {number} id Sound ID.
 	 * @param {number} effectIndex Moving effect index.
-	 * @param {number} destinationIndex Index where the effect will be inserted.
-	 */
+	 * @param {number} destinationIndex Index where the effect will be inserted. */
 	moveEffectInSound(id, effectIndex, destinationIndex) {
 		const sound = this.#getSoundById(id);
 		sound.moveEffect(effectIndex, destinationIndex);
@@ -203,11 +175,9 @@ export class SceneControl {
 	// ========================================
 
 
-	/**
-	 * Converts scene data to json string.
+	/** Converts scene data to json string.
 	 * @param {string} sceneName
-	 * @returns {string}
-	 */
+	 * @returns {string} */
 	#getJsonFromSounds(sceneName) {
 		return JSON.stringify({
 			sceneName: sceneName,

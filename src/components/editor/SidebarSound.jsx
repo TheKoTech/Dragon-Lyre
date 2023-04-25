@@ -12,9 +12,7 @@ function Tag({ label, color }) {
 	);
 }
 
-/**
- * This is the SceneSidebar's list item the user can drag onto the scene.
- */
+/** This is the SceneSidebar's list item the user can drag onto the scene. */
 function SidebarSound({
 	name,
 	extension,
