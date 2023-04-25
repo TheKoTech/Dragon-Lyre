@@ -1,10 +1,12 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import PaddedButton from '../../common/PaddedButton'
 // @ts-ignore
 import { CompactTitlebar } from '../CompactTitlebar.tsx'
 import './ScenesModal.css'
 // @ts-ignore
 import { SearchBar } from '../../common/SearchBar.tsx'
+// @ts-ignore
+import { useHotkey } from '../../../hooks/useHotkey.tsx'
 
 enum Tab {
 	All,
@@ -16,6 +18,12 @@ export const ScenesModal = () => {
 
 	const [tab, setTab] = useState<Tab>(Tab.All);
 	const [searchQuery, setSearchQuery] = useState(``);
+	const searchRef = useRef<HTMLInputElement>(null);
+
+	useHotkey(
+		{ key: 'KeyF', ctrlKey: true},
+		() => searchRef?.current && searchRef.current.focus()
+	);
 
 	return (
 		<div className='scenes-modal'>
@@ -43,6 +51,7 @@ export const ScenesModal = () => {
 				className='scenes-modal__searchbar'
 				value={searchQuery}
 				onChange={val => setSearchQuery(val)}
+				ref={searchRef}
 			/>
 		</div>
 	)

@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import * as Icons from '../../assets/icons';
 import './PaddedButton.css';
 import { Tooltip } from './Tooltip';
+import { useHotkey } from '../../hooks/useHotkey.tsx'
 
 /**
  * @param {object} IconButton
@@ -15,6 +16,13 @@ import { Tooltip } from './Tooltip';
  * @returns  */
 function PaddedButton({ iconName, label, active, tooltip, tooltipDirection, onClick, className }) {
 	const Icon = Icons[iconName] || undefined;
+
+	const ref = useRef(null);
+	useHotkey(
+		[{ key: `Space` }, { key: `Enter` }],
+		() => document.activeElement === ref?.current && onClick()
+	)
+
 	return (
 		<Tooltip
 			tooltip={ tooltip }
@@ -22,8 +30,12 @@ function PaddedButton({ iconName, label, active, tooltip, tooltipDirection, onCl
 			onClick={ onClick }
 			className={ `padded-button ${ className ?? `` }${ active ? ` active` : `` }` }
 		>
-			<div className="padded-button__content">
-				{ Icon ? <Icon/> : null }
+			<div
+				ref={ ref }
+				className="padded-button__content"
+				tabIndex={ 0 }
+			>
+				{ Icon ? <Icon /> : null }
 				{ label ? <label>{ label }</label> : '' }
 			</div>
 		</Tooltip>

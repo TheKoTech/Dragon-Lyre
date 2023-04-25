@@ -8,6 +8,7 @@ import ModalWindow from './components/common/ModalWindow';
 import SettingsWindow from './components/common/SettingsWindow';
 
 import { SceneControl } from './model/scene-control';
+import { useHotkey } from './hooks/useHotkey.tsx';
 
 function App() {
 
@@ -44,6 +45,16 @@ function App() {
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
+	useHotkey(
+		{ key: 'Comma', ctrlKey: true },
+		() => setSettingsShown(true)
+	);
+
+	useHotkey(
+		{ key: `KeyS`, ctrlKey: true },
+		() => handleSceneSave()
+	);
 
 
 	// ========================================

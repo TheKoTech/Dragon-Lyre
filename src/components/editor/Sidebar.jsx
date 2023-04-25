@@ -9,15 +9,18 @@ import SidebarEffect from './SidebarEffect';
 import FuzzySearch from '../../model/fuzzy-search';
 import { effectList } from './constants';
 
-function SceneSidebar({
-	width,
-	tab,
-	sidebarSoundHandlers
-}) {
+function SceneSidebar(
+	{
+		width,
+		tab,
+		sidebarSoundHandlers,
+		searchRef
+	}
+) {
 
-		// ========================================
-		// State
-		// ========================================
+	// ========================================
+	// State
+	// ========================================
 
 
 	/** @type [{name: string, extension: string}[], Dispatch<SetStateAction<{name: string, extension: string}[]>>]*/
@@ -40,19 +43,19 @@ function SceneSidebar({
 	const searchedScenesListState = useState([]);
 	const [searchedScenesList, setSearchedScenesList] = searchedScenesListState;
 
-		const [searchQuery, setSearchQuery] = useState('');
+	const [searchQuery, setSearchQuery] = useState('');
 
 
 
-		// ========================================
-		// Hooks
-		// ========================================
+	// ========================================
+	// Hooks
+	// ========================================
 
 
-		useEffect(() => {
-			const soundFiles = window['fileAPI'].getFileNames('sounds');
-			soundFiles.then(resolve => {
-				if (resolve === null) return;
+	useEffect(() => {
+		const soundFiles = window['fileAPI'].getFileNames('sounds');
+		soundFiles.then(resolve => {
+			if (resolve === null) return;
 
 			setSoundsList(resolve.map(soundFile => {
 				return {
@@ -64,10 +67,10 @@ function SceneSidebar({
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
-		useEffect(() => {
-			const sceneFiles = window['fileAPI'].getFileNames('scenes');
-			sceneFiles.then(resolve => {
-				if (resolve === null) return;
+	useEffect(() => {
+		const sceneFiles = window['fileAPI'].getFileNames('scenes');
+		sceneFiles.then(resolve => {
+			if (resolve === null) return;
 
 			setScenesList(resolve.map(sceneFile => {
 				return {
@@ -127,9 +130,9 @@ function SceneSidebar({
 	}
 
 
-		// ========================================
-		// Render
-		// ========================================
+	// ========================================
+	// Render
+	// ========================================
 
 
 	return (
