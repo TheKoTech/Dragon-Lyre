@@ -9,6 +9,7 @@ import EditorTitlebar from './EditorTitlebar';
 import { ArrowDrag, SoundLarge } from '../../assets/icons';
 
 import { ddTypes, getNewId, getSetting, soundDefaults } from './constants';
+import { useHotkey } from '../../hooks/useHotkey.tsx';
 
 
 function Editor({
@@ -88,14 +89,13 @@ function Editor({
 		return () => clearTimeout(saveTimeoutId.current);
 	}, [sceneName, sounds, titlebarHandlers]);
 
-	useEffect(() => {
-		window.addEventListener('keydown', handleHotkey);
-		return () => window.removeEventListener('keydown', handleHotkey)
-	}, []);
-
 	/** @type React.MutableRefObject<HTMLInputElement> | null */
 	const searchRef = useRef(null);
 
+	useHotkey({
+		code: `KeyF`, ctrlKey: true
+	}, () => searchRef?.current && searchRef.current.focus());
+	
 
 	// ========================================
 	// Handlers
@@ -314,29 +314,6 @@ function Editor({
 		);
 	}
 
-	/** @param {KeyboardEvent} e */
-	function handleHotkey(e) {
-		if (e.code === 'KeyF' && e.ctrlKey && !e.altKey && !e.shiftKey && !e.metaKey) {
-			if (searchRef && searchRef.current) {
-				searchRef.current.focus();
-			}
-		}
-		if (e.code === 'Comma' && e.ctrlKey && !e.altKey && !e.shiftKey && !e.metaKey) {
-			titlebarHandlers.onSettingsShow();
-		}
-		if (e.code === 'KeyB' && e.ctrlKey && !e.altKey && !e.shiftKey && !e.metaKey) {
-			setSidebarShown(shown => !shown)
-		}
-		if (e.code === 'Digit1' && !e.ctrlKey && e.altKey && !e.shiftKey && !e.metaKey) {
-			titlebarHandlers.onTabChoose(`sounds`)
-		}
-		if (e.code === 'Digit2' && !e.ctrlKey && e.altKey && !e.shiftKey && !e.metaKey) {
-			titlebarHandlers.onTabChoose(`effects`)
-		}
-		if (e.code === 'Digit3' && !e.ctrlKey && e.altKey && !e.shiftKey && !e.metaKey) {
-			titlebarHandlers.onTabChoose(`templates`)
-		}
-	}
 
 	titlebarHandlers.onSceneClear = handleSceneClear;
 	titlebarHandlers.onTabChoose = (tab) => {
