@@ -1,14 +1,21 @@
-import React, { useState } from 'react'
-import './Slider.css'
-import { Tooltip } from './Tooltip'
+import React, { useState } from 'react';
+import './Slider.css';
+import { Tooltip } from './Tooltip';
 
-/**
- * A slider control
+/** A slider control
  * @param {Object} Slider
  * @param {number} Slider.value
- * @param {function(number)} Slider.onInput
- */
-export default function Slider({ value, onInput, min = 0, max = 100, disabled = false, tooltip, tooltipDirection, ...props }) {
+ * @param {function(number)} Slider.onInput */
+export default function Slider({
+	value,
+	onInput,
+	min = 0,
+	max = 100,
+	disabled = false,
+	tooltip,
+	tooltipDirection,
+	...props
+}) {
 
 	const [mouseOver, setMouseOver] = useState(false);
 
@@ -18,11 +25,12 @@ export default function Slider({ value, onInput, min = 0, max = 100, disabled = 
 			onMouseEnter={ () => setMouseOver(true) }
 			onMouseLeave={ () => setMouseOver(false) }
 		>
-			<span className='slider-track'>
-				<span className='slider-track-fill' style={ { right: `${ ((max - value) - min) / max * 100 }%` } }></span>
+			<span className="slider-track">
+				<span className="slider-track-fill"
+				      style={ { right: `${ ((max - value) - min) / max * 100 }%` } }></span>
 			</span>
 			<input
-				type='range'
+				type="range"
 				min={ min }
 				max={ max }
 				value={ value }
@@ -31,12 +39,12 @@ export default function Slider({ value, onInput, min = 0, max = 100, disabled = 
 				disabled={ disabled }
 				{ ...props }
 			/>
-			<div className='slider-handle-container'>
+			<div className="slider-handle-container">
 				<Tooltip
 					tooltip={ `${ tooltip ?? value }` }
 					tooltipDirection={ tooltipDirection }
 					show={ mouseOver }
-					className='slider-handle'
+					className="slider-handle"
 					style={ { left: `${ (value - min) / max * 100 }%` } }
 				/>
 			</div>

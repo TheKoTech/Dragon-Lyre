@@ -3,11 +3,9 @@ import TimeoutTimer from './timeout-timer';
 
 import { base64DecToArr, soundDefaults } from '../components/editor/constants';
 
-/**
- * @class
+/** @class
  * @public
- * @constructor
- */
+ * @constructor */
 export default class LoopSound {
 
 	/** Sound ID. Must match the ID of the sound in {@link SoundCardParameters}.
@@ -79,13 +77,11 @@ export default class LoopSound {
 	 * @type {function(number, number)} */
 	#onSoundStartPending;
 
-	/**
-	 * @param {string} fileName The full name of the sound file without the path.
+	/** @param {string} fileName The full name of the sound file without the path.
 	 * @param {{onSoundStartPlayback: function, onSoundStartPending: function}} events Events that are raised when
 	 *     certain asynchronous functions complete.
 	 * @param {{id: number, volume: number, minInterval: number, maxInterval: number,
-	 *     effects: EffectOfChain[]}} parameters Parameters used when initializing the sound.
-	 */
+	 *     effects: EffectOfChain[]}} parameters Parameters used when initializing the sound. */
 	constructor(fileName, events, parameters) {
 		Object.defineProperty(this, 'id', { value: parameters.id });
 		Object.defineProperty(this, 'fileName', { value: fileName });
@@ -99,11 +95,9 @@ export default class LoopSound {
 		this.#onSoundStartPending = events.onSoundStartPending;
 	}
 
-	/**
-	 * Creates a new object with a new ID, transfers parameters not related to playback state.
+	/** Creates a new object with a new ID, transfers parameters not related to playback state.
 	 * @param {number} id New sound ID.
-	 * @return {LoopSound}
-	 */
+	 * @return {LoopSound} */
 	clone(id) {
 		const events = {
 			onSoundStartPlayback: this.#onSoundStartPlayback,
@@ -119,10 +113,8 @@ export default class LoopSound {
 		return new LoopSound(this.fileName, events, parameters);
 	}
 
-	/**
-	 * Asynchronously decode audio data contained in the sound file.
-	 * @return {Promise<number>}
-	 */
+	/** Asynchronously decode audio data contained in the sound file.
+	 * @return {Promise<number>} */
 	async loadBuffer() {
 		const bufferFile = await window['fileAPI'].readFile('sounds', this.fileName);
 
@@ -138,15 +130,13 @@ export default class LoopSound {
 	// ========================================
 
 
-	/**
-	 * Starts playback from the beginning if played for the first time.
+	/** Starts playback from the beginning if played for the first time.
 	 *
 	 * Continues playback if paused while playing.
 	 *
 	 * Starts playback from the beginning if finished playback pending.
 	 *
-	 * Continues pending playback if paused while pending playback.
-	 */
+	 * Continues pending playback if paused while pending playback. */
 	start() {
 		if (this.#isPending && this.#isPaused) {
 			this.#timeout.continue();
@@ -164,9 +154,7 @@ export default class LoopSound {
 		this.#onSoundStartPlayback(this.id, this.#buffer.duration);
 	};
 
-	/**
-	 * Pause playback or pending playback.
-	 */
+	/** Pause playback or pending playback. */
 	pause() {
 		if (this.#isPlaying) {
 			this.#source.onended = null;
@@ -183,9 +171,7 @@ export default class LoopSound {
 		this.#isPaused = true;
 	}
 
-	/**
-	 * Completely stops the sound. Removes all nodes and clears all parameters.
-	 */
+	/** Completely stops the sound. Removes all nodes and clears all parameters. */
 	stop() {
 		if (this.#isPlaying && !this.#isPaused) {
 			this.#source.onended = null;
@@ -209,10 +195,8 @@ export default class LoopSound {
 		this.#pauseTime = 0;
 	};
 
-	/**
-	 * Changes volume parameter of the {@link GainNode}.
-	 * @param {number} value New volume value (in the range from 0 to 1).
-	 */
+	/** Changes volume parameter of the {@link GainNode}.
+	 * @param {number} value New volume value (in the range from 0 to 1). */
 	changeVolume(value) {
 		if (0 <= value <= 1) {
 			this.#volume = value;
@@ -222,21 +206,17 @@ export default class LoopSound {
 		}
 	}
 
-	/**
-	 * Changes the minimum and maximum interval parameters of the sound.
+	/** Changes the minimum and maximum interval parameters of the sound.
 	 * @param {number} minInterval New minimum interval value (in seconds).
-	 * @param {number} maxInterval New maximum interval value (in seconds).
-	 */
+	 * @param {number} maxInterval New maximum interval value (in seconds). */
 	changeInterval(minInterval, maxInterval) {
 		this.#minInterval = minInterval;
 		this.#maxInterval = maxInterval;
 	}
 
-	/**
-	 * Creates `source`, `gain` and nodes of `effects`.
+	/** Creates `source`, `gain` and nodes of `effects`.
 	 * Connects them to each other in this order: source -> effects -> gain -> destination.
-	 * Assigns them to the sound parameters.
-	 */
+	 * Assigns them to the sound parameters. */
 	#createNewNodesAndConnectThem() {
 		if (!this.#gain) {
 			this.#gain = window.audioContext.createGain();
@@ -256,10 +236,8 @@ export default class LoopSound {
 		this.#source.connect(this.#effectChain.getFirstEnabledNodeOrGain());
 	};
 
-	/**
-	 * Generates a random number in the given interval.
-	 * Starts a timer with this number, when the time expires, starts a sound.
-	 */
+	/** Generates a random number in the given interval.
+	 * Starts a timer with this number, when the time expires, starts a sound. */
 	#handleSoundEnd() {
 		this.#isPlaying = false;
 		this.#isPending = true;
@@ -304,10 +282,8 @@ export default class LoopSound {
 	// ========================================
 
 
-	/**
-	 * Returns all sound parameters, effects and effect parameters.
-	 * @return {Object} File name, volume, interval, effects (id, name, state, options).
-	 */
+	/** Returns all sound parameters, effects and effect parameters.
+	 * @return {Object} File name, volume, interval, effects (id, name, state, options). */
 	getData() {
 		return {
 			fileName: this.fileName,

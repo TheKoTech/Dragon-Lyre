@@ -51,9 +51,7 @@ function App() {
 	// ========================================
 
 
-	/**
-	 * @param {Object[]} newSettings New settings to save.
-	 */
+	/** @param {Object[]} newSettings New settings to save. */
 	function handleSettingsSave(newSettings) {
 		const newConfig = Object.fromEntries(newSettings.map(setting => [setting.name, setting.value]));
 		window.settings = newConfig;
@@ -81,11 +79,9 @@ function App() {
 		scene.saveScene();
 	}
 
-	/**
-	 * @param {string[]} fileNames The array of full names of the sound files without the path.
+	/** @param {string[]} fileNames The array of sound files full names without the path.
 	 * @param {{onBufferLoad: function, onSoundStartPlayback: function, onSoundStartPending: function}} events
-	 * @param {SoundCardParameters[]} parameters
-	 */
+	 * @param {SoundCardParameters[]} parameters */
 	function handleSoundsCreate(fileNames, events, parameters) {
 		scene.createSounds(fileNames, events, parameters);
 	}
@@ -146,7 +142,7 @@ function App() {
 		onSceneSave: handleSceneSave,
 		onSettingsShow: handleSettingsShow,
 		handleCreateCompactWindow: () => {
-			window['electronAPI'].createCompactWindow();
+			window['electronAPI'].createCompactWindow().then();
 		}
 	};
 

@@ -1,11 +1,9 @@
 import { EchoNode } from './effects/echo-node';
 import { DistortionNode } from './effects/distortion-node';
 
-/**
- * @class
+/** @class
  * @public
- * @constructor
- */
+ * @constructor */
 export default class EffectOfChain {
 
 	/** Effect ID. Must match the ID of the effect in {@link CardEffectParameters}.
@@ -28,12 +26,11 @@ export default class EffectOfChain {
 	 * @type {AudioNode|undefined} */
 	node;
 
-	/**
-	 * @param {number} id Effect ID. Must match the ID of the effect in {@link CardEffectParameters}.
+	/** @param {number} id Effect ID.
+	 * Must match the ID of the effect in {@link CardEffectParameters}.
 	 * @param {string} name The name of the effect that is used when creating and displaying it.
 	 * @param {boolean} [isEnabled] If the effect is enabled, then it will be included in the chain of nodes.
-	 * @param {Object} [options] Effect parameters that the user can change.
-	 */
+	 * @param {Object} [options] Effect parameters that the user can change. */
 	constructor(id, name, isEnabled, options) {
 		Object.defineProperty(this, 'id', { value: id });
 		Object.defineProperty(this, 'name', { value: name });
@@ -41,27 +38,21 @@ export default class EffectOfChain {
 		this.options = options ?? {};
 	}
 
-	/**
-	 * Creates a new object with a new ID, transfers all parameters except the `node`.
+	/** Creates a new object with a new ID, transfers all parameters except the `node`.
 	 * @param {number} id New effect ID.
-	 * @return {EffectOfChain}
-	 */
+	 * @return {EffectOfChain} */
 	clone(id) {
 		return new EffectOfChain(id, this.name, this.isEnabled, this.options);
 	}
 
-	/**
-	 * Creates an effect {@link AudioNode} with the given name.
-	 * @returns {AudioNode}
-	 */
+	/** Creates an effect {@link AudioNode} with the given name.
+	 * @returns {AudioNode} */
 	createNode() {
 		const node = window.audioContext[`create${ this.name }`](this.options);
 		Object.defineProperty(this, 'node', { value: node });
 	};
 
-	/**
-	 * Delete the effect {@link AudioNode}.
-	 */
+	/** Delete the effect {@link AudioNode}. */
 	deleteNode() {
 		if (this.node) {
 			this.node.disconnect();
@@ -69,17 +60,15 @@ export default class EffectOfChain {
 		}
 	}
 
-	/**
-	 * Returns all effect parameters.
-	 * @return {Object} ID, name, state, options.
-	 */
+	/** Returns all effect parameters.
+	 * @return {Object} ID, name, state, options. */
 	getData() {
 		return {
 			id: this.id,
 			name: this.name,
 			isEnabled: this.isEnabled,
 			options: this.options
-		}
+		};
 	}
 }
 

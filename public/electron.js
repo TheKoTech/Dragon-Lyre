@@ -1,4 +1,11 @@
-const { COMPACT_WINDOW_PARAMS, MAIN_COMPACT_DIMENSIONS, SECONDARY_COMPACT_DIMENSIONS, DEV_URL, PROD_URL, ROUTES } = require('./constants.js')
+const {
+	COMPACT_WINDOW_PARAMS,
+	MAIN_COMPACT_DIMENSIONS,
+	SECONDARY_COMPACT_DIMENSIONS,
+	DEV_URL,
+	PROD_URL,
+	ROUTES
+} = require('./constants.js');
 
 const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
@@ -16,10 +23,11 @@ const windowConfig = {
 	isMaximized: false
 };
 
-/** @type BrowserWindow | undefined */
+/** @type Electron.CrossProcessExports.BrowserWindow | undefined */
 let compactWindow;
-/** @type BrowserWindow | undefined */
+/** @type Electron.CrossProcessExports.BrowserWindow | undefined */
 let scenesSelectWindow;
+
 /** @type BrowserWindow | undefined */
 // let playlistsWindow;
 
@@ -70,27 +78,27 @@ function createMainWindow() {
 		browserWindow.loadFile(path.resolve(__dirname, PROD_URL), { hash: ROUTES.APP }).then();
 		projectFolder = path.join(projectFolder, '..', '..', '\\');
 	} else {
-		browserWindow.loadURL(`${DEV_URL}${ROUTES.APP}`).then();
+		browserWindow.loadURL(`${ DEV_URL }${ ROUTES.APP }`).then();
 		browserWindow.webContents.openDevTools();
 	}
 	return browserWindow;
 }
 
 function createCompactWindow() {
-	const win = new BrowserWindow({
+	const browserWindow = new BrowserWindow({
 		...MAIN_COMPACT_DIMENSIONS,
 		...COMPACT_WINDOW_PARAMS
 	});
 
 	if (app.isPackaged) {
-		win.loadFile(path.resolve(__dirname, PROD_URL), { hash: ROUTES.COMPACT }).then();
+		browserWindow.loadFile(path.resolve(__dirname, PROD_URL), { hash: ROUTES.COMPACT }).then();
 	} else {
-		win.loadURL(`${DEV_URL}${ROUTES.COMPACT}`).then();
+		browserWindow.loadURL(`${ DEV_URL }${ ROUTES.COMPACT }`).then();
 	}
 
-	win.on(`closed`, () => compactWindow = undefined);
+	browserWindow.on(`closed`, () => compactWindow = undefined);
 
-	return win;
+	return browserWindow;
 }
 
 function createSceneSelectWindow() {
@@ -228,20 +236,20 @@ ipcMain.handle('file:read-file', (event, folderName, fileName) => {
 	const filePath = `${ folderName === 'sounds' ? projectFolder : appDataFolder }${ folderName }\\${ fileName }`;
 
 	return readFile(filePath, { encoding: encoding })
-		.catch(error => {
-			if (error.code === 'ENOENT') {
-				return null;
-			}
-			console.error(error);
-		});
+	.catch(error => {
+		if (error.code === 'ENOENT') {
+			return null;
+		}
+		console.error(error);
+	});
 });
 
 ipcMain.handle('file:write-file', (event, folderName, fileName, data) => {
 	const filePath = `${ appDataFolder }${ folderName }\\${ fileName }`;
 	return writeFile(filePath, data, { encoding: 'utf-8' })
-		.catch(error => {
-			console.error(error);
-		});
+	.catch(error => {
+		console.error(error);
+	});
 });
 
 ipcMain.handle('file:rename-file', (event, oldName, newName) => {
@@ -255,7 +263,7 @@ ipcMain.handle('file:rename-file', (event, oldName, newName) => {
 
 
 // ========================================
-// Handlers: compactMode
+// Handlers: Compact Mode
 // ========================================
 
 
@@ -265,7 +273,7 @@ ipcMain.handle(`compact:create-window`, () => {
 	} else {
 		compactWindow.focus();
 	}
-})
+});
 
 ipcMain.handle(`compact:create-scenes-select-window`, () => {
 	if (!scenesSelectWindow) {
@@ -273,4 +281,4 @@ ipcMain.handle(`compact:create-scenes-select-window`, () => {
 	} else {
 		scenesSelectWindow.focus();
 	}
-})
+});

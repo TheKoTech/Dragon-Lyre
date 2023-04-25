@@ -5,25 +5,23 @@ import 'react-range-slider-input/dist/style.css';
 import Slider from '../common/Slider';
 import PopupMenu from '../common/PopupMenu';
 import PaddedButton from '../common/PaddedButton';
-import EffectsList from './EffectsList';
+import EffectList from './EffectList';
 import DoubleSlider from '../common/DoubleSlider';
 import PopupMenuItem from '../common/PopupMenuItem';
 
-import { useDrop, useDrag } from 'react-dnd';
+import { useDrag, useDrop } from 'react-dnd';
 import { ddTypes } from './constants.js';
 import { Pause, Play } from '../../assets/icons';
 
 
-/**
- * @param {Object} Sound
+/** @param {Object} Sound
  * @param {number} Sound.id
  * @param {string} Sound.name
  * @param {number} Sound.volume
  * @param {number} Sound.minInterval
  * @param {number} Sound.maxInterval
  * @param {boolean} Sound.isPlaying
- * @param {CardEffectParameters[]} Sound.effects
- */
+ * @param {CardEffectParameters[]} Sound.effects */
 function Sound({
 	id,
 	name,
@@ -145,21 +143,21 @@ function Sound({
 
 	return (
 		<div className="sound"
-			ref={ (el) => {
-				dropSidebarRef(el);
-				dropEditorRef(el);
-			} }
-			style={ { opacity: isDragging ? 0 : null } }
+		     ref={ (el) => {
+			     dropSidebarRef(el);
+			     dropEditorRef(el);
+		     } }
+		     style={ { opacity: isDragging ? 0 : null } }
 		>
-			<div className="sound__drag-area" ref={ dragRef } />
+			<div className="sound__drag-area" ref={ dragRef }/>
 			<div className="sound__title">
 				<input
 					type="text"
 					value={ name }
 					onChange={ (e) => soundHandlers.onSoundNameChange(id, e.target.value) }
 				/>
-				<PaddedButton iconName={ 'Effects' } onClick={ () => setEffectsShown(true) } />
-				<PaddedButton iconName={ 'Options' } onClick={ () => setPopupShown(true) } />
+				<PaddedButton iconName={ 'Effects' } onClick={ () => setEffectsShown(true) }/>
+				<PaddedButton iconName={ 'Options' } onClick={ () => setPopupShown(true) }/>
 			</div>
 			<PopupMenu
 				show={ popupShown }
@@ -176,7 +174,7 @@ function Sound({
 					text={ `Delete` }
 					onClick={ () => {
 						setPopupShown(false);
-						soundHandlers.onSoundDelete(id)
+						soundHandlers.onSoundDelete(id);
 					} }
 				/>
 			</PopupMenu>
@@ -225,7 +223,7 @@ function Sound({
 					onClick={ handleIntervalType }
 				/>
 			</div>
-			<EffectsList
+			<EffectList
 				show={ effectsShown }
 				effects={ effects }
 				onClose={ () => setEffectsShown(false) }
@@ -244,12 +242,12 @@ function PlayButton({ isPlaying, onClick }) {
 			onClick={ onClick }
 		>
 			{ isPlaying
-				? <Pause />
-				: <Play />
+				? <Pause/>
+				: <Play/>
 			}
 			<svg className="play-button__progress-bar" viewBox="0 0 100 100">
-				<circle r="55" cx="50" cy="50" fill="transparent" strokeDasharray="345.575" strokeDashoffset="0" />
-				<circle r="55" cx="50" cy="50" fill="transparent" strokeDasharray="345.575" strokeDashoffset="0" />
+				<circle r="55" cx="50" cy="50" fill="transparent" strokeDasharray="345.575" strokeDashoffset="0"/>
+				<circle r="55" cx="50" cy="50" fill="transparent" strokeDasharray="345.575" strokeDashoffset="0"/>
 			</svg>
 		</button>
 	);

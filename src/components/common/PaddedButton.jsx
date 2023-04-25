@@ -4,7 +4,6 @@ import './PaddedButton.css';
 import { Tooltip } from './Tooltip';
 
 /**
- * 
  * @param {object} IconButton
  * @param {string} [IconButton.iconName] - name of the icon from the icons.js file
  * @param {string} [IconButton.label] - visible label for the icon
@@ -13,8 +12,7 @@ import { Tooltip } from './Tooltip';
  * @param {boolean} [IconButton.active]
  * @param {React.MouseEventHandler} [IconButton.onClick]
  * @param {string} [IconButton.className]
- * @returns 
- */
+ * @returns  */
 function PaddedButton({ iconName, label, active, tooltip, tooltipDirection, onClick, className }) {
 	const Icon = Icons[iconName] || undefined;
 	return (
@@ -25,7 +23,7 @@ function PaddedButton({ iconName, label, active, tooltip, tooltipDirection, onCl
 			className={ `padded-button ${ className ?? `` }${ active ? ` active` : `` }` }
 		>
 			<div className="padded-button__content">
-				{ Icon ? <Icon /> : null }
+				{ Icon ? <Icon/> : null }
 				{ label ? <label>{ label }</label> : '' }
 			</div>
 		</Tooltip>

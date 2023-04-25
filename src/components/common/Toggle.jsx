@@ -1,12 +1,10 @@
-import React from 'react'
-import './Toggle.css'
+import React from 'react';
+import './Toggle.css';
 
-/**
- * A toggle control
+/** A toggle control
  * @param {Object} Toggle
  * @param {boolean} Toggle.value
- * @param {function(boolean)} Toggle.onInput
- */
+ * @param {function(boolean)} Toggle.onInput */
 export default function Toggle({ value, onInput, ...props }) {
 	return (
 		<div className='toggle'>

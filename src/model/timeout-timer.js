@@ -7,11 +7,9 @@ export default class TimeoutTimer {
 	remainingTime = undefined;
 	isRunning = false;
 
-	/**
-	 * @param {TimerHandler} handler A function to be executed after the timer expires.
+	/** @param {TimerHandler} handler A function to be executed after the timer expires.
 	 * @param {number} timeout The time, in milliseconds that the timer should wait before the specified function is
-	 *     executed.
-	 */
+	 *     executed. */
 	constructor(handler, timeout) {
 		this.handler = handler;
 		this.timeout = timeout;
