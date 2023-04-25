@@ -92,10 +92,40 @@ function Editor({
 	/** @type React.MutableRefObject<HTMLInputElement> | null */
 	const searchRef = useRef(null);
 
-	useHotkey({
-		code: `KeyF`, ctrlKey: true
-	}, () => searchRef?.current && searchRef.current.focus());
-	
+	useHotkey(
+		{ code: `KeyF`, ctrlKey: true },
+		() => searchRef?.current && searchRef.current.focus()
+	);
+
+	useHotkey(
+		{ code: `KeyB`, ctrlKey: true },
+		() => setSidebarShown(val => !val)
+	);
+
+	useHotkey(
+		{ code: `Digit1`, altKey: true },
+		() => {
+			setSidebarTab(`sounds`);
+			setSidebarShown(true);
+		}
+	);
+
+	useHotkey(
+		{ code: `Digit2`, altKey: true },
+		() => {
+			setSidebarTab(`effects`);
+			setSidebarShown(true);
+		}
+	);
+
+	useHotkey(
+		{ code: `Digit3`, altKey: true },
+		() => {
+			setSidebarTab(`templates`);
+			setSidebarShown(true);
+		}
+	);
+
 
 	// ========================================
 	// Handlers

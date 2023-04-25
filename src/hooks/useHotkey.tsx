@@ -1,14 +1,15 @@
 import { useEffect } from "react"
 
 type Hotkey = {
-	key?: string
-	code?: string
-	ctrlKey?: boolean
-	altKey?: boolean
-	shiftKey?: boolean
+	key?: string,
+	code?: string,
+	ctrlKey?: boolean,
+	altKey?: boolean,
+	shiftKey?: boolean,
 	metaKey?: boolean
 }
 
+/** Creates a global event listener for the keys provided. */
 export function useHotkey(
 	{
 		key,
@@ -16,7 +17,7 @@ export function useHotkey(
 		ctrlKey = false,
 		altKey = false,
 		shiftKey = false,
-		metaKey = false,
+		metaKey = false
 	}: Hotkey,
 	handler: (e: KeyboardEvent) => void
 ) {
@@ -24,7 +25,7 @@ export function useHotkey(
 	useEffect(() => {
 
 		function handleHotkey(e: KeyboardEvent) {
-			
+
 			if (
 				(code
 					? e.code === code
@@ -35,7 +36,6 @@ export function useHotkey(
 				&& e.shiftKey === shiftKey
 				&& e.metaKey === metaKey
 			) {
-				console.log(`handle`)
 				handler(e)
 			}
 		}

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import PaddedButton from './PaddedButton';
 import './ModalWindow.css';
+import { useHotkey } from '../../hooks/useHotkey.tsx';
 
 export default function ModalWindow({ onClose, width, title, children }) {
 
@@ -20,23 +21,11 @@ export default function ModalWindow({ onClose, width, title, children }) {
 		};
 	}, [onClose]);
 
-	const handleKeyDown = (e) => {
-		if (e.altKey) return;
-		if (e.ctrlKey) return;
-		if (e.shiftKey) return;
-
-		if (e.code === 'Escape') {
-			onClose(e);
-		}
-	};
-
 	useEffect(() => {
-		document.addEventListener('keydown', handleKeyDown);
-		return () => {
-			document.removeEventListener('keydown', handleKeyDown);
-		};
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [onClose]);
+		wrapperRef.current && wrapperRef.current.focus();
+	}, []);
+
+	useHotkey({ code: `Escape` }, onClose);
 
 	return (
 		<div className="modal">
@@ -45,6 +34,7 @@ export default function ModalWindow({ onClose, width, title, children }) {
 				className="modal__content"
 				ref={ wrapperRef }
 				style={ { width: width ? width : 1400 } }
+				tabIndex={ 0 }
 			>
 				<PaddedButton onClick={ onClose } iconName="Cross" />
 				<h1>{ title }</h1>
