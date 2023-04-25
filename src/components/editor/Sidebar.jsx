@@ -9,7 +9,6 @@ import SidebarEffect from './SidebarEffect';
 import FuzzySearch from '../../model/fuzzy-search';
 import { effectList } from './constants';
 
-// const SceneSidebar = forwardRef(
 const SceneSidebar = (
 	function ({
 		width,

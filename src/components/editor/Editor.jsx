@@ -93,17 +93,17 @@ function Editor({
 	const searchRef = useRef(null);
 
 	useHotkey(
-		{ code: `KeyF`, ctrlKey: true },
+		{ key: `KeyF`, ctrlKey: true },
 		() => searchRef?.current && searchRef.current.focus()
 	);
 
 	useHotkey(
-		{ code: `KeyB`, ctrlKey: true },
+		{ key: `KeyB`, ctrlKey: true },
 		() => setSidebarShown(val => !val)
 	);
 
 	useHotkey(
-		{ code: `Digit1`, altKey: true },
+		{ key: `Digit1`, altKey: true },
 		() => {
 			setSidebarTab(`sounds`);
 			setSidebarShown(true);
@@ -111,7 +111,7 @@ function Editor({
 	);
 
 	useHotkey(
-		{ code: `Digit2`, altKey: true },
+		{ key: `Digit2`, altKey: true },
 		() => {
 			setSidebarTab(`effects`);
 			setSidebarShown(true);
@@ -119,7 +119,7 @@ function Editor({
 	);
 
 	useHotkey(
-		{ code: `Digit3`, altKey: true },
+		{ key: `Digit3`, altKey: true },
 		() => {
 			setSidebarTab(`templates`);
 			setSidebarShown(true);

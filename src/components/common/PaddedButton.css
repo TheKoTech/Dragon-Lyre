@@ -1,9 +1,15 @@
 .padded-button {
+	display: flex;
+	
+	user-select: none;
 	cursor: pointer;
 	-webkit-app-region: no-drag;
-	display: flex;
+}
 
-	user-select: none;
+.padded-button__content:focus-visible {
+	outline: var(--focus-outline);
+	outline-offset: 1px;
+	transition: var(--focus-transition);
 }
 
 .padded-button__content {

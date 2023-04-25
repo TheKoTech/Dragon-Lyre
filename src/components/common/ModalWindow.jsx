@@ -5,6 +5,7 @@ import { useHotkey } from '../../hooks/useHotkey.tsx';
 
 export default function ModalWindow({ onClose, width, title, children }) {
 
+	/** @type React.MutableRefObject<HTMLDivElement> */
 	const wrapperRef = useRef(null);
 
 	useEffect(() => {
@@ -25,7 +26,7 @@ export default function ModalWindow({ onClose, width, title, children }) {
 		wrapperRef.current && wrapperRef.current.focus();
 	}, []);
 
-	useHotkey({ code: `Escape` }, onClose);
+	useHotkey({ key: `Escape` }, onClose);
 
 	return (
 		<div className="modal">

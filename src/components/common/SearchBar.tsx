@@ -2,27 +2,25 @@ import React, { forwardRef, useRef } from 'react'
 import './SearchBar.css'
 import { Search } from '../../assets/icons'
 import PaddedButton from '../common/PaddedButton'
+// @ts-ignore
+import { useHotkey } from '../../hooks/useHotkey.tsx'
 
-export type SearchBarProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'type' | 'onKeyDown'> & {
+export type SearchBarProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'type'> & {
 	value?: string,
 	onChange?: (value: string) => void,
 }
 
 export const SearchBar = forwardRef(function (
 	{ value, onChange, placeholder, className, style, ...props }: SearchBarProps,
-	ref?: React.ForwardedRef<HTMLInputElement>
+	ref: React.ForwardedRef<HTMLInputElement>
 ) {
 
 	const ownRef: React.MutableRefObject<HTMLInputElement | null> = useRef(null)
 
-	function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
-		if (!ownRef.current) return
-
-		if (e.key === `Escape`) {
-			ownRef.current.blur()
-		}
-
-	}
+	useHotkey(
+		{ key: `Escape` },
+		() => ownRef?.current?.contains(document.activeElement) && ownRef.current.blur()
+	);
 
 	return (
 		<div
@@ -42,7 +40,6 @@ export const SearchBar = forwardRef(function (
 				}}
 				type="text"
 				placeholder={placeholder || `Search...`}
-				onKeyDown={handleKeyDown}
 				{...props}
 			/>
 			{

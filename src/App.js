@@ -47,12 +47,12 @@ function App() {
 	}, []);
 
 	useHotkey(
-		{ code: 'Comma', ctrlKey: true },
+		{ key: 'Comma', ctrlKey: true },
 		() => setSettingsShown(true)
 	);
 
 	useHotkey(
-		{ code: `S`, ctrlKey: true },
+		{ key: `KeyS`, ctrlKey: true },
 		() => handleSceneSave()
 	);
 

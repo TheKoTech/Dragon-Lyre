@@ -21,7 +21,7 @@ export const ScenesModal = () => {
 	const searchRef = useRef<HTMLInputElement>(null);
 
 	useHotkey(
-		{ code: 'KeyF', ctrlKey: true},
+		{ key: 'KeyF', ctrlKey: true},
 		() => searchRef?.current && searchRef.current.focus()
 	);
 
