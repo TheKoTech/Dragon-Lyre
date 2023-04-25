@@ -135,8 +135,6 @@ const SceneSidebar = (
 		// ========================================
 
 
-		console.log(searchRef)
-
 		return (
 			<div className={ `sidebar` } style={ { width } }>
 				<SearchBar

@@ -146,7 +146,7 @@ function App() {
 		onSceneSave: handleSceneSave,
 		onSettingsShow: handleSettingsShow,
 		handleCreateCompactWindow: () => {
-			window['electronAPI'].createCompactWindow();
+			window['electronAPI'].createCompactWindow().then();
 		}
 	};
 
