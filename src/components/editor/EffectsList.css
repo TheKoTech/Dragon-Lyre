@@ -53,6 +53,13 @@
 	border-radius: 4px;
 }
 
+.sound-effects-item .padded-button__content {
+	padding: 2px;
+	height: 20px;
+	width: 20px;
+	min-width: 20px;
+}
+
 .sound-effects-item:hover {
 	background: var(--clr-base-25);
 }

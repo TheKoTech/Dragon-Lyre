@@ -73,6 +73,7 @@ function Sound({ id, name, volume, minInterval, maxInterval, isPlaying, effects,
 		if (soundsReorderData.isOver) {
 			onEditorSoundOver(soundsReorderData.id, id);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [soundsReorderData.isOver]);
 
 	// ========================================

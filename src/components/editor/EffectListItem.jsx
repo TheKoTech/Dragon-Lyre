@@ -72,7 +72,7 @@ export default function EffectListItem({ index, name, onReorder, onToggle, onDel
 			{...props}
 		>
 			<span> {name} </span>
-			<PaddedButton iconName={`Cross`} onClick={handleDelete} />
+			<PaddedButton iconName={`CrossSmall`} onClick={handleDelete} />
 		</a>
 	);
 }
