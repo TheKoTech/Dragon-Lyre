@@ -1,7 +1,6 @@
 import { base64DecToArr } from '../components/editor/constants';
 
 export default class OnetimeSound {
-
 	/** The full name of the sound file without the path.
 	 * @type {string} */
 	#fileName;
@@ -30,11 +29,9 @@ export default class OnetimeSound {
 		this.#buffer = await window.audioContext.decodeAudioData(arrayBuffer);
 	}
 
-
 	// ========================================
 	// Playback
 	// ========================================
-
 
 	/** Starts playback from the beginning if not playing. */
 	start() {

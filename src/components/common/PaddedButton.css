@@ -1,6 +1,6 @@
 .padded-button {
 	display: flex;
-	
+
 	user-select: none;
 	cursor: pointer;
 	-webkit-app-region: no-drag;

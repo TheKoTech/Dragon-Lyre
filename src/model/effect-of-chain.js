@@ -5,7 +5,6 @@ import { DistortionNode } from './effects/distortion-node';
  * @public
  * @constructor */
 export default class EffectOfChain {
-
 	/** Effect ID. Must match the ID of the effect in {@link CardEffectParameters}.
 	 * @type {number} */
 	id;
@@ -48,9 +47,9 @@ export default class EffectOfChain {
 	/** Creates an effect {@link AudioNode} with the given name.
 	 * @returns {AudioNode} */
 	createNode() {
-		const node = window.audioContext[`create${ this.name }`](this.options);
+		const node = window.audioContext[`create${this.name}`](this.options);
 		Object.defineProperty(this, 'node', { value: node });
-	};
+	}
 
 	/** Delete the effect {@link AudioNode}. */
 	deleteNode() {
@@ -71,7 +70,6 @@ export default class EffectOfChain {
 		};
 	}
 }
-
 
 AudioContext.prototype['createEcho'] = function () {
 	return EchoNodeFactory(this);

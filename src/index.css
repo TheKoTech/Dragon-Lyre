@@ -145,9 +145,9 @@ body {
 	--font-size-h2: 1.375rem;
 	--font-size-h3: 1.125rem;
 
-  --tooltip-background-clr: rgb(4 4 4);
-  --tooltip-margin: 30px;
-  --tooltip-arrow-size: 4px;
+	--tooltip-background-clr: rgb(4 4 4);
+	--tooltip-margin: 30px;
+	--tooltip-arrow-size: 4px;
 
 	--focus-default: var(--clr-blue) 3px solid;
 }

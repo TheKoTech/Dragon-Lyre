@@ -7,15 +7,15 @@ import './Toggle.css';
  * @param {function(boolean)} Toggle.onInput */
 export default function Toggle({ value, onInput, ...props }) {
 	return (
-		<div className='toggle'>
+		<div className="toggle">
 			<input
-				type='checkbox'
-				checked={ value }
-				onChange={ (e) => onInput(e.target.checked) }
-				onKeyDown={ (e) => e.key === `Enter` ? onInput(!value) : undefined }
-				{ ...props }
+				type="checkbox"
+				checked={value}
+				onChange={(e) => onInput(e.target.checked)}
+				onKeyDown={(e) => (e.key === `Enter` ? onInput(!value) : undefined)}
+				{...props}
 			/>
-			<span className='toggle__slider' />
+			<span className="toggle__slider" />
 		</div>
-	)
+	);
 }

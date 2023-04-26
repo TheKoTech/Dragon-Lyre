@@ -20,9 +20,9 @@ export default class FuzzySearch {
 		if (!Array.isArray(prop)) segments = prop.split('.');
 		let len = segments.length;
 		let i = -1;
-		while (obj && (++i < len)) obj = obj[segments[i]];
+		while (obj && ++i < len) obj = obj[segments[i]];
 		return obj;
-	};
+	}
 
 	static go(search, targets, options) {
 		let preparedSearch = FuzzySearch.#getPreparedSearch(search);
@@ -48,13 +48,10 @@ export default class FuzzySearch {
 						objResults[keyI] = null;
 						continue;
 					}
-					if (typeof target !== 'object')
-						target = FuzzySearch.#getPrepared(target);
+					if (typeof target !== 'object') target = FuzzySearch.#getPrepared(target);
 
-					if ((preparedSearch.bitflags & target._bitflags) !== preparedSearch.bitflags)
-						objResults[keyI] = null;
-					else
-						objResults[keyI] = FuzzySearch.#algorithm(preparedSearch, target);
+					if ((preparedSearch.bitflags & target._bitflags) !== preparedSearch.bitflags) objResults[keyI] = null;
+					else objResults[keyI] = FuzzySearch.#algorithm(preparedSearch, target);
 				}
 				objResults.obj = obj;
 				let score = FuzzySearch.#defaultScoreFn(objResults);
@@ -66,8 +63,7 @@ export default class FuzzySearch {
 					++resultsLength;
 				} else {
 					++limitedCount;
-					if (score > FuzzySearch.queue.peek().score)
-						FuzzySearch.queue.replaceTop(objResults);
+					if (score > FuzzySearch.queue.peek().score) FuzzySearch.queue.replaceTop(objResults);
 				}
 			}
 		} else {
@@ -85,8 +81,7 @@ export default class FuzzySearch {
 					++resultsLength;
 				} else {
 					++limitedCount;
-					if (result.score > FuzzySearch.queue.peek().score)
-						FuzzySearch.queue.replaceTop(result);
+					if (result.score > FuzzySearch.queue.peek().score) FuzzySearch.queue.replaceTop(result);
 				}
 			}
 		}
@@ -98,7 +93,7 @@ export default class FuzzySearch {
 		}
 		results.total = resultsLength + limitedCount;
 		return results;
-	};
+	}
 
 	static #getPreparedSearch(search) {
 		// Don't cache huge searches.
@@ -108,7 +103,7 @@ export default class FuzzySearch {
 		searchPrepared = FuzzySearch.#prepareSearch(search);
 		FuzzySearch.preparedSearchCache.set(search, searchPrepared);
 		return searchPrepared;
-	};
+	}
 
 	static #prepareSearch(search) {
 		if (typeof search !== 'string') search = '';
@@ -137,7 +132,7 @@ export default class FuzzySearch {
 			_lower: info._lower,
 			spaceSearches: spaceSearches
 		};
-	};
+	}
 
 	// For use with keys. Just returns the maximum score.
 	static #defaultScoreFn(a) {
@@ -151,7 +146,7 @@ export default class FuzzySearch {
 		}
 		if (max === FuzzySearch.INT_MIN) return null;
 		return max;
-	};
+	}
 
 	static #getPrepared(target) {
 		if (target.length > 999) return FuzzySearch.#prepare(target); // don't cache huge targets
@@ -160,22 +155,22 @@ export default class FuzzySearch {
 		targetPrepared = FuzzySearch.#prepare(target);
 		FuzzySearch.preparedCache.set(target, targetPrepared);
 		return targetPrepared;
-	};
+	}
 
 	static #prepare(target) {
 		if (typeof target !== 'string') target = '';
 		let info = FuzzySearch.#prepareLowerInfo(target);
 		return {
-			'target': target,
+			target: target,
 			_targetLower: info._lower,
 			_targetLowerCodes: info.lowerCodes,
 			_nextBeginningIndexes: null,
 			_bitflags: info.bitflags,
-			'score': null,
+			score: null,
 			_indexes: [0],
-			'obj': null
+			obj: null
 		}; // hidden
-	};
+	}
 
 	static #prepareLowerInfo(str) {
 		let strLen = str.length;
@@ -185,26 +180,27 @@ export default class FuzzySearch {
 		let containsSpace = false; // Space isn't stored in bitflags because of how searching with a space works.
 
 		for (let i = 0; i < strLen; ++i) {
-			let lowerCode = lowerCodes[i] = lower.charCodeAt(i);
+			let lowerCode = (lowerCodes[i] = lower.charCodeAt(i));
 
 			if (lowerCode === 32) {
 				containsSpace = true;
 				continue; // It is important we don't set any bitflags for space.
 			}
 
-			let bit = lowerCode >= 97 && lowerCode <= 122
-				? lowerCode - 97 // alphabet
-				: lowerCode >= 48 && lowerCode <= 57
+			let bit =
+				lowerCode >= 97 && lowerCode <= 122
+					? lowerCode - 97 // alphabet
+					: lowerCode >= 48 && lowerCode <= 57
 					? 26 // numbers
-					// 3 bits available
-					: lowerCode <= 127
-						? 30 // other ascii
-						: 31; // other utf8
+					: // 3 bits available
+					lowerCode <= 127
+					? 30 // other ascii
+					: 31; // other utf8
 			bitflags |= 1 << bit;
 		}
 
 		return { lowerCodes: lowerCodes, bitflags: bitflags, containsSpace: containsSpace, _lower: lower };
-	};
+	}
 
 	static #algorithm(preparedSearch, prepared, allowSpaces = false) {
 		if (allowSpaces === false && preparedSearch.containsSpace) {
@@ -224,10 +220,10 @@ export default class FuzzySearch {
 		// Basic fuzzy match; to remove non-matching targets ASAP!
 		// Walk through target. Find sequential matches.
 		// If all chars aren't found then exit.
-		for (; ;) {
+		for (;;) {
 			let isMatch = searchLowerCode === targetLowerCodes[targetI];
 			if (isMatch) {
-				(FuzzySearch.matchesSimple)[matchesSimpleLen++] = targetI;
+				FuzzySearch.matchesSimple[matchesSimpleLen++] = targetI;
 				++searchI;
 				if (searchI === searchLen) break;
 				searchLowerCode = searchLowerCodes[searchI];
@@ -245,50 +241,49 @@ export default class FuzzySearch {
 			prepared._nextBeginningIndexes = FuzzySearch.#prepareNextBeginningIndexes(prepared.target);
 			nextBeginningIndexes = prepared._nextBeginningIndexes;
 		}
-		targetI = (FuzzySearch.matchesSimple)[0] === 0
-			? 0
-			: nextBeginningIndexes[(FuzzySearch.matchesSimple)[0] - 1];
+		targetI = FuzzySearch.matchesSimple[0] === 0 ? 0 : nextBeginningIndexes[FuzzySearch.matchesSimple[0] - 1];
 
 		// Our target string successfully matched all characters in sequence!
 		// Let's try a more advanced and strict test to improve the score
 		// only count it as a match if it is consecutive or a beginning character!
 		let backtrackCount = 0;
-		if (targetI !== targetLen) for (; ;) {
-			if (targetI >= targetLen) {
-				// We failed to find a good spot for this search char, go back to the previous search char and force it
-				// forward.
-				if (searchI <= 0) break; // We failed to push chars forward for a better match
+		if (targetI !== targetLen)
+			for (;;) {
+				if (targetI >= targetLen) {
+					// We failed to find a good spot for this search char, go back to the previous search char and force it
+					// forward.
+					if (searchI <= 0) break; // We failed to push chars forward for a better match
 
-				++backtrackCount;
-				// Exponential backtracking is taking too long, just give up and return a bad match.
-				if (backtrackCount > 200) break;
+					++backtrackCount;
+					// Exponential backtracking is taking too long, just give up and return a bad match.
+					if (backtrackCount > 200) break;
 
-				--searchI;
-				let lastMatch = (FuzzySearch.matchesStrict)[--matchesStrictLen];
-				targetI = nextBeginningIndexes[lastMatch];
-
-			} else {
-				let isMatch = searchLowerCodes[searchI] === targetLowerCodes[targetI];
-				if (isMatch) {
-					(FuzzySearch.matchesStrict)[matchesStrictLen++] = targetI;
-					++searchI;
-					if (searchI === searchLen) {
-						successStrict = true;
-						break;
-					}
-					++targetI;
+					--searchI;
+					let lastMatch = FuzzySearch.matchesStrict[--matchesStrictLen];
+					targetI = nextBeginningIndexes[lastMatch];
 				} else {
-					targetI = nextBeginningIndexes[targetI];
+					let isMatch = searchLowerCodes[searchI] === targetLowerCodes[targetI];
+					if (isMatch) {
+						FuzzySearch.matchesStrict[matchesStrictLen++] = targetI;
+						++searchI;
+						if (searchI === searchLen) {
+							successStrict = true;
+							break;
+						}
+						++targetI;
+					} else {
+						targetI = nextBeginningIndexes[targetI];
+					}
 				}
 			}
-		}
 
 		// Check if it is a substring match. Performance is slow.
-		let substringIndex = prepared._targetLower.indexOf(searchLower, (FuzzySearch.matchesSimple)[0]);
+		let substringIndex = prepared._targetLower.indexOf(searchLower, FuzzySearch.matchesSimple[0]);
 		let isSubstring = ~substringIndex;
-		if (isSubstring && !successStrict) { // rewrite the indexes from basic to the substring
+		if (isSubstring && !successStrict) {
+			// rewrite the indexes from basic to the substring
 			for (let i = 0; i < matchesSimpleLen; ++i) {
-				(FuzzySearch.matchesSimple)[i] = substringIndex + i;
+				FuzzySearch.matchesSimple[i] = substringIndex + i;
 			}
 		}
 		let isSubstringBeginning = false;
@@ -323,7 +318,7 @@ export default class FuzzySearch {
 			score -= (12 + unmatchedDistance) * extraMatchGroupCount;
 
 			// Penalty for not starting near the beginning.
-			if (matchesBest[0] !== 0) score -= matchesBest[0] * matchesBest[0] * .2;
+			if (matchesBest[0] !== 0) score -= matchesBest[0] * matchesBest[0] * 0.2;
 
 			if (!successStrict) {
 				score *= 1000;
@@ -350,7 +345,7 @@ export default class FuzzySearch {
 
 			return prepared;
 		}
-	};
+	}
 
 	static #prepareNextBeginningIndexes(target) {
 		let targetLen = target.length;
@@ -367,7 +362,7 @@ export default class FuzzySearch {
 			}
 		}
 		return nextBeginningIndexes;
-	};
+	}
 
 	static #prepareBeginningIndexes(target) {
 		let targetLen = target.length;
@@ -385,7 +380,7 @@ export default class FuzzySearch {
 			if (isBeginning) beginningIndexes[beginningIndexesLen++] = i;
 		}
 		return beginningIndexes;
-	};
+	}
 
 	static #algorithmSpaces(preparedSearch, target) {
 		let seen_indexes = new Set();
@@ -412,7 +407,7 @@ export default class FuzzySearch {
 		}
 
 		// Allows a search with spaces that's an exact substring to score well.
-		let allowSpacesResult = FuzzySearch.#algorithm(preparedSearch, target, /*allowSpaces=*/true);
+		let allowSpacesResult = FuzzySearch.#algorithm(preparedSearch, target, /*allowSpaces=*/ true);
 		if (allowSpacesResult !== null && allowSpacesResult.score > score) {
 			return allowSpacesResult;
 		}
@@ -424,5 +419,5 @@ export default class FuzzySearch {
 		result._indexes.len = i;
 
 		return result;
-	};
+	}
 }

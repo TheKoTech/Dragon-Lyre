@@ -5,22 +5,17 @@ import './SidebarScene.css';
 import { ddTypes } from './constants.js';
 
 export default function SidebarScene({ name }) {
-
 	const [{ isDragging }, dragRef] = useDrag(() => ({
 		type: ddTypes.SIDEBAR_SCENE,
 		item: { name: name },
-		collect: monitor => ({
+		collect: (monitor) => ({
 			isDragging: monitor.isDragging()
 		})
 	}));
 
 	return (
-		<div
-			className="sidebar-scene"
-			style={ { opacity: isDragging ? .4 : 1 } }
-			ref={ dragRef }
-		>
-			{ name }
+		<div className="sidebar-scene" style={{ opacity: isDragging ? 0.4 : 1 }} ref={dragRef}>
+			{name}
 		</div>
 	);
 }

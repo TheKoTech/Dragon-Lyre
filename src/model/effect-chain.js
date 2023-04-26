@@ -2,7 +2,6 @@ import EffectOfChain from './effect-of-chain';
 import { getNewId } from '../components/editor/constants';
 
 export default class EffectChain {
-
 	/** Connected to the first effect or `destination` if effects are undefined.
 	 * @type {AudioBufferSourceNode|undefined} */
 	source;
@@ -20,11 +19,13 @@ export default class EffectChain {
 	clone() {
 		const newEffectChain = new EffectChain();
 
-		newEffectChain.createEffects(this.#effects.map(effect => ({
-			name: effect.name,
-			isEnabled: effect.isEnabled,
-			options: effect.options
-		})));
+		newEffectChain.createEffects(
+			this.#effects.map((effect) => ({
+				name: effect.name,
+				isEnabled: effect.isEnabled,
+				options: effect.options
+			}))
+		);
 
 		return newEffectChain;
 	}
@@ -59,7 +60,7 @@ export default class EffectChain {
 	/** Removes an effect from the chain.
 	 * @param {number} id Effect ID. */
 	deleteEffect(id) {
-		const effectIndex = this.#effects.findIndex(effect => effect.id === id);
+		const effectIndex = this.#effects.findIndex((effect) => effect.id === id);
 
 		if (this.destination) {
 			this.#cutNodeFromEffectNodes(id);
@@ -71,7 +72,7 @@ export default class EffectChain {
 	/** Toggles the state of the effect, from on to off and vice versa.
 	 * @param {number} id Effect ID. */
 	toggleEffect(id) {
-		const effect = this.#effects.find(effect => effect.id === id);
+		const effect = this.#effects.find((effect) => effect.id === id);
 
 		if (this.destination) {
 			if (effect.isEnabled) {
@@ -119,7 +120,7 @@ export default class EffectChain {
 	 * @return {{left: (AudioNode|AudioBufferSourceNode|undefined), center: (AudioNode), right: (AudioNode|GainNode)}}
 	 *     */
 	#getNearbyNodes(id) {
-		const effectIndex = this.#effects.findIndex(effect => effect.id === id);
+		const effectIndex = this.#effects.findIndex((effect) => effect.id === id);
 
 		const leftNode = this.#effects[effectIndex - 1]?.node ?? this.source;
 		const effectNode = this.#effects[effectIndex].node;
@@ -130,15 +131,15 @@ export default class EffectChain {
 
 	/** Removes nodes from each effect. */
 	clearEffectNodes() {
-		this.#effects.forEach(effect => effect.deleteNode());
+		this.#effects.forEach((effect) => effect.deleteNode());
 	}
 
 	/** Creates effect nodes that have not yet been initialized. Adds created nodes to the chain. */
 	createMissingNodes() {
 		if (this.#effects.length === 0) return;
-		if (this.#effects.filter(effect => effect.node === undefined).length === 0) return;
+		if (this.#effects.filter((effect) => effect.node === undefined).length === 0) return;
 
-		this.#effects.forEach(effect => {
+		this.#effects.forEach((effect) => {
 			effect.createNode();
 		});
 
@@ -157,12 +158,12 @@ export default class EffectChain {
 	/** Returns the last enabled effect in the chain, or the {@link GainNode} if there are none.
 	 * @return {AudioNode|GainNode} */
 	getFirstEnabledNodeOrGain() {
-		return this.#effects.find(effect => effect.isEnabled)?.node ?? this.destination;
+		return this.#effects.find((effect) => effect.isEnabled)?.node ?? this.destination;
 	}
 
 	/** Returns all effects and effect parameters.
 	 * @return {EffectOfChain[]} Effects (id, name, state, options). */
 	getData() {
-		return this.#effects.map(effect => effect.getData());
+		return this.#effects.map((effect) => effect.getData());
 	}
 }

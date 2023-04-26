@@ -9,7 +9,6 @@ import EffectListItem from './EffectListItem';
  * @param {Object} EffectsList
  * @param {CardEffectParameters[]} EffectsList.effects effects to render */
 export default function EffectList({ effects = [], show, onClose, onToggle, onDelete, onReorder }) {
-
 	const [renderedEffects, setRenderedEffects] = useState(effects);
 
 	useEffect(() => {
@@ -33,9 +32,8 @@ export default function EffectList({ effects = [], show, onClose, onToggle, onDe
 		focusRef.current && focusRef.current.focus();
 	}, [show]);
 
-
 	const handleReorder = useCallback((dragIndex, hoverIndex) => {
-		setRenderedEffects(re => {
+		setRenderedEffects((re) => {
 			const newRe = [...re];
 			newRe.splice(dragIndex, 1);
 			newRe.splice(hoverIndex, 0, re[dragIndex]);
@@ -43,31 +41,30 @@ export default function EffectList({ effects = [], show, onClose, onToggle, onDe
 		});
 	}, []);
 
-
 	return show ? (
 		<div
 			className="sound-effects"
-			tabIndex={ 0 }
-			ref={ el => {
+			tabIndex={0}
+			ref={(el) => {
 				focusRef.current = el;
 				dropRef(el);
-			} }
+			}}
 		>
 			<span className="sound-effects__title">
 				<h4>Effects</h4>
-				<PaddedButton iconName={ `Cross` } onClick={ onClose }/>
+				<PaddedButton iconName={`Cross`} onClick={onClose} />
 			</span>
 			<div className="sound-effects__list scrollable-y">
-				{ renderedEffects.map((effect, index) =>
+				{renderedEffects.map((effect, index) => (
 					<EffectListItem
-						key={ effect.id }
-						index={ index }
-						name={ effect.name }
-						onDelete={ () => onDelete(effect.id) }
-						onToggle={ () => onToggle(effect.id) }
-						onReorder={ handleReorder }
+						key={effect.id}
+						index={index}
+						name={effect.name}
+						onDelete={() => onDelete(effect.id)}
+						onToggle={() => onToggle(effect.id)}
+						onReorder={handleReorder}
 					/>
-				) }
+				))}
 			</div>
 		</div>
 	) : null;

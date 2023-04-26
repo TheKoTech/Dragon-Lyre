@@ -4,16 +4,14 @@ import OnetimeSound from './onetime-sound';
 import { getNewId, getSetting } from '../components/editor/constants';
 
 export class SceneControl {
-
 	#sceneName = '';
 	/** @type {LoopSound[]} */
 	#loopSounds = [];
 	/** @type {OnetimeSound} */
 	#onetimeSound = undefined;
 
-
 	clearScene() {
-		this.#loopSounds.forEach(sound => sound.stop());
+		this.#loopSounds.forEach((sound) => sound.stop());
 		this.#loopSounds.splice(0, this.#loopSounds.length);
 		this.#sceneName = '';
 	}
@@ -36,25 +34,24 @@ export class SceneControl {
 	// Sound Adding and Deleting
 	// ========================================
 
-
 	/** Creates a sound with all parameters and adds it to the `loopSounds`.
 	 * @param {string[]} fileNames The full names of the sound files without the path.
 	 * @param {{onBufferLoad: function, onSoundStartPlayback: function, onSoundStartPending: function}} events
 	 * @param {SoundCardParameters[]} parameters */
 	createSounds(fileNames, events, parameters) {
-		const newSounds = fileNames.map((fileName, i) => (
-			new LoopSound(fileName, events, parameters[i])
-		));
+		const newSounds = fileNames.map((fileName, i) => new LoopSound(fileName, events, parameters[i]));
 		this.#loopSounds.push(...newSounds);
 
-		const soundPromises = newSounds.map(async sound => sound.loadBuffer());
-		soundPromises.forEach(promise => promise.then(id => {
-			events.onBufferLoad(id);
+		const soundPromises = newSounds.map(async (sound) => sound.loadBuffer());
+		soundPromises.forEach((promise) =>
+			promise.then((id) => {
+				events.onBufferLoad(id);
 
-			if (!getSetting('autoplaySoundWhenAdded')) return;
-			const sound = this.#getSoundById(id);
-			sound.start();
-		}));
+				if (!getSetting('autoplaySoundWhenAdded')) return;
+				const sound = this.#getSoundById(id);
+				sound.start();
+			})
+		);
 	}
 
 	/** Calls the method `clone` on the sound and gives it a new ID.
@@ -71,21 +68,19 @@ export class SceneControl {
 	 * @param {number} id Sound ID. */
 	deleteSound(id) {
 		this.stopSound(id);
-		const soundIndex = this.#loopSounds.findIndex(sound => sound.id === id);
+		const soundIndex = this.#loopSounds.findIndex((sound) => sound.id === id);
 		this.#loopSounds.splice(soundIndex, 1);
 	}
-
 
 	// ========================================
 	// Sound Playback
 	// ========================================
 
-
 	/** @param {number} id Sound ID. */
 	startSound(id) {
 		const sound = this.#getSoundById(id);
 		sound.start();
-	};
+	}
 
 	/** @param {number} id Sound ID. */
 	pauseSound(id) {
@@ -97,7 +92,7 @@ export class SceneControl {
 	stopSound(id) {
 		const sound = this.#getSoundById(id);
 		sound.stop();
-	};
+	}
 
 	/** @param {number} id Sound ID.
 	 * @param {number} value New volume value (in the range from 0 to 1). */
@@ -132,9 +127,8 @@ export class SceneControl {
 	/** @param {number} id Sound ID.
 	 * @returns {LoopSound} */
 	#getSoundById(id) {
-		return this.#loopSounds.find(sound => sound.id === id);
+		return this.#loopSounds.find((sound) => sound.id === id);
 	}
-
 
 	// ========================================
 	// Effects
@@ -169,11 +163,9 @@ export class SceneControl {
 		sound.moveEffect(effectIndex, destinationIndex);
 	}
 
-
 	// ========================================
 	// Sound Saving and Loading
 	// ========================================
-
 
 	/** Converts scene data to json string.
 	 * @param {string} sceneName
@@ -181,7 +173,7 @@ export class SceneControl {
 	#getJsonFromSounds(sceneName) {
 		return JSON.stringify({
 			sceneName: sceneName,
-			sounds: this.#loopSounds.map(sound => sound.getData())
+			sounds: this.#loopSounds.map((sound) => sound.getData())
 		});
-	};
+	}
 }

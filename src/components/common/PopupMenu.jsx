@@ -6,7 +6,6 @@ import './PopupMenu.css';
  * @param {boolean} PopupMenu.show Whether the PopupMenu is shown.
  * @param {Function} PopupMenu.onClickOutside Called on click outside the popup menu. */
 function PopupMenu({ children, show, onClickOutside }) {
-
 	const wrapperRef = useRef(null);
 
 	useEffect(() => {
@@ -23,13 +22,11 @@ function PopupMenu({ children, show, onClickOutside }) {
 		};
 	}, [onClickOutside]);
 
-
-	if (!show)
-		return null;
+	if (!show) return null;
 
 	return (
-		<div ref={ wrapperRef } className="popup-menu">
-			{ children }
+		<div ref={wrapperRef} className="popup-menu">
+			{children}
 		</div>
 	);
 }

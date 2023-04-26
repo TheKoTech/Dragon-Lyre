@@ -7,11 +7,10 @@ process.once('loaded', () => {
 		close: () => ipcRenderer.invoke('app:close'),
 
 		createCompactWindow: () => ipcRenderer.invoke('compact:create-window'),
-		createScenesSelectWindow: () => ipcRenderer.invoke('compact:create-scenes-select-window'),
+		createScenesSelectWindow: () => ipcRenderer.invoke('compact:create-scenes-select-window')
 	});
 
 	contextBridge.exposeInMainWorld('fileAPI', {
-
 		/** @param {'scenes'|'sounds'} folder
 		 *  @returns {Promise<string[]>} */
 		getFileNames: (folder) => {
@@ -54,6 +53,6 @@ process.once('loaded', () => {
 		 *  @param {string} newName */
 		renameFile: (oldName, newName) => {
 			return ipcRenderer.invoke('file:rename-file', oldName, newName);
-		},
+		}
 	});
 });

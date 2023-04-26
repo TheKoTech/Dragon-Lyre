@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { createHashRouter, RouterProvider } from "react-router-dom";
+import { createHashRouter, RouterProvider } from 'react-router-dom';
 import './index.css';
 
 import App from './App';
@@ -11,7 +11,7 @@ import { CompactMain } from './components/compactWindow/main/CompactMain.tsx';
 const router = createHashRouter([
 	{
 		path: `/`,
-		element: null,
+		element: null
 	},
 	{
 		path: `app`,
@@ -28,12 +28,10 @@ const router = createHashRouter([
 			{
 				path: `scenes-modal`,
 				element: <ScenesModal />
-			},
+			}
 		]
-	},
+	}
 ]);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-	<RouterProvider router={ router } />
-);
+root.render(<RouterProvider router={router} />);

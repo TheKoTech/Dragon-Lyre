@@ -7,7 +7,6 @@ import { base64DecToArr, soundDefaults } from '../components/editor/constants';
  * @public
  * @constructor */
 export default class LoopSound {
-
 	/** Sound ID. Must match the ID of the sound in {@link SoundCardParameters}.
 	 * @type {number} */
 	id;
@@ -118,17 +117,15 @@ export default class LoopSound {
 	async loadBuffer() {
 		const bufferFile = await window['fileAPI'].readFile('sounds', this.fileName);
 
-		if (bufferFile === null) return Promise.reject('Sound file doesn\'t exist');
+		if (bufferFile === null) return Promise.reject("Sound file doesn't exist");
 		const arrayBuffer = base64DecToArr(bufferFile).buffer;
 		this.#buffer = await window.audioContext.decodeAudioData(arrayBuffer);
 		return this.id;
 	}
 
-
 	// ========================================
 	// Playback
 	// ========================================
-
 
 	/** Starts playback from the beginning if played for the first time.
 	 *
@@ -152,7 +149,7 @@ export default class LoopSound {
 		this.#isPaused = false;
 
 		this.#onSoundStartPlayback(this.id, this.#buffer.duration);
-	};
+	}
 
 	/** Pause playback or pending playback. */
 	pause() {
@@ -193,7 +190,7 @@ export default class LoopSound {
 		this.#gain = undefined;
 		this.#startTime = 0;
 		this.#pauseTime = 0;
-	};
+	}
 
 	/** Changes volume parameter of the {@link GainNode}.
 	 * @param {number} value New volume value (in the range from 0 to 1). */
@@ -234,7 +231,7 @@ export default class LoopSound {
 			this.#handleSoundEnd();
 		};
 		this.#source.connect(this.#effectChain.getFirstEnabledNodeOrGain());
-	};
+	}
 
 	/** Generates a random number in the given interval.
 	 * Starts a timer with this number, when the time expires, starts a sound. */
@@ -254,11 +251,9 @@ export default class LoopSound {
 		this.#onSoundStartPending(this.id, randomInterval);
 	}
 
-
 	// ========================================
 	// Effects
 	// ========================================
-
 
 	addEffect(name) {
 		this.#effectChain.createEffects([{ name: name }]);
@@ -276,11 +271,9 @@ export default class LoopSound {
 		this.#effectChain.moveEffect(index, destinationIndex);
 	}
 
-
 	// ========================================
 	// Saving
 	// ========================================
-
 
 	/** Returns all sound parameters, effects and effect parameters.
 	 * @return {Object} File name, volume, interval, effects (id, name, state, options). */

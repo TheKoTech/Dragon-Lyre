@@ -16,36 +16,34 @@ export default function Slider({
 	tooltipDirection,
 	...props
 }) {
-
 	const [mouseOver, setMouseOver] = useState(false);
 
 	return (
 		<div
-			className={ `slider${ disabled ? ` disabled` : `` }` }
-			onMouseEnter={ () => setMouseOver(true) }
-			onMouseLeave={ () => setMouseOver(false) }
+			className={`slider${disabled ? ` disabled` : ``}`}
+			onMouseEnter={() => setMouseOver(true)}
+			onMouseLeave={() => setMouseOver(false)}
 		>
 			<span className="slider-track">
-				<span className="slider-track-fill"
-				      style={ { right: `${ ((max - value) - min) / max * 100 }%` } }></span>
+				<span className="slider-track-fill" style={{ right: `${((max - value - min) / max) * 100}%` }}></span>
 			</span>
 			<input
 				type="range"
-				min={ min }
-				max={ max }
-				value={ value }
-				onChange={ (e) => onInput(+e.target.value) }
-				draggable={ false }
-				disabled={ disabled }
-				{ ...props }
+				min={min}
+				max={max}
+				value={value}
+				onChange={(e) => onInput(+e.target.value)}
+				draggable={false}
+				disabled={disabled}
+				{...props}
 			/>
 			<div className="slider-handle-container">
 				<Tooltip
-					tooltip={ `${ tooltip ?? value }` }
-					tooltipDirection={ tooltipDirection }
-					show={ mouseOver }
+					tooltip={`${tooltip ?? value}`}
+					tooltipDirection={tooltipDirection}
+					show={mouseOver}
 					className="slider-handle"
-					style={ { left: `${ (value - min) / max * 100 }%` } }
+					style={{ left: `${((value - min) / max) * 100}%` }}
 				/>
 			</div>
 		</div>

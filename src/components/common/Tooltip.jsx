@@ -5,14 +5,7 @@ import './Tooltip.css';
  * @param {object} Tooltip
  * @param {string} Tooltip.tooltip - the text of the tooltip
  * @param {string} Tooltip.tooltipDirection - one of: `top`, `right`, `bottom`, `left` */
-export const Tooltip = ({
-	tooltip,
-	tooltipDirection = `top`,
-	show,
-	children,
-	...props
-}) => {
-
+export const Tooltip = ({ tooltip, tooltipDirection = `top`, show, children, ...props }) => {
 	/** @type {{current: HTMLDivElement}} */
 	const containerRef = useRef();
 	const tooltipRef = useRef();
@@ -23,9 +16,7 @@ export const Tooltip = ({
 
 	useEffect(() => {
 		if (mouseOver) {
-			timeoutId.current = setTimeout(
-				() => setShowTooltip(true), 300
-			);
+			timeoutId.current = setTimeout(() => setShowTooltip(true), 300);
 		} else {
 			setShowTooltip(false);
 		}
@@ -57,7 +48,7 @@ export const Tooltip = ({
 		if (tooltipDirection === `bottom`) {
 			return {
 				top: containerRect.height + shift,
-				left: containerRect.width / 2,
+				left: containerRect.width / 2
 			};
 		}
 
@@ -72,23 +63,15 @@ export const Tooltip = ({
 	}, [tooltipDirection, containerRef.current]);
 
 	return (
-		<div
-			ref={ containerRef }
-			{ ...props }
-			onMouseEnter={ () => setMouseOver(true) }
-			onMouseLeave={ () => setMouseOver(false) }
-		>
-			{ (showTooltip && tooltip) || show
-				?
-				<div ref={ tooltipRef } className={ `tooltip ${ tooltipDirection }` }>
-					<div className={ `tooltip__content ${ tooltipDirection }` } style={ tooltipPosition }>
-						{ tooltip }
+		<div ref={containerRef} {...props} onMouseEnter={() => setMouseOver(true)} onMouseLeave={() => setMouseOver(false)}>
+			{(showTooltip && tooltip) || show ? (
+				<div ref={tooltipRef} className={`tooltip ${tooltipDirection}`}>
+					<div className={`tooltip__content ${tooltipDirection}`} style={tooltipPosition}>
+						{tooltip}
 					</div>
 				</div>
-				: null
-			}
-			{ children }
-
+			) : null}
+			{children}
 		</div>
 	);
 };

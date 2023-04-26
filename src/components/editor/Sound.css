@@ -28,13 +28,13 @@
 	z-index: 1;
 }
 
-.sound__title>input {
+.sound__title > input {
 	font-size: var(--font-size-h3);
 	width: 100%;
 	box-sizing: border-box;
 }
 
-.sound__title>input[type="text"] {
+.sound__title > input[type="text"] {
 	border: none;
 	background: none;
 	color: var(--clr-text-normal);
@@ -53,23 +53,23 @@
 	height: 100%;
 }
 
-.sound__params>.slider:nth-child(2) {
+.sound__params > .slider:nth-child(2) {
 	grid-area: volume;
 }
 
-.sound__params>:is(.double-slider, .slider:nth-child(3)) {
+.sound__params > :is(.double-slider, .slider:nth-child(3)) {
 	grid-area: interval;
 }
 
-.sound__params>.padded-button:nth-child(4) {
+.sound__params > .padded-button:nth-child(4) {
 	grid-area: mute;
 }
 
-.sound__params>.padded-button:last-of-type {
+.sound__params > .padded-button:last-of-type {
 	grid-area: loop;
 }
 
-.sound__params>.play-button {
+.sound__params > .play-button {
 	grid-area: play-button;
 	position: relative;
 	display: block;
@@ -114,18 +114,17 @@
 .sound__params .play-button__progress-bar circle {
 	stroke-width: 10px;
 	stroke: var(--clr-blue);
-	stroke-dashoffset:
-		calc(345.575 - 345.575 * var(--progress-bar-percentage, 1));
+	stroke-dashoffset: calc(345.575 - 345.575 * var(--progress-bar-percentage, 1));
 	stroke-linecap: round;
 	transform: rotateZ(-90deg) translateX(-100%);
 }
 
-.sound__params>.play-button:hover {
+.sound__params > .play-button:hover {
 	background: var(--clr-base-20);
 	cursor: pointer;
 }
 
-.sound__params>.play-button.active {
+.sound__params > .play-button.active {
 	border-color: var(--clr-blue);
 }
 

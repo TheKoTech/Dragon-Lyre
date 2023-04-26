@@ -4,7 +4,6 @@ import './ModalWindow.css';
 import { useHotkey } from '../../hooks/useHotkey.tsx';
 
 export default function ModalWindow({ onClose, width, title, children }) {
-
 	/** @type React.MutableRefObject<HTMLDivElement> */
 	const wrapperRef = useRef(null);
 
@@ -31,15 +30,10 @@ export default function ModalWindow({ onClose, width, title, children }) {
 	return (
 		<div className="modal">
 			<div className="modal__overlay" />
-			<div
-				className="modal__content"
-				ref={ wrapperRef }
-				style={ { width: width ? width : 1400 } }
-				tabIndex={ 0 }
-			>
-				<PaddedButton onClick={ onClose } iconName="Cross" />
-				<h1>{ title }</h1>
-				{ children }
+			<div className="modal__content" ref={wrapperRef} style={{ width: width ? width : 1400 }} tabIndex={0}>
+				<PaddedButton onClick={onClose} iconName="Cross" />
+				<h1>{title}</h1>
+				{children}
 			</div>
 		</div>
 	);

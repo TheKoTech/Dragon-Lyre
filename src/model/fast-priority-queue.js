@@ -60,7 +60,7 @@ FastPriorityQueue.prototype.poll = function () {
 };
 
 // for internal use
-FastPriorityQueue.prototype._percolateDown = function(i) {
+FastPriorityQueue.prototype._percolateDown = function (i) {
 	let size = this.size;
 	let hSize = this.size >>> 1;
 	let ai = this.array[i];

@@ -64,7 +64,7 @@
 	background: var(--clr-highlight);
 }
 
-.swap-button__content>* {
+.swap-button__content > * {
 	position: absolute;
 	overflow: hidden;
 	text-overflow: ellipsis;

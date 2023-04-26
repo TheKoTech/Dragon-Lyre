@@ -1,5 +1,4 @@
 export default class TimeoutTimer {
-
 	id = undefined;
 	handler = undefined;
 	timeout = undefined;

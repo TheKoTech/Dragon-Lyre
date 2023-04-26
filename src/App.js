@@ -11,21 +11,18 @@ import { SceneControl } from './model/scene-control';
 import { useHotkey } from './hooks/useHotkey.tsx';
 
 function App() {
-
 	// ========================================
 	// State
 	// ========================================
 
-	const [scene,] = useState(new SceneControl());
+	const [scene] = useState(new SceneControl());
 	const settingsState = useState([]);
 	const [settings, setSettings] = settingsState;
 	const [settingsShown, setSettingsShown] = useState(false);
 
-
 	// ========================================
 	// Hooks
 	// ========================================
-
 
 	useEffect(() => {
 		window.audioContext = new AudioContext();
@@ -36,7 +33,7 @@ function App() {
 	useEffect(() => {
 		const settingsJson = window['fileAPI'].readSettingsFile();
 
-		settingsJson.then(resolve => {
+		settingsJson.then((resolve) => {
 			if (resolve === null) return;
 
 			const settingsObject = JSON.parse(resolve);
@@ -46,25 +43,17 @@ function App() {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
-	useHotkey(
-		{ key: 'Comma', ctrlKey: true },
-		() => setSettingsShown(true)
-	);
+	useHotkey({ key: 'Comma', ctrlKey: true }, () => setSettingsShown(true));
 
-	useHotkey(
-		{ key: `KeyS`, ctrlKey: true },
-		() => handleSceneSave()
-	);
-
+	useHotkey({ key: `KeyS`, ctrlKey: true }, () => handleSceneSave());
 
 	// ========================================
 	// Handlers
 	// ========================================
 
-
 	/** @param {Object[]} newSettings New settings to save. */
 	function handleSettingsSave(newSettings) {
-		const newConfig = Object.fromEntries(newSettings.map(setting => [setting.name, setting.value]));
+		const newConfig = Object.fromEntries(newSettings.map((setting) => [setting.name, setting.value]));
 		window.settings = newConfig;
 		setSettings(newSettings);
 
@@ -179,36 +168,31 @@ function App() {
 		onOnetimeSoundStop: handleOnetimeSoundStop
 	};
 
-
 	// ========================================
 	// Render
 	// ========================================
 
-
 	return (
-		<DndProvider backend={ HTML5Backend }>
+		<DndProvider backend={HTML5Backend}>
 			<div className="App">
 				<Editor
-					titlebarHandlers={ titlebarHandlers }
-					editorHandlers={ editorHandlers }
-					sidebarSoundHandlers={ sidebarSoundHandlers }
+					titlebarHandlers={titlebarHandlers}
+					editorHandlers={editorHandlers}
+					sidebarSoundHandlers={sidebarSoundHandlers}
 				/>
 			</div>
 
-			{ settingsShown ?
+			{settingsShown ? (
 				<ModalWindow
-					onClose={ () => {
+					onClose={() => {
 						setSettingsShown(false);
-					} }
-					width={ 700 }
-					title={ `Settings` }>
-					<SettingsWindow
-						initialSettings={ settings }
-						onSaveQueued={ handleSettingsSave }
-					/>
+					}}
+					width={700}
+					title={`Settings`}
+				>
+					<SettingsWindow initialSettings={settings} onSaveQueued={handleSettingsSave} />
 				</ModalWindow>
-				: null
-			}
+			) : null}
 		</DndProvider>
 	);
 }

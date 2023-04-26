@@ -42,7 +42,7 @@ function setupWindow() {
 
 function loadWindowConfig() {
 	try {
-		const filePath = `${ appDataFolder }window-config.json`;
+		const filePath = `${appDataFolder}window-config.json`;
 		const windowConfigJson = readFileSync(filePath, { encoding: 'utf-8' });
 		Object.assign(windowConfig, JSON.parse(windowConfigJson));
 	} catch (error) {
@@ -96,7 +96,7 @@ function createCompactWindow() {
 		browserWindow.loadURL(`${ DEV_URL }${ ROUTES.COMPACT }`).then();
 	}
 
-	browserWindow.on(`closed`, () => compactWindow = undefined);
+	browserWindow.on(`closed`, () => (compactWindow = undefined));
 
 	return browserWindow;
 }
@@ -104,7 +104,7 @@ function createCompactWindow() {
 function createSceneSelectWindow() {
 	const win = new BrowserWindow({
 		...COMPACT_WINDOW_PARAMS,
-		...SECONDARY_COMPACT_DIMENSIONS,
+		...SECONDARY_COMPACT_DIMENSIONS
 	});
 
 	if (app.isPackaged) {
@@ -113,7 +113,7 @@ function createSceneSelectWindow() {
 		win.loadURL(DEV_URL + ROUTES.SCENES_MODAL).then();
 	}
 
-	win.on(`closed`, () => scenesSelectWindow = undefined);
+	win.on(`closed`, () => (scenesSelectWindow = undefined));
 
 	return win;
 }
@@ -122,11 +122,11 @@ function createDataFolders() {
 	if (!existsSync(appDataFolder)) {
 		mkdirSync(appDataFolder);
 	}
-	if (!existsSync(`${ projectFolder }sounds`)) {
-		mkdirSync(`${ projectFolder }sounds`);
+	if (!existsSync(`${projectFolder}sounds`)) {
+		mkdirSync(`${projectFolder}sounds`);
 	}
-	if (!existsSync(`${ appDataFolder }scenes`)) {
-		mkdirSync(`${ appDataFolder }scenes`);
+	if (!existsSync(`${appDataFolder}scenes`)) {
+		mkdirSync(`${appDataFolder}scenes`);
 	}
 }
 
@@ -166,11 +166,9 @@ function registerLocalShortcuts(browserWindow) {
 	});
 }
 
-
 // ========================================
 // Events
 // ========================================
-
 
 // This method will be called when Electron has finished its initialization and
 // is ready to create the browser windows.
@@ -196,11 +194,9 @@ app.on('window-all-closed', () => {
 	}
 });
 
-
 // ========================================
 // Handlers: App
 // ========================================
-
 
 ipcMain.handle('app:minimize', () => {
 	BrowserWindow.getFocusedWindow().minimize();
@@ -219,24 +215,21 @@ ipcMain.handle('app:close', () => {
 	BrowserWindow.getFocusedWindow().close();
 });
 
-
 // ========================================
 // Handlers: File
 // ========================================
 
-
 ipcMain.handle('file:get-file-names', (event, folderName) => {
-	const filePath = `${ folderName === 'sounds' ? projectFolder : appDataFolder }${ folderName }`;
+	const filePath = `${folderName === 'sounds' ? projectFolder : appDataFolder}${folderName}`;
 
 	return readdir(filePath);
 });
 
 ipcMain.handle('file:read-file', (event, folderName, fileName) => {
 	const encoding = folderName === 'sounds' ? 'base64' : 'utf8';
-	const filePath = `${ folderName === 'sounds' ? projectFolder : appDataFolder }${ folderName }\\${ fileName }`;
+	const filePath = `${folderName === 'sounds' ? projectFolder : appDataFolder}${folderName}\\${fileName}`;
 
-	return readFile(filePath, { encoding: encoding })
-	.catch(error => {
+	return readFile(filePath, { encoding: encoding }).catch((error) => {
 		if (error.code === 'ENOENT') {
 			return null;
 		}
@@ -245,15 +238,14 @@ ipcMain.handle('file:read-file', (event, folderName, fileName) => {
 });
 
 ipcMain.handle('file:write-file', (event, folderName, fileName, data) => {
-	const filePath = `${ appDataFolder }${ folderName }\\${ fileName }`;
-	return writeFile(filePath, data, { encoding: 'utf-8' })
-	.catch(error => {
+	const filePath = `${appDataFolder}${folderName}\\${fileName}`;
+	return writeFile(filePath, data, { encoding: 'utf-8' }).catch((error) => {
 		console.error(error);
 	});
 });
 
 ipcMain.handle('file:rename-file', (event, oldName, newName) => {
-	return rename(oldName, newName).catch(error => {
+	return rename(oldName, newName).catch((error) => {
 		if (error.code === 'ENOENT') {
 			return null;
 		}
@@ -261,11 +253,9 @@ ipcMain.handle('file:rename-file', (event, oldName, newName) => {
 	});
 });
 
-
 // ========================================
 // Handlers: Compact Mode
 // ========================================
-
 
 ipcMain.handle(`compact:create-window`, () => {
 	if (!compactWindow) {

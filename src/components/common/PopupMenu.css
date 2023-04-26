@@ -18,12 +18,12 @@
 	font: inherit;
 	border: none;
 	background-color: transparent;
-	
+
 	display: flex;
 	flex-direction: row;
 	align-items: center;
 	text-align: left;
-	
+
 	height: 24px;
 	padding: 5px 10px;
 	border-radius: 4px;

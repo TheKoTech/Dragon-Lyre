@@ -1,26 +1,22 @@
-import React, { forwardRef, useRef } from 'react'
-import './SearchBar.css'
-import { Search } from '../../assets/icons'
-import PaddedButton from '../common/PaddedButton'
+import React, { forwardRef, useRef } from 'react';
+import './SearchBar.css';
+import { Search } from '../../assets/icons';
+import PaddedButton from '../common/PaddedButton';
 // @ts-ignore
-import { useHotkey } from '../../hooks/useHotkey.tsx'
+import { useHotkey } from '../../hooks/useHotkey.tsx';
 
 export type SearchBarProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'type'> & {
-	value?: string,
-	onChange?: (value: string) => void,
-}
+	value?: string;
+	onChange?: (value: string) => void;
+};
 
 export const SearchBar = forwardRef(function (
 	{ value, onChange, placeholder, className, style, ...props }: SearchBarProps,
 	ref: React.ForwardedRef<HTMLInputElement>
 ) {
+	const ownRef: React.MutableRefObject<HTMLInputElement | null> = useRef(null);
 
-	const ownRef: React.MutableRefObject<HTMLInputElement | null> = useRef(null)
-
-	useHotkey(
-		{ key: `Escape` },
-		() => ownRef?.current?.contains(document.activeElement) && ownRef.current.blur()
-	);
+	useHotkey({ key: `Escape` }, () => ownRef?.current?.contains(document.activeElement) && ownRef.current.blur());
 
 	return (
 		<div
@@ -31,26 +27,18 @@ export const SearchBar = forwardRef(function (
 		>
 			<input
 				value={value}
-				onChange={e => onChange && onChange(e.target.value)}
-				ref={el => {
-					ownRef.current = el
-					if (ref && "current" in ref) {
-						ref.current = el
+				onChange={(e) => onChange && onChange(e.target.value)}
+				ref={(el) => {
+					ownRef.current = el;
+					if (ref && 'current' in ref) {
+						ref.current = el;
 					}
 				}}
 				type="text"
 				placeholder={placeholder || `Search...`}
 				{...props}
 			/>
-			{
-				value?.length
-					? <PaddedButton
-						iconName='CrossSmall'
-						onClick={() => onChange && onChange(``)}
-					/>
-					: <Search />
-			}
+			{value?.length ? <PaddedButton iconName="CrossSmall" onClick={() => onChange && onChange(``)} /> : <Search />}
 		</div>
-	)
-}
-)
+	);
+});

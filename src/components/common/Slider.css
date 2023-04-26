@@ -46,7 +46,7 @@
 	min-width: 100px;
 }
 
-.slider>input {
+.slider > input {
 	box-sizing: border-box;
 	-webkit-appearance: none;
 	appearance: none;
@@ -58,11 +58,11 @@
 	height: 100%;
 }
 
-.slider>input:hover {
+.slider > input:hover {
 	cursor: pointer;
 }
 
-.slider>input[disabled]:hover {
+.slider > input[disabled]:hover {
 	cursor: default;
 }
 

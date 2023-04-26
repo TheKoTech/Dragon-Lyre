@@ -47,7 +47,7 @@
 	flex-shrink: 999999;
 }
 
-.compact-titlebar__tabs>.padded-button label {
+.compact-titlebar__tabs > .padded-button label {
 	text-overflow: ellipsis;
 	white-space: nowrap;
 	overflow: hidden;

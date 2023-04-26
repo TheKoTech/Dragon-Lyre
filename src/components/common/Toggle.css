@@ -8,7 +8,7 @@
 	--slider-padding: 2px;
 }
 
-.toggle>input {
+.toggle > input {
 	position: absolute;
 	inset: 0;
 	opacity: 0;
@@ -19,7 +19,7 @@
 	border: none;
 }
 
-.toggle>.toggle__slider {
+.toggle > .toggle__slider {
 	position: absolute;
 	inset: 0;
 
@@ -29,26 +29,26 @@
 	cursor: pointer;
 }
 
-.toggle>.toggle__slider::before {
+.toggle > .toggle__slider::before {
 	content: '';
 	position: absolute;
 	inset: var(--slider-padding);
 	width: calc(50% - var(--slider-padding));
-	
+
 	transition: .12s ease;
 	border-radius: 100px;
 	background: var(--clr-base-100);
 }
 
-.toggle input:checked+.toggle__slider {
+.toggle input:checked + .toggle__slider {
 	background: var(--clr-blue);
 }
 
-.toggle input:checked+.toggle__slider::before {
+.toggle input:checked + .toggle__slider::before {
 	transform: translateX(100%);
 }
 
-.toggle input:focus-visible+.toggle__slider {
+.toggle input:focus-visible + .toggle__slider {
 	outline: var(--focus-outline);
 	outline-offset: 1px;
 }

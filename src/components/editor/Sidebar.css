@@ -28,10 +28,10 @@
 	user-select: none;
 }
 
-.sidebar__content>* {
+.sidebar__content > * {
 	margin-right: 5px;
 }
 
-.sidebar__content>*:last-child {
+.sidebar__content > *:last-child {
 	margin-bottom: 100px;
 }

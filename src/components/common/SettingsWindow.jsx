@@ -2,9 +2,7 @@ import React, { useEffect, useState } from 'react';
 import SettingsItem from './SettingsItem';
 import './SettingsWindow.css';
 
-
 export default function SettingsWindow({ initialSettings, onSaveQueued }) {
-
 	/** This store input values, not actual settings.
 	 * This additional layer of state is required to avoid rapid write file requests. */
 	const [settings, setSettings] = useState([]);
@@ -17,13 +15,8 @@ export default function SettingsWindow({ initialSettings, onSaveQueued }) {
 	 * @param {any} newValue the value of the
 	 * @param {string} settingName the name by which the value will be saved. */
 	const handleInput = (newValue, settingName) => {
-
-		setSettings(prevSettings =>
-			prevSettings.map((setting) =>
-				setting.name === settingName
-					? ({ ...setting, value: newValue })
-					: setting
-			)
+		setSettings((prevSettings) =>
+			prevSettings.map((setting) => (setting.name === settingName ? { ...setting, value: newValue } : setting))
 		);
 
 		setIsSaveQueued(true);
@@ -44,33 +37,33 @@ export default function SettingsWindow({ initialSettings, onSaveQueued }) {
 
 	return (
 		<div className="settings scrollable-y">
-			{ settings.map((props, i) =>
+			{settings.map((props, i) => (
 				<SettingsItem
-					key={ i }
-					{ ...props }
-					onInput={ handleInput }
-					onMouseUp={ () => {
+					key={i}
+					{...props}
+					onInput={handleInput}
+					onMouseUp={() => {
 						if (props.inputType !== `Text` && props.inputType !== `Number`) {
 							setIsMouseDown(false);
 						}
-					} }
-					onMouseDown={ () => {
+					}}
+					onMouseDown={() => {
 						if (props.inputType !== `Text` && props.inputType !== `Number`) {
 							setIsMouseDown(true);
 						}
-					} }
-					onBlur={ () => {
+					}}
+					onBlur={() => {
 						if (props.inputType === `Text` || props.inputType === `Number`) {
 							setIsFocusedOnInput(false);
 						}
-					} }
-					onFocus={ () => {
+					}}
+					onFocus={() => {
 						if (props.inputType === `Text` || props.inputType === `Number`) {
 							setIsFocusedOnInput(true);
 						}
-					} }
+					}}
 				/>
-			) }
+			))}
 		</div>
 	);
 }

@@ -11,7 +11,6 @@ import PaddedButton from '../common/PaddedButton';
  * @param {function()} EffectsListItem.onDelete - called on effect Delete
  * @param {function(number, number)} EffectsListItem.onReorder */
 export default function EffectListItem({ index, name, onReorder, onToggle, onDelete, ...props }) {
-
 	const ref = useRef(null);
 
 	function handleDelete(e) {
@@ -22,7 +21,6 @@ export default function EffectListItem({ index, name, onReorder, onToggle, onDel
 	const [, dropRef] = useDrop({
 		accept: ddTypes.EDITOR_EFFECT,
 		hover: (item, monitor) => {
-
 			if (!ref.current) return;
 
 			const dragIndex = item.currentIndex;
@@ -61,23 +59,20 @@ export default function EffectListItem({ index, name, onReorder, onToggle, onDel
 	const [{ isDragging }, dragRef] = useDrag({
 		type: ddTypes.EDITOR_EFFECT,
 		item: () => ({ currentIndex: index, initialIndex: index }),
-		collect: monitor => ({ isDragging: monitor.isDragging() })
+		collect: (monitor) => ({ isDragging: monitor.isDragging() })
 	});
 
 	dragRef(dropRef(ref));
 	return (
 		<a
 			className="sound-effects-item"
-			onClick={ () => onToggle }
-			style={ { opacity: isDragging ? 0 : 1 } }
-			ref={ ref }
-			{ ...props }
+			onClick={() => onToggle}
+			style={{ opacity: isDragging ? 0 : 1 }}
+			ref={ref}
+			{...props}
 		>
-			<span> { name } </span>
-			<PaddedButton
-				iconName={ `Cross` }
-				onClick={ handleDelete }
-			/>
+			<span> {name} </span>
+			<PaddedButton iconName={`Cross`} onClick={handleDelete} />
 		</a>
 	);
 }
