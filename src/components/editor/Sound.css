@@ -114,7 +114,6 @@
 .sound__params .play-button__progress-bar circle {
 	stroke-width: 10px;
 	stroke: var(--clr-blue);
-	stroke-dashoffset: calc(345.575 - 345.575 * var(--progress-bar-percentage, 1));
 	stroke-linecap: round;
 	transform: rotateZ(-90deg) translateX(-100%);
 }

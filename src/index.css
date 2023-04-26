@@ -211,7 +211,7 @@ input {
 }
 
 :focus-visible {
-	outline: var(--focus-ouitline);
+	outline: var(--focus-outline);
 	outline-offset: 1px;
 	transition: var(--focus-transition);
 }

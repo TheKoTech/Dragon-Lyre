@@ -86,7 +86,7 @@
 }
 
 .compact-row-btn .swap-button__alt {
-	transition-delay: 0;
+	transition-delay: 0ms;
 	opacity: 0;
 }
 
