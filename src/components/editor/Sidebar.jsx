@@ -132,6 +132,7 @@ function SceneSidebar({ width, tab, sidebarSoundHandlers, searchRef }) {
 				value={searchQuery}
 				className="sidebar__search"
 				onChange={(value) => setSearchQuery(value)}
+				ref={searchRef}
 			/>
 			<div className="sidebar__content scrollable-y">
 				{tab === 'sounds'
