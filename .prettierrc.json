@@ -1,0 +1,13 @@
+{
+	"arrowParens": "always",
+	"semi": true,
+	"singleQuote": true,
+	"jsxSingleQuote": false,
+	"trailingComma": "none",
+	"bracketSpacing": true,
+	"bracketSameLine": false,
+	"htmlWhitespaceSensitivity": "css",
+	"endOfLine": "auto",
+	"useTabs": true,
+	"printWidth": 120
+}
