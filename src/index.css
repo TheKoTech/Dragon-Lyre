@@ -170,6 +170,7 @@ h3 {
 
 button,
 input {
+	padding: 0;
 	background: transparent;
 	border: none;
 	font: inherit;

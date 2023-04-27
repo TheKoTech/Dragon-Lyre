@@ -31,11 +31,11 @@ type SwapButtonProps = {
 
 function SwapButton({ text, alt, onClick }: SwapButtonProps) {
 	return (
-		<div className="swap-button" onClick={onClick}>
+		<button className="swap-button" onClick={onClick}>
 			<div className="swap-button__content">
 				<div className="swap-button__text">{text}</div>
 				<div className="swap-button__alt">{alt}</div>
 			</div>
-		</div>
+		</button>
 	);
 }

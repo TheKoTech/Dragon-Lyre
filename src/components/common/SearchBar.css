@@ -27,11 +27,11 @@
 	user-select: none;
 }
 
-.searchbar input:focus {
+.searchbar input:focus-visible {
 	outline: none;
 }
 
-.searchbar:focus-within {
+.searchbar:has(input:focus-visible) {
 	outline: var(--focus-outline);
 	transition: var(--focus-transition);
 	outline-offset: 1px;
