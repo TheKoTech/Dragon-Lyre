@@ -6,7 +6,11 @@
 	-webkit-app-region: no-drag;
 }
 
-.padded-button__content:focus-visible {
+.padded-button:focus {
+	outline: none;
+}
+
+.padded-button:focus-visible .padded-button__content {
 	outline: var(--focus-outline);
 	outline-offset: 1px;
 	transition: var(--focus-transition);
@@ -22,7 +26,7 @@
 	margin: 3px;
 	border-radius: 5px;
 	line-height: 1em;
-	font-size: .9rem;
+	font-size: 0.9rem;
 	align-items: center;
 	justify-content: start;
 	box-sizing: border-box;

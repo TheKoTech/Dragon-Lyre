@@ -9,7 +9,7 @@ import EditorTitlebar from './EditorTitlebar';
 import { ArrowDrag, SoundLarge } from '../../assets/icons';
 
 import { ddTypes, getNewId, getSetting, soundDefaults } from './constants';
-import { useHotkey } from '../../hooks/useHotkey.tsx';
+import { useGlobalHotkey } from '../../hooks/useGlobalHotkey.tsx';
 
 function Editor({ titlebarHandlers, editorHandlers, sidebarSoundHandlers }) {
 	// ========================================
@@ -80,21 +80,21 @@ function Editor({ titlebarHandlers, editorHandlers, sidebarSoundHandlers }) {
 	/** @type React.MutableRefObject<HTMLInputElement> | null */
 	const searchRef = useRef(null);
 
-	useHotkey({ key: `KeyF`, ctrlKey: true }, () => searchRef?.current && searchRef.current.focus());
+	useGlobalHotkey({ key: `KeyF`, ctrlKey: true }, () => searchRef?.current && searchRef.current.focus());
 
-	useHotkey({ key: `KeyB`, ctrlKey: true }, () => setSidebarShown((val) => !val));
+	useGlobalHotkey({ key: `KeyB`, ctrlKey: true }, () => setSidebarShown((val) => !val));
 
-	useHotkey({ key: `Digit1`, altKey: true }, () => {
+	useGlobalHotkey({ key: `Digit1`, altKey: true }, () => {
 		setSidebarTab(`sounds`);
 		setSidebarShown(true);
 	});
 
-	useHotkey({ key: `Digit2`, altKey: true }, () => {
+	useGlobalHotkey({ key: `Digit2`, altKey: true }, () => {
 		setSidebarTab(`effects`);
 		setSidebarShown(true);
 	});
 
-	useHotkey({ key: `Digit3`, altKey: true }, () => {
+	useGlobalHotkey({ key: `Digit3`, altKey: true }, () => {
 		setSidebarTab(`templates`);
 		setSidebarShown(true);
 	});

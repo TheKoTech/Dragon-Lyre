@@ -6,7 +6,7 @@ import './ScenesModal.css';
 // @ts-ignore
 import { SearchBar } from '../../common/SearchBar.tsx';
 // @ts-ignore
-import { useHotkey } from '../../../hooks/useHotkey.tsx';
+import { useGlobalHotkey } from '../../../hooks/useGlobalHotkey.tsx';
 
 enum Tab {
 	All,
@@ -19,7 +19,7 @@ export const ScenesModal = () => {
 	const [searchQuery, setSearchQuery] = useState(``);
 	const searchRef = useRef<HTMLInputElement>(null);
 
-	useHotkey({ key: 'KeyF', ctrlKey: true }, () => searchRef?.current && searchRef.current.focus());
+	useGlobalHotkey({ key: 'KeyF', ctrlKey: true }, () => searchRef?.current && searchRef.current.focus());
 
 	return (
 		<div className="scenes-modal">
