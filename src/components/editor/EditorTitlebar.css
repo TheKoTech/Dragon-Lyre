@@ -3,7 +3,7 @@
 	display: flex;
 	height: 36px;
 	align-items: stretch;
-	justify-content: start;
+	justify-content: flex-start;
 
 	background: var(--clr-base-25);
 
