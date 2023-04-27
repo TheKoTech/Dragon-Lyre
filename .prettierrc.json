@@ -9,5 +9,19 @@
 	"htmlWhitespaceSensitivity": "css",
 	"endOfLine": "auto",
 	"useTabs": true,
-	"printWidth": 120
+	"printWidth": 120,
+	"overrides": [
+		{
+			"files": [
+				"src/hooks/*",
+				"src/helpers/*",
+				"src/components/common/SearchBar.tsx",
+				"src/components/common/PaddedButton.jsx",
+				"*.css"
+			],
+			"options": {
+				"printWidth": 80
+			}
+		}
+	]
 }

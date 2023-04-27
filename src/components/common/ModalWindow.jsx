@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import PaddedButton from './PaddedButton';
 import './ModalWindow.css';
-import { useHotkey } from '../../hooks/useHotkey.tsx';
+import { useGlobalHotkey } from '../../hooks/useGlobalHotkey.tsx';
 
 export default function ModalWindow({ onClose, width, title, children }) {
 	/** @type React.MutableRefObject<HTMLDivElement> */
@@ -25,12 +25,12 @@ export default function ModalWindow({ onClose, width, title, children }) {
 		wrapperRef.current && wrapperRef.current.focus();
 	}, []);
 
-	useHotkey({ key: `Escape` }, onClose);
+	useGlobalHotkey({ key: `Escape` }, onClose);
 
 	return (
 		<div className="modal">
 			<div className="modal__overlay" />
-			<div className="modal__content" ref={wrapperRef} style={{ width: width ? width : 1400 }} tabIndex={0}>
+			<div className="modal__content" ref={wrapperRef} style={{ width: width ? width : 1400 }}>
 				<PaddedButton onClick={onClose} iconName="Cross" />
 				<h1>{title}</h1>
 				{children}
