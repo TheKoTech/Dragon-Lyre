@@ -36,9 +36,10 @@
 }
 
 .sidebar-sound__tags > .tag {
-	padding: 2px 5px;
+	padding: 1px 7px;
 	border-radius: 4px;
 	cursor: pointer;
+	border: 1px solid;
 }
 
 .tag--green {

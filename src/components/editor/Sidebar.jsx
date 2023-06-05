@@ -141,12 +141,6 @@ function SceneSidebar({ width, tab, sidebarSoundHandlers, searchRef }) {
 								key={i}
 								{...props}
 								// todo: read tags from a file
-								tags={[
-									{
-										label: 'Tag',
-										color: 'gray'
-									}
-								]}
 								sidebarSoundHandlers={sidebarSoundHandlers}
 							/>
 					  ))

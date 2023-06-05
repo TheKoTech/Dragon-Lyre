@@ -17,6 +17,7 @@
 				"src/helpers/*",
 				"src/components/common/SearchBar.tsx",
 				"src/components/common/PaddedButton.jsx",
+				"src/components/editor/SidebarSound.jsx",
 				"*.css"
 			],
 			"options": {
