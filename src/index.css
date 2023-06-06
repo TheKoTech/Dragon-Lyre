@@ -1,108 +1,111 @@
 @font-face {
 	font-family: Nunito;
-	src: url('assets/fonts/Nunito-ExtraLight.ttf') format("truetype");
+	src: url('assets/fonts/Nunito-ExtraLight.ttf') format('truetype');
 	font-weight: 200;
 }
 
 @font-face {
 	font-family: Nunito;
-	src: url('assets/fonts/Nunito-ExtraLightItalic.ttf') format("truetype");
+	src: url('assets/fonts/Nunito-ExtraLightItalic.ttf') format('truetype');
 	font-weight: 200;
 	font-style: italic;
 }
 
 @font-face {
 	font-family: Nunito;
-	src: url('assets/fonts/Nunito-Light.ttf') format("truetype");
+	src: url('assets/fonts/Nunito-Light.ttf') format('truetype');
 	font-weight: 300;
 }
 
 @font-face {
 	font-family: Nunito;
-	src: url('assets/fonts/Nunito-LightItalic.ttf') format("truetype");
+	src: url('assets/fonts/Nunito-LightItalic.ttf') format('truetype');
 	font-weight: 300;
 	font-style: italic;
 }
 
 @font-face {
 	font-family: Nunito;
-	src: url('assets/fonts/Nunito-Regular.ttf') format("truetype");
+	src: url('assets/fonts/Nunito-Regular.ttf') format('truetype');
 	font-weight: 400;
 }
 
 @font-face {
 	font-family: Nunito;
-	src: url('assets/fonts/Nunito-Italic.ttf') format("truetype");
+	src: url('assets/fonts/Nunito-Italic.ttf') format('truetype');
 	font-weight: 400;
 	font-style: italic;
 }
 
 @font-face {
 	font-family: Nunito;
-	src: url('assets/fonts/Nunito-Medium.ttf') format("truetype");
+	src: url('assets/fonts/Nunito-Medium.ttf') format('truetype');
 	font-weight: 500;
 }
 
 @font-face {
 	font-family: Nunito;
-	src: url('assets/fonts/Nunito-MediumItalic.ttf') format("truetype");
+	src: url('assets/fonts/Nunito-MediumItalic.ttf') format('truetype');
 	font-weight: 500;
 	font-style: italic;
 }
 
 @font-face {
 	font-family: Nunito;
-	src: url('assets/fonts/Nunito-SemiBold.ttf') format("truetype");
+	src: url('assets/fonts/Nunito-SemiBold.ttf') format('truetype');
 	font-weight: 600;
 }
 
 @font-face {
 	font-family: Nunito;
-	src: url('assets/fonts/Nunito-SemiBoldItalic.ttf') format("truetype");
+	src: url('assets/fonts/Nunito-SemiBoldItalic.ttf') format('truetype');
 	font-weight: 600;
 	font-style: italic;
 }
 
 @font-face {
 	font-family: Nunito;
-	src: url('assets/fonts/Nunito-Bold.ttf') format("truetype");
+	src: url('assets/fonts/Nunito-Bold.ttf') format('truetype');
 	font-weight: 700;
 }
 
 @font-face {
 	font-family: Nunito;
-	src: url('assets/fonts/Nunito-BoldItalic.ttf') format("truetype");
+	src: url('assets/fonts/Nunito-BoldItalic.ttf') format('truetype');
 	font-weight: 700;
 	font-style: italic;
 }
 
 @font-face {
 	font-family: Nunito;
-	src: url('assets/fonts/Nunito-ExtraBold.ttf') format("truetype");
+	src: url('assets/fonts/Nunito-ExtraBold.ttf') format('truetype');
 	font-weight: 800;
 }
 
 @font-face {
 	font-family: Nunito;
-	src: url('assets/fonts/Nunito-ExtraBoldItalic.ttf') format("truetype");
+	src: url('assets/fonts/Nunito-ExtraBoldItalic.ttf') format('truetype');
 	font-weight: 800;
 	font-style: italic;
 }
 
 @font-face {
 	font-family: Nunito;
-	src: url('assets/fonts/Nunito-Black.ttf') format("truetype");
+	src: url('assets/fonts/Nunito-Black.ttf') format('truetype');
 	font-weight: 900;
 }
 
 @font-face {
 	font-family: Nunito;
-	src: url('assets/fonts/Nunito-BlackItalic.ttf') format("truetype");
+	src: url('assets/fonts/Nunito-BlackItalic.ttf') format('truetype');
 	font-weight: 900;
 	font-style: italic;
 }
 
-html, body, #root, .App {
+html,
+body,
+#root,
+.App {
 	overflow: visible;
 	position: relative;
 	width: 100%;
@@ -110,7 +113,6 @@ html, body, #root, .App {
 	max-width: 100%;
 	max-height: 100%;
 }
-
 
 body {
 	margin: 0;
@@ -131,15 +133,15 @@ body {
 	--clr-red: rgb(255 69 69);
 	--clr-blue: rgb(21 115 255);
 	--clr-yellow: rgb(224 188 0);
-	--clr-border: rgb(255 255 255 / .1);
-	--clr-highlight: rgb(255 255 255 / .1);
-	--clr-highlight-2: rgb(255 255 255 / .2);
-	--clr-darken: rgb(0 0 0 / .1);
-	--clr-darken-2: rgb(0 0 0 / .3);
+	--clr-border: rgb(255 255 255 / 0.1);
+	--clr-highlight: rgb(255 255 255 / 0.1);
+	--clr-highlight-2: rgb(255 255 255 / 0.2);
+	--clr-darken: rgb(0 0 0 / 0.1);
+	--clr-darken-2: rgb(0 0 0 / 0.3);
 
 	--focus-outline: 3px solid var(--clr-blue);
 	--focus-transition: outline-width 80ms ease-out;
-	--shadow-normal: 0 8px 8px rgb(0 0 0 / .2);
+	--shadow-normal: 0 8px 8px rgb(0 0 0 / 0.2);
 
 	--font-size-h1: 1.75rem;
 	--font-size-h2: 1.375rem;

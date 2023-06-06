@@ -34,7 +34,7 @@
 	box-sizing: border-box;
 }
 
-.sound__title > input[type="text"] {
+.sound__title > input[type='text'] {
 	border: none;
 	background: none;
 	color: var(--clr-text-normal);
@@ -43,8 +43,8 @@
 .sound__params {
 	display: grid;
 	grid-template-areas:
-		"play-button volume mute"
-		"play-button interval loop";
+		'play-button volume mute'
+		'play-button interval loop';
 	grid-template-columns: 60px 1fr auto;
 	grid-template-rows: 1fr auto auto;
 	gap: 4px 10px;
@@ -97,7 +97,7 @@
 	left: 50%;
 	top: 50%;
 	translate: -35% -50%;
-	filter: invert() brightness(.8);
+	filter: invert() brightness(0.8);
 }
 
 .sound__params .play-button.active svg:first-child {

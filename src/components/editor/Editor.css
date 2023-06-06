@@ -1,8 +1,8 @@
 .editor {
 	display: grid;
 	grid-template-areas:
-		"titlebar titlebar"
-		"sidebar editor-content";
+		'titlebar titlebar'
+		'sidebar editor-content';
 	grid-template-columns: auto 1fr;
 	grid-template-rows: auto 1fr;
 	box-sizing: border-box;
@@ -62,7 +62,7 @@
 	align-content: center;
 	justify-content: center;
 	flex-direction: column;
-	gap: 14px
+	gap: 14px;
 }
 
 .editor-content__sounds-list.empty h2 {

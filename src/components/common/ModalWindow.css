@@ -10,7 +10,7 @@
 	background: var(--clr-base-00);
 	position: absolute;
 	inset: 0;
-	opacity: .85;
+	opacity: 0.85;
 	z-index: 5001;
 }
 

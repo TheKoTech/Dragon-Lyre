@@ -112,7 +112,7 @@ function Sound({ id, name, volume, minInterval, maxInterval, isPlaying, effects,
 			soundHandlers.onSoundIntervalChange(id, value[0], value[1]);
 		}
 		if (intervalTypes[intervalType] === `single`) {
-			setIntervalType(0);
+			setIntervalType(1);
 			setInterval((prevInterval) => [prevInterval[0] < value ? prevInterval[0] : value, value]);
 			soundHandlers.onSoundIntervalChange(id, value, value);
 		}
@@ -204,8 +204,22 @@ function PlayButton({ isPlaying, onClick }) {
 		<button className={`play-button${isPlaying ? ` active` : ``}`} onClick={onClick}>
 			{isPlaying ? <Pause /> : <Play />}
 			<svg className="play-button__progress-bar" viewBox="0 0 100 100">
-				<circle r="55" cx="50" cy="50" fill="transparent" strokeDasharray="345.575" strokeDashoffset="0" />
-				<circle r="55" cx="50" cy="50" fill="transparent" strokeDasharray="345.575" strokeDashoffset="0" />
+				<circle
+					r="55"
+					cx="50"
+					cy="50"
+					fill="transparent"
+					strokeDasharray="345.575"
+					strokeDashoffset={isPlaying ? '0' : '345.575'}
+				/>
+				<circle
+					r="55"
+					cx="50"
+					cy="50"
+					fill="transparent"
+					strokeDasharray="345.575"
+					strokeDashoffset={isPlaying ? '0' : '345.575'}
+				/>
 			</svg>
 		</button>
 	);

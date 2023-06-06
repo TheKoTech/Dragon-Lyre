@@ -93,7 +93,8 @@
 	background: var(--clr-blue);
 }
 
-:is(.slider, .double-slider).disabled :is(.slider-track-fill, .range-slider__range) {
+:is(.slider, .double-slider).disabled
+	:is(.slider-track-fill, .range-slider__range) {
 	background: var(--clr-highlight-2);
 }
 

@@ -22,7 +22,7 @@
 
 	font-weight: normal;
 	overflow: hidden;
-	letter-spacing: .01em;
+	letter-spacing: 0.01em;
 	line-height: 1.2;
 	/* max-height: 1.2em; */
 }
@@ -32,27 +32,5 @@
 	gap: 5px;
 	margin-top: 5px;
 
-	font-size: .8em;
-}
-
-.sidebar-sound__tags > .tag {
-	padding: 1px 7px;
-	border-radius: 4px;
-	cursor: pointer;
-	border: 1px solid;
-}
-
-.tag--green {
-	background: rgba(36, 255, 7, 0.25);
-	color: rgba(151, 255, 137, 0.8);
-}
-
-.tag--orange {
-	background: rgba(255, 198, 41, 0.25);
-	color: rgba(255, 221, 110, 0.8);
-}
-
-.tag--gray {
-	background: dimgray;
-	color: whitesmoke;
+	font-size: 0.8em;
 }

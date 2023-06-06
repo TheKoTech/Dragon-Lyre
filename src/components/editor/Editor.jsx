@@ -327,14 +327,11 @@ function Editor({ titlebarHandlers, editorHandlers, sidebarSoundHandlers }) {
 				sidebarSoundHandlers={sidebarSoundHandlers}
 				searchRef={searchRef}
 			/>
-			<EditorContent
-				dropRef={dropRef}
-				style={{ outline: isOver ? 'solid green 3px' : '' }} // placeholder
-			>
+			<EditorContent dropRef={dropRef} style={{ opacity: isOver ? '.6' : '1' }}>
 				<input
 					className="editor-content__title"
 					type="text"
-					value={sceneName}
+					value={'Cheerful Tavern'}
 					placeholder={'Type name of scene here'}
 					onChange={(e) => handleSceneNameChange(e.target.value)}
 				/>

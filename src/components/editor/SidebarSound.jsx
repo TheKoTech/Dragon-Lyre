@@ -1,22 +1,12 @@
 import React, { useState } from 'react';
 import { useDrag } from 'react-dnd';
+import { Tag } from '../common/Tag';
 import './SidebarSound.css';
 
 import { ddTypes } from './constants.js';
 
-function Tag({ label, color }) {
-	return (
-		<div
-			className="tag"
-			style={{ background: `${color}52`, borderColor: `${color}52` }}
-		>
-			{label}
-		</div>
-	);
-}
-
 /** This is the SceneSidebar's list item the user can drag onto the scene. */
-function SidebarSound({ name, extension, sidebarSoundHandlers }) {
+function SidebarSound({ name, extension, sidebarSoundHandlers, isTagPicked }) {
 	const tags = [];
 
 	if (
@@ -181,7 +171,23 @@ function SidebarSound({ name, extension, sidebarSoundHandlers }) {
 			ref={dragRef}
 			style={{
 				opacity: isDragging ? 0 : 1,
-				outline: isPlaying ? `3px solid var(--clr-blue)` : ``
+				outline: isPlaying ? `3px solid var(--clr-blue)` : ``,
+				display:
+					isTagPicked &&
+					[
+						'Burning wood',
+						'Campfire chatting',
+						'Campfire cracks',
+						'Crickets',
+						'Fireplace',
+						'Kitchen in another room',
+						'Kitchen',
+						'Library',
+						'People talking',
+						'Reading books'
+					].find((elem) => elem !== name)
+						? 'none'
+						: undefined
 			}}
 			onClick={handlePlay}
 		>

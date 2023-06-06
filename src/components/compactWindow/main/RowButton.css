@@ -45,7 +45,7 @@
 	grid-area: primary;
 }
 
-.swap-button:focus-visible	 {
+.swap-button:focus-visible {
 	outline: none;
 }
 

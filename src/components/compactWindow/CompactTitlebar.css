@@ -8,7 +8,7 @@
 
 .compact-titlebar__title {
 	flex-shrink: 0;
-	margin: 0 .4em;
+	margin: 0 0.4em;
 }
 
 .compact-titlebar__separator {

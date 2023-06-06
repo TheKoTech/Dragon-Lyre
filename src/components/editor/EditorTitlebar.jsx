@@ -60,18 +60,16 @@ function EditorTitlebar({ sidebarTab, sidebarWidth, sidebarShown, titlebarHandle
 					tooltipDirection={`bottom`}
 				/>
 				<PaddedButton
-					iconName="Temp"
+					iconName="Add"
 					onClick={titlebarHandlers.onSceneClear}
 					tooltip={`New scene`}
 					tooltipDirection={`bottom`}
-					label={`New scene`}
 				/>
 				<PaddedButton
 					iconName="EnterCompact"
 					onClick={titlebarHandlers.handleCreateCompactWindow}
 					tooltip={`Enter compact mode`}
 					tooltipDirection={`bottom`}
-					label={`Compact mode`}
 				/>
 			</div>
 			<WindowControls />

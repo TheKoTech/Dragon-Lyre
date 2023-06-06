@@ -1,0 +1,25 @@
+.tag {
+	padding: 1px 7px;
+	border-radius: 4px;
+	cursor: pointer;
+	border: 1px solid;
+	font-size: .8rem;
+	user-select: none;
+	width: fit-content;
+	max-height: 22px;
+	min-height: 22px;
+	box-sizing: border-box;
+}
+
+.tag--closable {
+	padding: 0 2px 0 7px;
+	display: flex;
+	gap: 3px;
+	flex-direction: row;
+	align-items: center;
+}
+
+.tag--closable > svg:hover {
+	background: var(--clr-highlight-2);
+	border-radius: 3px;
+}

@@ -1,3 +1,4 @@
+export { ReactComponent as Add } from './icons/add.svg';
 export { ReactComponent as Arrow } from './icons/arrow.svg';
 export { ReactComponent as ArrowDrag } from './icons/arrow-dnd.svg';
 export { ReactComponent as Clock } from './icons/clock.svg';

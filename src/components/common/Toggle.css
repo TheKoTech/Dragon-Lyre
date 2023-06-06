@@ -25,7 +25,7 @@
 
 	border-radius: 100px;
 	background: var(--clr-base-35);
-	transition: background .2s ease-out, var(--focus-transition);
+	transition: background 0.2s ease-out, var(--focus-transition);
 	cursor: pointer;
 }
 
@@ -35,7 +35,7 @@
 	inset: var(--slider-padding);
 	width: calc(50% - var(--slider-padding));
 
-	transition: .12s ease;
+	transition: 0.12s ease;
 	border-radius: 100px;
 	background: var(--clr-base-100);
 }
