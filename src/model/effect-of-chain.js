@@ -1,5 +1,6 @@
 import { EchoNode } from './effects/echo-node';
 import { DistortionNode } from './effects/distortion-node';
+import { TremoloNode } from './effects/tremolo-node';
 
 /** @class
  * @public
@@ -89,4 +90,14 @@ function DistortionNodeFactory(audioContext) {
 	let waveShaperNode = audioContext.createWaveShaper();
 	DistortionNode.call(waveShaperNode, audioContext);
 	return waveShaperNode;
+}
+
+AudioContext.prototype['createTremolo'] = function () {
+	return TremoloNodeFactory(this);
+};
+
+function TremoloNodeFactory(audioContext) {
+	let gainNode = audioContext.createGain();
+	TremoloNode.call(gainNode, audioContext);
+	return gainNode;
 }
