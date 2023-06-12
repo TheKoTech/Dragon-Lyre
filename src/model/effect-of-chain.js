@@ -2,6 +2,7 @@ import { EchoNode } from './effects/echo-node';
 import { DistortionNode } from './effects/distortion-node';
 import { TremoloNode } from './effects/tremolo-node';
 import { SpatializationNode } from './effects/spatialization-node';
+import { ReverberationNode } from './effects/reverberation';
 
 /** @class
  * @public
@@ -111,4 +112,14 @@ function SpatializationNodeFactory(audioContext) {
 	let pannerNode = audioContext.createPanner();
 	SpatializationNode.call(pannerNode, audioContext);
 	return pannerNode;
+}
+
+AudioContext.prototype['createReverberation'] = function () {
+	return ReverberationNodeFactory(this);
+};
+
+function ReverberationNodeFactory(audioContext) {
+	let convolverNode = audioContext.createConvolver();
+	ReverberationNode.call(convolverNode, audioContext);
+	return convolverNode;
 }

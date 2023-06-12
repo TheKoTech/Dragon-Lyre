@@ -35,7 +35,11 @@ process.once('loaded', () => {
 			return ipcRenderer.invoke('file:read-file', '', 'settings.json');
 		},
 
-		/** @param {'scenes'} folder
+		readImpulseFile: () => {
+			return ipcRenderer.invoke('file:read-impulse-file');
+		},
+
+		/** @param {"scenes"} folder
 		 *  @param {string} fileName
 		 *  @param {string} data */
 		writeFile: (folder, fileName, data) => {

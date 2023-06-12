@@ -5,15 +5,15 @@ const {
 	DEV_URL,
 	PROD_URL,
 	ROUTES
-} = require('./constants.js');
+} = require("./constants.js");
 
-const { app, BrowserWindow, ipcMain } = require('electron');
-const path = require('path');
-const localShortcut = require('electron-localshortcut');
-const { readdir, readFile, writeFile, rename } = require('node:fs/promises');
-const { existsSync, mkdirSync, readFileSync, writeFileSync } = require('fs');
+const { app, BrowserWindow, ipcMain } = require("electron");
+const path = require("path");
+const localShortcut = require("electron-localshortcut");
+const { readdir, readFile, writeFile, rename } = require("node:fs/promises");
+const { existsSync, mkdirSync, readFileSync, writeFileSync } = require("fs");
 
-const appDataFolder = `${ app.getPath('appData') }\\Dragon Lyre\\`;
+const appDataFolder = `${ app.getPath("appData") }\\Dragon Lyre\\`;
 let projectFolder = `${ app.getAppPath() }\\`;
 const windowConfig = {
 	width: undefined,
@@ -237,6 +237,14 @@ ipcMain.handle('file:read-file', (event, folderName, fileName) => {
 	});
 });
 
+ipcMain.handle('file:read-impulse-file', () => {
+	const filePath = `${projectFolder}src/model/effects/ir_rev_short.wav`;
+
+	return readFile(filePath, { encoding: 'base64' }).catch((error) => {
+		console.error(error);
+	});
+});
+
 ipcMain.handle('file:write-file', (event, folderName, fileName, data) => {
 	const filePath = `${appDataFolder}${folderName}\\${fileName}`;
 	return writeFile(filePath, data, { encoding: 'utf-8' }).catch((error) => {
@@ -244,9 +252,9 @@ ipcMain.handle('file:write-file', (event, folderName, fileName, data) => {
 	});
 });
 
-ipcMain.handle('file:rename-file', (event, oldName, newName) => {
+ipcMain.handle("file:rename-file", (event, oldName, newName) => {
 	return rename(oldName, newName).catch((error) => {
-		if (error.code === 'ENOENT') {
+		if (error.code === "ENOENT") {
 			return null;
 		}
 		console.error(error);
