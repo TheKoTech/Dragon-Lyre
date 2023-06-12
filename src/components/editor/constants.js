@@ -12,7 +12,9 @@ export const effectDefaults = {
 	DISTORTION_K: 50,
 
 	TREMOLO_FREQUENCY: 5,
-	TREMOLO_INTENSITY: 0.3
+	TREMOLO_INTENSITY: 0.3,
+
+	SPATIAL_DISTANCE: 1.5
 };
 
 export const ddTypes = {
@@ -23,7 +25,7 @@ export const ddTypes = {
 	SIDEBAR_SCENE: 'sidebar_scene'
 };
 
-export const effectList = ['Echo', 'Distortion', 'Tremolo'];
+export const effectList = ['Echo', 'Distortion', 'Tremolo', 'Spatialization', 'Reverberation'];
 
 /** @param {{id: number}[]} list
  * @return {number} */

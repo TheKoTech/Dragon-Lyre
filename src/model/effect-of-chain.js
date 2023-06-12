@@ -1,6 +1,7 @@
 import { EchoNode } from './effects/echo-node';
 import { DistortionNode } from './effects/distortion-node';
 import { TremoloNode } from './effects/tremolo-node';
+import { SpatializationNode } from './effects/spatialization-node';
 
 /** @class
  * @public
@@ -49,14 +50,14 @@ export default class EffectOfChain {
 	 * @returns {AudioNode} */
 	createNode() {
 		const node = window.audioContext[`create${this.name}`](this.options);
-		Object.defineProperty(this, 'node', { value: node });
+		Object.defineProperty(this, 'node', { value: node, configurable: true });
 	}
 
 	/** Delete the effect {@link AudioNode}. */
 	deleteNode() {
 		if (this.node) {
 			this.node.disconnect();
-			Object.defineProperty(this, 'node', { value: undefined });
+			Object.defineProperty(this, 'node', { value: undefined, configurable: true });
 		}
 	}
 
@@ -100,4 +101,14 @@ function TremoloNodeFactory(audioContext) {
 	let gainNode = audioContext.createGain();
 	TremoloNode.call(gainNode, audioContext);
 	return gainNode;
+}
+
+AudioContext.prototype['createSpatialization'] = function () {
+	return SpatializationNodeFactory(this);
+};
+
+function SpatializationNodeFactory(audioContext) {
+	let pannerNode = audioContext.createPanner();
+	SpatializationNode.call(pannerNode, audioContext);
+	return pannerNode;
 }
