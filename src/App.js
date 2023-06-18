@@ -53,11 +53,9 @@ function App() {
 
 	/** @param {Object[]} newSettings New settings to save. */
 	function handleSettingsSave(newSettings) {
-		const newConfig = Object.fromEntries(newSettings.map((setting) => [setting.name, setting.value]));
-		window.settings = newConfig;
 		setSettings(newSettings);
 
-		const configJson = JSON.stringify(newConfig);
+		const configJson = JSON.stringify(newSettings);
 		// Add a checkmark animation in then block.
 		window['fileAPI'].writeSettingsFile(configJson).then();
 	}
