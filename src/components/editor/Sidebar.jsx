@@ -198,7 +198,11 @@ function SceneSidebar({ width, tab, sidebarSoundHandlers, searchRef }) {
 					: null}
 				{tab === 'effects'
 					? searchedEffectsList.map((prop, i) => (
-							<SidebarEffect key={i} {...prop} effect={prop} />
+							<SidebarEffect
+								key={i}
+								{...prop}
+								effect={prop}
+							/>
 					  ))
 					: null}
 				{tab === 'templates'

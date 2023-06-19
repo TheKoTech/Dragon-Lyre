@@ -56,7 +56,7 @@ function SidebarSound({ name, extension, sidebarSoundHandlers, isTagPicked }) {
 		tags.push({ label: 'City', color: '#28F2FF' });
 	}
 
-	const [tagged, setTagged] = useState(false);
+	let tagged = false;
 
 	if (
 		[
@@ -73,12 +73,10 @@ function SidebarSound({ name, extension, sidebarSoundHandlers, isTagPicked }) {
 		].find((fileName) => fileName === name)
 	) {
 		if (isTagPicked && !tagged) {
-			setTagged(true);
+			tagged = true;
 		}
 		tags.push({ label: 'Downtime', color: '#288BFF' });
 	}
-
-	console.log(tagged);
 
 	if (['Carriages'].find((fileName) => fileName === name)) {
 		tags.push({ label: 'Journey', color: '#FFD028' });
@@ -176,6 +174,8 @@ function SidebarSound({ name, extension, sidebarSoundHandlers, isTagPicked }) {
 	if (isTagPicked && !tagged) {
 		displayStyle = 'none';
 	}
+
+	console.log(name, displayStyle, tagged);
 
 	return (
 		<div
