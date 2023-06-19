@@ -175,8 +175,6 @@ function SidebarSound({ name, extension, sidebarSoundHandlers, isTagPicked }) {
 		displayStyle = 'none';
 	}
 
-	console.log(name, displayStyle, tagged);
-
 	return (
 		<div
 			className={`sidebar-sound`}

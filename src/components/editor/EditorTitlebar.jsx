@@ -20,7 +20,7 @@ function EditorTitlebar({ sidebarTab, sidebarWidth, sidebarShown, titlebarHandle
 					onClick={() => {
 						titlebarHandlers.onTabChoose('sounds');
 					}}
-					tooltip={`Sounds`}
+					tooltip={`Sounds (Alt + 1)`}
 					tooltipDirection={`bottom`}
 					active={sidebarTab === `sounds` && sidebarShown}
 				/>
@@ -29,7 +29,7 @@ function EditorTitlebar({ sidebarTab, sidebarWidth, sidebarShown, titlebarHandle
 					onClick={() => {
 						titlebarHandlers.onTabChoose('effects');
 					}}
-					tooltip={`Effects`}
+					tooltip={`Effects (Alt + 2)`}
 					tooltipDirection={`bottom`}
 					active={sidebarTab === `effects` && sidebarShown}
 				/>
@@ -38,7 +38,7 @@ function EditorTitlebar({ sidebarTab, sidebarWidth, sidebarShown, titlebarHandle
 					onClick={() => {
 						titlebarHandlers.onTabChoose('templates');
 					}}
-					tooltip={`Templates`}
+					tooltip={`Templates (Alt + 3)`}
 					tooltipDirection={`bottom`}
 					active={sidebarTab === `templates` && sidebarShown}
 				/>
@@ -50,13 +50,13 @@ function EditorTitlebar({ sidebarTab, sidebarWidth, sidebarShown, titlebarHandle
 				<PaddedButton
 					iconName="Save"
 					onClick={titlebarHandlers.onSceneSave}
-					tooltip={`Save`}
+					tooltip={`Save (Ctrl + S)`}
 					tooltipDirection={`bottom`}
 				/>
 				<PaddedButton
 					iconName="Settings"
 					onClick={titlebarHandlers.onSettingsShow}
-					tooltip={`Settings`}
+					tooltip={`Settings (Ctrl + ,)`}
 					tooltipDirection={`bottom`}
 				/>
 				<PaddedButton
