@@ -25,6 +25,7 @@ export { ReactComponent as PlaySmall } from './icons/play-small.svg';
 export { ReactComponent as Save } from './icons/save.svg';
 export { ReactComponent as Search } from './icons/search.svg';
 export { ReactComponent as Settings } from './icons/settings.svg';
+export { ReactComponent as Share } from './icons/share.svg';
 export { ReactComponent as ShowSidebar } from './icons/show-sidebar.svg';
 export { ReactComponent as Sound } from './icons/sound.svg';
 export { ReactComponent as Tag } from './icons/tag.svg';

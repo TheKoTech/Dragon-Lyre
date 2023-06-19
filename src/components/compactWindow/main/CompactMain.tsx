@@ -22,12 +22,12 @@ export const CompactMain = () => {
 				</div>
 			</div>
 			<RowButton
-				text="Fungus Bogs"
+				text="Select Scene"
 				alt="Select Scene"
 				onPrimaryClick={() => window[`electronAPI`].createScenesSelectWindow()}
 				onSecondaryClick={() => {}}
 			/>
-			<RowButton text="Song Shmong" alt="View Playlists" onPrimaryClick={() => {}} onSecondaryClick={() => {}} />
+			<RowButton text="View Playlists" alt="View Playlists" onPrimaryClick={() => {}} onSecondaryClick={() => {}} />
 		</div>
 	);
 };

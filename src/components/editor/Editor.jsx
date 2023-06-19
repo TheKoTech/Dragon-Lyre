@@ -85,7 +85,7 @@ function Editor({ titlebarHandlers, editorHandlers, sidebarSoundHandlers }) {
 	useGlobalHotkey({ key: `KeyB`, ctrlKey: true }, () => setSidebarShown((val) => !val));
 
 	useGlobalHotkey({ key: `Digit1`, altKey: true }, () => {
-		setSidebarTab(`sounds`);
+	setSidebarTab(`sounds`);
 		setSidebarShown(true);
 	});
 
@@ -331,8 +331,7 @@ function Editor({ titlebarHandlers, editorHandlers, sidebarSoundHandlers }) {
 				<input
 					className="editor-content__title"
 					type="text"
-					value={'Cheerful Tavern'}
-					placeholder={'Type name of scene here'}
+					placeholder={'New Scene...'}
 					onChange={(e) => handleSceneNameChange(e.target.value)}
 				/>
 				<div className={`editor-content__sounds-list${sounds.length === 0 ? ` empty` : ``}`}>

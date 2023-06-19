@@ -60,9 +60,8 @@ function EditorTitlebar({ sidebarTab, sidebarWidth, sidebarShown, titlebarHandle
 					tooltipDirection={`bottom`}
 				/>
 				<PaddedButton
-					iconName="Add"
-					onClick={titlebarHandlers.onSceneClear}
-					tooltip={`New scene`}
+					iconName="Share"
+					tooltip={`Share scene`}
 					tooltipDirection={`bottom`}
 				/>
 				<PaddedButton
