@@ -179,7 +179,7 @@ function SceneSidebar({ width, tab, sidebarSoundHandlers, searchRef }) {
 					</div>
 				) : null}
 			</div>
-			{isTagPicked ? (
+			{isTagPicked && tab === 'sounds' ? (
 				<div className="sidebar__tag-list">
 					<Tag {...tags[4]} closable onClick={() => setIsTagPicked(false)} />
 				</div>
